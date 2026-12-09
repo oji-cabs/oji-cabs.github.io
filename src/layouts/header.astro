@@ -1,9 +1,11 @@
 ---
 import "../styles/global.css";
-const { title } = Astro.props;
-const description =
-    "Premium cabs with a professional chauffeur. Transparent pricing and zero cancellations. Try airport cabs, rentals and intercity in Bangalore and Delhi.";
-const socialImage = "https://naviget.in/images/rider.webp";
+const {
+    title,
+    description = "Premium cabs with a professional chauffeur. Transparent pricing and zero cancellations. Try airport cabs, rentals and intercity in Bangalore and Delhi.",
+    canonical = new URL(Astro.url.pathname.replace(/\/?$/, "/"), "https://naviget.in").href,
+    socialImage = "https://naviget.in/images/rider.webp",
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -13,8 +15,7 @@ const socialImage = "https://naviget.in/images/rider.webp";
         <title>{title}</title>
 
         <meta name="description" content={description} />
-        <meta name="keywords" content="airport,cab,bangalore,delhi,suv" />
-        <link rel="canonical" href="https://naviget.in/" />
+        <link rel="canonical" href={canonical} />
 
         <link rel="sitemap" href="/sitemap-index.xml" />
 
@@ -24,13 +25,13 @@ const socialImage = "https://naviget.in/images/rider.webp";
         <meta property="og:locale" content="en_IN" />
         <meta property="og:title" content={title} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://naviget.in/" />
+        <meta property="og:url" content={canonical} />
         <meta property="og:description" content={description} />
         <meta property="og:site_name" content="Naviget" />
         <meta property="og:image" content={socialImage} />
 
         <meta name="twitter:card" content="summary" />
-        <meta name="twitter:url" content="https://naviget.in/" />
+        <meta name="twitter:url" content={canonical} />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:creator" content="@NavigetOfficial" />
         <meta name="twitter:description" content={description} />

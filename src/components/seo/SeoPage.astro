@@ -1,0 +1,203 @@
+---
+import DefaultLayout from "../../layouts/default.astro";
+import { pages, type SeoPageData } from "../../data/seo-pages";
+
+interface Props { page: SeoPageData }
+const { page } = Astro.props;
+const site = "https://naviget.in";
+const canonical = site + "/" + page.slug + "/";
+const groupNames: Record<string, string> = {
+    "airport-cabs": "Airport cabs", "ev-cabs": "Electric cabs",
+    "outstation-cabs": "Outstation cabs", "travel-guides": "Travel guides",
+};
+const groupName = groupNames[page.group];
+const isHub = page.slug === page.group;
+const isGuide = page.group === "travel-guides" && !isHub;
+const related = page.related.map((slug) => ({
+    slug,
+    title: pages[slug]?.h1 ?? "BYD eMAX7 and e6 airport cabs",
+    description: pages[slug]?.description ?? "Explore premium electric MPV cab options and luggage space.",
+}));
+const whatsapp = "https://wa.me/917481832657?text=" + encodeURIComponent(
+    "Hi Naviget, I'd like to enquire about " + page.booking + ". Pickup: " +
+    " | Drop:  | Date and time:  | Travellers and luggage: "
+);
+const breadcrumbs = [
+    { name: "Home", item: site + "/" },
+    ...(!isHub ? [{ name: groupName, item: site + "/" + page.group + "/" }] : []),
+    { name: page.h1, item: canonical },
+];
+const pageType = isHub ? "CollectionPage" : isGuide ? "Article" : "WebPage";
+const org = { "@type": "Organization", name: "Naviget", url: site + "/" };
+const schema = [
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement:
+        breadcrumbs.map((crumb, i) => ({ "@type": "ListItem", position: i + 1, ...crumb })) },
+    { "@context": "https://schema.org", "@type": pageType, "@id": canonical + "#page",
+        url: canonical, name: page.h1, description: page.description, inLanguage: "en-IN",
+        image: site + page.image.src, ...(isGuide ? { headline: page.h1, author: org, publisher: org, mainEntityOfPage: canonical } : {}) },
+    ...(!isGuide && !isHub ? [{ "@context": "https://schema.org", "@type": "Service",
+        name: page.h1, serviceType: groupName, url: canonical, description: page.description,
+        provider: org, areaServed: { "@type": "Country", name: "India" } }] : []),
+    ...(isHub ? [{ "@context": "https://schema.org", "@type": "ItemList", itemListElement:
+        related.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: site + "/" + p.slug + "/", name: p.title })) }] : []),
+];
+---
+<DefaultLayout title={page.title} description={page.description} canonical={canonical} socialImage={site + page.image.src}>
+    <main class="seo-page" id="content">
+        <div class="frame">
+            <nav class="crumbs" aria-label="Breadcrumb">
+                <a href="/">Home</a><span aria-hidden="true">›</span>
+                {!isHub && <><a href={"/" + page.group + "/"}>{groupName}</a><span aria-hidden="true">›</span></>}
+                <span aria-current="page">{isHub ? groupName : page.h1}</span>
+            </nav>
+            <div class="layout">
+                <article class="article">
+                    <p class="eyebrow">{groupName} / {isGuide ? "Travel planning" : isHub ? "Explore" : "Pre-booked travel"}</p>
+                    <h1>{page.h1}</h1>
+                    <div class="intro-layout">
+                        <p class="intro">{page.intro}</p>
+                        <figure>
+                            <img src={page.image.src} alt={page.image.alt} width={page.image.width} height={page.image.height} fetchpriority="high" />
+                            <figcaption>{page.image.caption}</figcaption>
+                        </figure>
+                    </div>
+                    <div class="quick-facts">
+                        {page.facts.map((f) => <div><span>{f.label}</span><strong>{f.value}</strong></div>)}
+                    </div>
+                    <a class="button mobile-book" href={whatsapp} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp ↗</a>
+
+                    {page.tripTable && <section class="section trip-overview" id="trip-overview">
+                        <h2>Compare destinations at a glance</h2>
+                        <p>Approximate one-way road distances and drive times from the general city area, not live directions. Traffic, pickup address, roads and weather can change the journey. For ferry trips, allow additional local travel and waiting.</p>
+                        <div class="trip-table-wrap"><table class="trip-table">
+                            <thead><tr><th scope="col">Destination</th><th scope="col">Distance</th><th scope="col">Drive time</th><th scope="col">Ideal visit</th></tr></thead>
+                            <tbody>{page.tripTable.map((item,i) => <tr><th scope="row"><a href={"#section-" + (i+1)}>{item.place}</a></th><td>{item.distance}</td><td>{item.drive}</td><td>{item.ideal}</td></tr>)}</tbody>
+                        </table></div>
+                    </section>}
+                    {isHub && <section class="section directory" id="explore">
+                        <h2>Explore {groupName.toLowerCase()}</h2>
+                        <div class="link-grid">
+                            {related.map((p) => <a href={"/" + p.slug + "/"}><strong>{p.title} <span aria-hidden="true">↗</span></strong><small>{p.description}</small></a>)}
+                        </div>
+                    </section>}
+                    {page.sections.map((section, i) => <section class="section" id={"section-" + (i + 1)}>
+                        <h2>{section.title}</h2>
+                        {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                        {!!section.links?.length && <ul class="context-links">{section.links.map((slug) => <li><a href={"/" + slug + "/"}>{pages[slug]?.h1 ?? "Explore BYD eMAX7 and e6 cab options"} →</a></li>)}</ul>}
+                    </section>)}
+                    <section class="section" id="booking">
+                        <h2>Plan your ride with Naviget</h2>
+                        <p>Send your pickup and drop locations, travel date, pickup time, passenger count and luggage. For a trip with stops, include the full schedule. The concierge will confirm the available category, price and booking terms before you confirm.</p>
+                        <div class="booking-box">
+                            <div><strong>{page.booking}</strong><p>Get a route-specific quote and confirm availability.</p></div>
+                            <a class="button" href={whatsapp} target="_blank" rel="noopener noreferrer">Check fare & availability ↗</a>
+                        </div>
+                        <p class="small">You can also use the Naviget app: <a href="https://apps.apple.com/in/app/naviget/id6749488969">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.ojicabs.oji">Android</a> · <a href="/contact/">Contact us</a>.</p>
+                    </section>
+                    <section class="section faq" id="faq">
+                        <h2>Frequently asked questions</h2>
+                        {page.questions.map((item) => <details><summary>{item.question}<span aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}
+                    </section>
+                    {!isHub && <section class="section directory" id="explore">
+                        <h2>Related cabs and travel guides</h2>
+                        <div class="link-grid">
+                            {related.map((p) => <a href={"/" + p.slug + "/"}><strong>{p.title} <span aria-hidden="true">↗</span></strong><small>{p.description}</small></a>)}
+                        </div>
+                    </section>}
+                    {page.sources.length > 0 && <section class="section sources" id="sources">
+                        <h2>Official travel information</h2>
+                        <p>Check current terminal, visitor, ticket and access information directly with the relevant authority before travelling.</p>
+                        <ul>{page.sources.map((source) => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></li>)}</ul>
+                    </section>}
+                    <nav class="cluster-nav" aria-label="Explore Naviget services">
+                        {Object.entries(groupNames).map(([slug, name]) => <a href={"/" + slug + "/"}>{name}</a>)}
+                    </nav>
+                </article>
+                <aside class="sidebar" aria-label="Booking and contents">
+                    <div class="side-card booking">
+                        <p class="eyebrow">NAVIGET · PLANNED RIDES</p>
+                        <h2>Check fare & availability</h2>
+                        <p>Share your trip details with our WhatsApp concierge.</p>
+                        <a class="button" href={whatsapp} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp ↗</a>
+                        <a class="button secondary" href="#booking">How to book</a>
+                    </div>
+                    <nav class="side-card toc" aria-label="On this page">
+                        <h2>On this page</h2>
+                        {isHub && <a href="#explore">Explore {groupName.toLowerCase()}</a>}
+                        {page.tripTable && <a href="#trip-overview">Compare destinations</a>}
+                        {page.sections.map((section, i) => <a href={"#section-" + (i + 1)}>{section.title}</a>)}
+                        <a href="#booking">Plan your ride</a><a href="#faq">FAQs</a>
+                        {!isHub && <a href="#explore">Related pages</a>}
+                    </nav>
+                    <nav class="side-card toc" aria-label="Related pages">
+                        <h2>Explore more</h2>
+                        {related.slice(0,4).map((p) => <a href={"/" + p.slug + "/"}>{p.title}</a>)}
+                    </nav>
+                </aside>
+            </div>
+        </div>
+    </main>
+    {schema.map((item) => <script type="application/ld+json" is:inline set:html={JSON.stringify(item)} />)}
+</DefaultLayout>
+<style>
+.seo-page { --ink:#13233b; --muted:#52647a; --blue:#215ccc; --line:#dce5ef; --pale:#f4f7fb; color:var(--ink); background:white; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; line-height:1.65; padding:0 0 44px; }
+.frame {width:min(1170px,calc(100% - 64px));margin:0 auto;}
+.crumbs {display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:20px 0 26px;font-size:.8rem;color:var(--muted);}
+.crumbs a {color:var(--muted);text-decoration:none;}
+.crumbs span[aria-current] {font-weight:600;color:var(--ink);}
+.layout {display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:48px;align-items:start;}
+.article {min-width:0;}
+.eyebrow {color:var(--blue);text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:750;margin:0 0 12px;}
+h1 {font-size:clamp(2rem,4vw,3.4rem);line-height:1.12;letter-spacing:-.045em;font-weight:750;margin:0 0 22px;max-width:820px;}
+.intro-layout {display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:20px;align-items:start;}
+.intro {font-size:1.07rem;line-height:1.78;color:#344861;margin:0;}
+figure {border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--pale);margin:0;}
+figure img {display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:var(--pale);}
+figcaption {font-size:.73rem;padding:8px 10px;color:var(--muted);background:white;line-height:1.4;}
+.quick-facts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:26px 0;border:1px solid var(--line);background:var(--pale);border-radius:10px;}
+.quick-facts div {padding:14px;border-right:1px solid var(--line);}
+.quick-facts div:last-child {border:0;}
+.quick-facts span {display:block;color:var(--muted);font-size:.73rem;}
+.quick-facts strong {display:block;font-size:.89rem;line-height:1.45;margin-top:4px;}
+.section {padding:25px 0 26px;border-top:1px solid var(--line);scroll-margin-top:20px;}
+.section h2 {font-size:clamp(1.38rem,2.1vw,1.8rem);font-weight:720;letter-spacing:-.027em;line-height:1.25;margin:0 0 13px;}
+.section p {font-size:.99rem;color:var(--muted);line-height:1.77;margin:11px 0;}
+.section a:not(.button) {color:var(--blue);}
+.section .small {font-size:.83rem;}
+.sidebar {position:sticky;top:20px;min-width:0;}
+.side-card {background:white;border:1px solid var(--line);padding:18px;border-radius:12px;margin:0 0 16px;}
+.side-card.booking {background:var(--pale);}
+.side-card h2 {font-size:1.06rem;font-weight:720;line-height:1.35;margin:0 0 10px;}
+.side-card p:not(.eyebrow) {font-size:.86rem;color:var(--muted);line-height:1.6;margin:0 0 14px;}
+.button {display:block;text-align:center;background:var(--blue);color:white!important;padding:12px 15px;border-radius:8px;font-weight:700;font-size:.9rem;text-decoration:none;border:1px solid var(--blue);line-height:1.4;min-height:44px;}
+.button:hover {background:#19489c;}
+.button.secondary {background:white;color:var(--blue)!important;border-color:var(--line);margin-top:8px;}
+.button.secondary:hover {background:#eaf1ff;}
+.toc a {display:block;font-size:.84rem;line-height:1.45;color:var(--muted);padding:9px 0;border-top:1px solid var(--line);text-decoration:none;}
+.toc a:hover {color:var(--blue);}
+.booking-box {padding:18px;background:var(--pale);border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;gap:20px;justify-content:space-between;margin:18px 0;}
+.booking-box strong {font-size:1.02rem;line-height:1.4;}
+.booking-box p {margin:4px 0 0;font-size:.84rem;}
+.booking-box .button {flex-shrink:0;}
+.faq details {border-bottom:1px solid var(--line);}
+.faq details:first-of-type {border-top:1px solid var(--line);}
+.faq summary {display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;font-weight:650;list-style:none;padding:15px 0;line-height:1.45;}
+.faq summary::-webkit-details-marker {display:none;}
+.faq summary span {color:var(--blue);font-size:1.2rem;}
+.faq details[open] summary span {transform:rotate(45deg);}
+.faq details p {margin:0 0 16px;}
+.link-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.link-grid a {display:block;border:1px solid var(--line);border-radius:9px;padding:14px;background:white;text-decoration:none;line-height:1.4;}
+.link-grid a:hover {background:var(--pale);border-color:#92afe0;}
+.link-grid strong {display:block;font-size:.95rem;}
+.link-grid small {display:block;color:var(--muted);font-size:.79rem;line-height:1.5;margin-top:7px;}
+.sources ul {list-style:disc;padding-left:20px;font-size:.88rem;}
+.cluster-nav {display:flex;flex-wrap:wrap;gap:8px;padding:20px 0;border-top:1px solid var(--line);}
+.cluster-nav a {border:1px solid var(--line);border-radius:20px;padding:7px 12px;color:var(--blue);font-size:.83rem;text-decoration:none;}
+.mobile-book {display:none;}
+.trip-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;}.trip-table{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.45;min-width:480px;}.trip-table th,.trip-table td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}.trip-table thead{background:var(--pale);}.trip-table tr:last-child td,.trip-table tr:last-child th{border-bottom:0;}.trip-table a{font-weight:650;}.context-links{list-style:none;margin:12px 0 0;padding:0;font-size:.9rem;}.context-links li{margin:6px 0;}.context-links a{font-weight:600;}
+a:focus-visible,summary:focus-visible {outline:3px solid #78a8fc;outline-offset:3px;}
+@media(max-width:1000px) {.frame{width:calc(100% - 44px)}.layout{gap:25px;grid-template-columns:minmax(0,1fr) 235px}.intro-layout{grid-template-columns:minmax(0,1fr) 170px}.side-card{padding:14px}.booking-box{align-items:stretch;flex-direction:column;gap:12px}.booking-box .button{width:fit-content;}}
+@media(max-width:720px) {.frame{width:calc(100% - 32px)}.layout{display:block}.sidebar{display:none}.intro-layout{grid-template-columns:minmax(0,1fr) 130px;gap:12px}h1{font-size:clamp(1.9rem,8.5vw,2.8rem)}.intro{font-size:.95rem}.mobile-book{display:block;margin:0 0 24px}.crumbs{padding:16px 0;gap:6px;font-size:.72rem}.quick-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-facts div:nth-child(2){border-right:0}.quick-facts div:last-child{grid-column:1/-1;border-top:1px solid var(--line)}.section{padding:22px 0}.link-grid{grid-template-columns:1fr;}.booking-box .button{width:auto}.seo-page{padding-bottom:20px}}
+@media(max-width:380px){.intro-layout{grid-template-columns:1fr}figure{max-width:240px}.frame{width:calc(100% - 28px)}}
+</style>

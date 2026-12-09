@@ -11,7 +11,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
 
-  site: "https://oji-cabs.github.io",
+  site: "https://naviget.in",
 
   redirects: {
     "/meterraja-privacy-policy/": "/policies/meter_raja/",
