@@ -1,0 +1,6 @@
+---
+import dimensions from "../../data/luxury-images.json";
+const { src, alt, eager = false, class: className = "" } = Astro.props;
+const d = dimensions[src.replace("/images/luxury/", "") as keyof typeof dimensions];
+---
+<img src={src} alt={alt} width={d.width} height={d.height} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} decoding="async" class={className}/>

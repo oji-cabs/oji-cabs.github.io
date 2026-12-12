@@ -1,0 +1,6 @@
+---
+import LuxuryPage from "../components/luxury/LuxuryPage.astro";
+import { getPage } from "../data/luxury";
+const page = getPage("toyota-innova-hycross-rental");
+---
+<LuxuryPage {page} />

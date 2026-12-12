@@ -1,0 +1,151 @@
+---
+import DefaultLayout from "../../layouts/default.astro";
+import LuxuryImage from "./LuxuryImage.astro";
+import { models, cities, hycities, getPage } from "../../data/luxury";
+import "./luxury.css";
+const { page } = Astro.props;
+const origin = "https://naviget.in";
+const canonical = origin + "/" + page.slug + "/";
+const isVehicle = page.type === "vehicle";
+const isCity = page.type === "city";
+const isHyCity = page.type === "hycity";
+const isHub = page.type === "hub";
+const isAlt = page.type === "alternative";
+const hycross = models[0];
+const local = isCity || isHyCity;
+const cityName = local ? page.name : "";
+const request = isVehicle ? page.name : isHyCity ? "Toyota Innova Hycross in " + page.name : isCity ? "a luxury chauffeur in " + page.name : "a luxury chauffeur in India";
+const bookURL = "https://wa.me/917481832657?text=" + encodeURIComponent("Hi Naviget, I'd like to enquire about " + request + ". Please share availability and a quote. Pickup date/time: ");
+const nameForBread = isVehicle ? page.name : local ? (isHyCity ? "Hycross · " : "Luxury cars · ") + page.name : isAlt ? "Blacklane alternative" : "Luxury cars";
+const citiesArea = local ? [page.name] : [...cities.map(c => c.name), ...(page.asset === "toyota-innova-hycross" ? ["Hyderabad"] : [])];
+const crumbs = [{name:"Home",item:origin+"/"}, ...(!isHub ? [{name:"Luxury cars",item:origin+"/luxury-car-rental/"}] : []), {name:nameForBread,item:canonical}];
+const schema = {"@context":"https://schema.org","@graph":[
+  {"@type":"WebPage","@id":canonical+"#webpage",url:canonical,name:page.title,description:page.desc,inLanguage:"en-IN",primaryImageOfPage:{"@type":"ImageObject",url:origin+page.image},isPartOf:{"@id":origin+"/#website"},about:{"@id":canonical+"#service"},breadcrumb:{"@id":canonical+"#breadcrumbs"}},
+  {"@type":"WebSite","@id":origin+"/#website",name:"Naviget",url:origin+"/",publisher:{"@id":origin+"/#organization"}},
+  {"@type":"Organization","@id":origin+"/#organization",name:"Naviget",legalName:"Stepzero Labs Private Limited",url:origin+"/",logo:origin+"/images/naviget_logo_full.svg",telephone:"+91-7481832657",email:"hello@naviget.in"},
+  {"@type":"Service","@id":canonical+"#service",name:isVehicle?page.name+" chauffeur-driven rental":isHyCity?"Toyota Innova Hycross chauffeur rental in "+page.name:isCity?"Luxury chauffeur service in "+page.name:"Naviget luxury chauffeur service",serviceType:["Chauffeur-driven car hire","Airport transfers","Hourly chauffeur rental","Executive car service"],provider:{"@id":origin+"/#organization"},url:canonical,image:origin+page.image,areaServed:citiesArea.map(name=>({"@type":"Place",name:name+", India"}))},
+  {"@type":"BreadcrumbList","@id":canonical+"#breadcrumbs",itemListElement:crumbs.map((c,i)=>({"@type":"ListItem",position:i+1,...c}))}
+]};
+const related = (isVehicle ? page.related : isHyCity ? ["toyota-innova-hycross-rental","kia-carnival-rental","mg-m9-rental", "byd-cabs"] : ["toyota-innova-hycross-rental","mercedes-maybach-rental","mercedes-e-class-rental","bmw-5-series-rental","mg-m9-rental"]).map((slug:string)=>({slug,label:getPage(slug)?.name || (slug==="byd-cabs"?"BYD eMAX 7 and e6 cabs":null)})).filter((m:any)=>m.label);
+const cityLabel = page.name === "Bengaluru" ? "Bengaluru (Bangalore)" : page.name;
+const localFaq = isCity ? [["Can I request a specific luxury car in "+cityLabel+"?","Yes. Tell us the model, date, pickup address and route. We confirm the exact car and fare before booking. Availability can vary by date and location."],["Can guests be met at "+page.airport+" with a placard?","Request a personalised name board in advance and share the flight details. The concierge will confirm the pickup instructions, airport access and any relevant charges."]] : isHyCity ? [["How much does an Innova Hycross rental cost in "+cityLabel+"?","The quotation depends on your pickup, destination, time, distance, trip type and vehicle availability. Tell us the itinerary, passenger count and bag sizes for an itemised quote."],["Will the Hycross be a hybrid?","Hycross comes in petrol and hybrid versions. Request a hybrid when enquiring and confirm the assigned variant and seating layout before booking."]] : [];
+const commonFaq = [
+ ["How do I reserve a chauffeur-driven luxury car?","Send the city, travel date, pickup and drop, passenger and baggage count, vehicle preference and special requests through WhatsApp or by calling our concierge. We confirm the exact arrangements and quote before you proceed."],
+ ["Is placard airport pickup available?","Yes, request a personalised name-board greeting at booking. Airport rules, meeting points and charges vary; we confirm these details for your flight in advance."],
+ ["Can I rent a luxury car for the whole day?","Yes, enquire about hourly or full-day chauffeur hire. Share estimated stops and distance; the quotation confirms included hours, kilometres and additional charges."],
+ ["Are these self-drive rental cars?","No. Naviget offers pre-booked chauffeur-driven services, not self-drive car rental."],
+ ["Is the vehicle shown in the photos guaranteed?","Images are illustrative or representative. Model year, colour, cabin layout, trim and amenities may vary. We confirm the actual available vehicle and any essential preferences before booking."]
+];
+---
+<DefaultLayout title={page.title} description={page.desc} canonical={canonical} socialImage={origin+page.image}>
+  <main class="lux" id="luxury-content">
+    <div class="lx-wrap">
+      <nav class="lx-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        {!isHub && <><a href="/luxury-car-rental/">Luxury cars</a><span aria-hidden="true">/</span></>}
+        <span aria-current="page">{nameForBread}</span>
+      </nav>
+    </div>
+    <section class="lx-hero">
+      <div class="lx-wrap lx-hero-grid">
+        <div>
+          <p class="lx-kicker"><span></span>{page.category}</p>
+          <h1>{page.headline}</h1>
+          <p class="lx-lede">{page.intro}</p>
+          <div class="lx-actions">
+            <a href={bookURL} class="lx-btn lx-primary" target="_blank" rel="noopener noreferrer">Request a quote <span aria-hidden="true">↗</span></a>
+            <a href="tel:+917481832657" class="lx-btn lx-outline">Call concierge</a>
+          </div>
+          <p class="lx-note">Pre-booked rides · Professional chauffeurs · 24/7 human support</p>
+        </div>
+        <figure class="lx-hero-media">
+          <LuxuryImage src={page.image} alt={page.imageAlt} eager={true}/>
+          <figcaption>Illustrative vehicle image. Exact model and trim on confirmation.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="lx-principles" aria-label="Service standards"><div class="lx-wrap lx-principles-grid">
+      <div><strong>01 / Pre-booked</strong><span>Confirm vehicle, fare and itinerary in advance.</span></div>
+      <div><strong>02 / Chauffeur-driven</strong><span>Professional passenger service and luggage assistance.</span></div>
+      <div><strong>03 / Airport meet &amp; greet</strong><span>Personalised placard pickup available on request.</span></div>
+    </div></section>
+
+    {isHub && <>
+      <section class="lx-section" id="hycross-feature"><div class="lx-wrap lx-split">
+        <figure><LuxuryImage src={hycross.image} alt={hycross.imageAlt}/><figcaption>Illustrative Toyota Innova Hycross.</figcaption></figure>
+        <div><p class="lx-kicker">The practical premium choice</p><h2>Innova Hycross with a chauffeur.</h2><p class="lx-lede">More room for people, luggage and longer itineraries. Book the Toyota Innova Hycross for airport transfer, corporate hire or family travel in major cities.</p><a class="lx-textlink" href="/toyota-innova-hycross-rental/">Explore Innova Hycross rentals <span aria-hidden="true">↗</span></a><div class="lx-chips">{hycities.map(c=><a href={"/"+c.slug+"/"}>Hycross in {c.name}</a>)}</div></div>
+      </div></section>
+      <section class="lx-section lx-warm" id="fleet"><div class="lx-wrap">
+        <div class="lx-heading"><div><p class="lx-kicker">The collection</p><h2>Find the right car.</h2></div><p>Executive sedans, first-class limousines, premium MPVs and luxury EVs. Compare by journey, passenger count and comfort needs.</p></div>
+        <div class="lx-fleet">{models.map(m=><article class="lx-card"><a href={"/"+m.slug+"/"}><LuxuryImage src={m.image} alt={m.imageAlt}/><div class="lx-cardcopy"><p class="lx-kicker">{m.category}</p><h3>{m.name}</h3><span class="lx-textlink">Explore vehicle <span aria-hidden="true">↗</span></span></div></a></article>)}</div>
+      </div></section>
+      <section class="lx-section"><div class="lx-wrap lx-heading"><div><p class="lx-kicker">Book by city</p><h2>Luxury travel across India.</h2></div><p>Request the available chauffeur-driven model for your city and dates. Local vehicle availability may differ.</p></div><div class="lx-wrap lx-city-grid">{cities.map(c=><a class="lx-city" href={"/"+c.slug+"/"}><h3>{c.name}</h3><p>{c.zones}</p><span class="lx-textlink">Luxury car rental in {c.name} ↗</span></a>)}</div></section>
+    </>}
+
+    {isVehicle && <>
+      <section class="lx-section" id="interior"><div class="lx-wrap lx-split">
+        <figure class="lx-cabin"><LuxuryImage src={page.interiorImage} alt={page.interiorAlt}/><figcaption>Representative cabin illustration, not a photograph of the assigned vehicle.</figcaption></figure>
+        <div><p class="lx-kicker">Inside the vehicle</p><h2>Comfort for the journey.</h2><p class="lx-lede">{page.interior}</p><dl class="lx-specs">{page.features.map(([label,description]:string[])=><div><dt>{label}</dt><dd>{description}</dd></div>)}</dl>{page.source && <p class="lx-note">Vehicle design reference: <a href={page.source} target="_blank" rel="noopener noreferrer">{page.sourceLabel}</a>. Features are model- and trim-dependent.</p>}</div>
+      </div></section>
+      <section class="lx-section lx-warm"><div class="lx-wrap"><p class="lx-kicker">A car for your plans</p><h2>When to book the {page.short}.</h2><div class="lx-use-grid">{page.uses.map(([label,description]:string[],i:number)=><article><span class="lx-index">0{i+1}</span><h3>{label}</h3><p>{description}</p></article>)}</div></div></section>
+      {page.asset === "toyota-innova-hycross" && <section class="lx-section"><div class="lx-wrap"><p class="lx-kicker">Book by city</p><h2>Hycross rentals in major cities.</h2><div class="lx-city-grid">{hycities.map(c=><a class="lx-city" href={"/"+c.slug+"/"}><h3>{c.name}</h3><p>{c.area}</p><span class="lx-textlink">Book Hycross in {c.name} ↗</span></a>)}</div></div></section>}
+    </>}
+
+    {isCity && <>
+      <section class="lx-section"><div class="lx-wrap"><p class="lx-kicker">{page.airport}</p><h2>Plan your chauffeur hire in {cityLabel}.</h2><p class="lx-lede">Serving enquiries for {page.zones}. Reserve a vehicle with a professional driver and a journey-specific quotation.</p><div class="lx-use-grid">{page.local.map(([label,description]:string[],i:number)=><article><span class="lx-index">0{i+1}</span><h3>{label}</h3><p>{description}</p></article>)}</div><p class="lx-tip">{page.tip}</p></div></section>
+      <section class="lx-section lx-warm"><div class="lx-wrap"><div class="lx-heading"><div><p class="lx-kicker">Vehicle choices</p><h2>Enquire about luxury cars in {cityLabel}.</h2></div><p>Request a model based on your plans. We confirm vehicle availability and the actual configuration when preparing your quote.</p></div><div class="lx-model-grid">{models.map(m=><a href={"/"+m.slug+"/"}><span>{m.category}</span><strong>{m.name}</strong><span class="lx-textlink">Vehicle details ↗</span></a>)}</div>{hycities.some(c=>c.key===page.key)&& <p class="lx-tip">Travelling with family or colleagues? <a href={"/innova-hycross-rental-"+page.key+"/"}>Explore Innova Hycross rentals in {page.name}.</a></p>}</div></section>
+      <section class="lx-section"><div class="lx-wrap"><p class="lx-kicker">Local planning</p><h2>Explore airport and onward journeys.</h2><div class="lx-chips">{page.airportLink && <a href={page.airportLink}>Airport cab guide</a>}{page.routes.map(([label,url]:string[])=><a href={url}>{label}</a>)}</div></div></section>
+    </>}
+
+    {isHyCity && <>
+      <section class="lx-section" id="interior"><div class="lx-wrap lx-split">
+        <figure><LuxuryImage src={hycross.interiorImage} alt={hycross.interiorAlt}/><figcaption>Illustrative Hycross-style cabin. Confirm the seating arrangement.</figcaption></figure>
+        <div><p class="lx-kicker">Passenger and luggage comfort</p><h2>Space for your party.</h2><p class="lx-lede">{hycross.interior}</p><dl class="lx-specs">{hycross.features.map(([label,description])=><div><dt>{label}</dt><dd>{description}</dd></div>)}</dl><a class="lx-textlink" href="/toyota-innova-hycross-rental/">Explore all Innova Hycross vehicle details ↗</a></div>
+      </div></section>
+      <section class="lx-section lx-warm"><div class="lx-wrap"><p class="lx-kicker">{page.airport}</p><h2>Hycross airport and outstation bookings in {cityLabel}.</h2><p class="lx-lede">Arrange journeys around {page.area} and beyond, subject to route availability.</p><div class="lx-use-grid">{page.focus.map(([label,description]:string[],i:number)=><article><span class="lx-index">0{i+1}</span><h3>{label}</h3><p>{description}</p></article>)}</div><div class="lx-chips"><a href={page.airportLink}>Airport cab guide</a><a href={page.luxLink}>Luxury chauffeur cars</a>{page.routes.map(([label,url]:string[])=><a href={url}>{label}</a>)}</div></div></section>
+    </>}
+
+    {isAlt && <>
+      <section class="lx-section"><div class="lx-wrap">
+        <p class="lx-kicker">Choosing a service</p><h2>Compare the booking details, not just the badge.</h2><p class="lx-lede">Blacklane is a separate chauffeur service. Naviget is not affiliated with or endorsed by Blacklane. When comparing available services, ask each provider for the exact car, itinerary and complete fare for your journey.</p>
+        <div class="lx-comparison"><div><strong>What to compare</strong><strong>What Naviget provides</strong></div>
+          <div><span>Vehicle category and actual car</span><span>Request a specific executive sedan, first-class limousine or MPV; model availability is confirmed with our concierge.</span></div>
+          <div><span>Airport pickup process</span><span>Request a name placard and share your flight details. The meeting point and any pickup fee are confirmed before booking.</span></div>
+          <div><span>Hourly versus point-to-point</span><span>Enquire about airport transfers, hourly or full-day hire, corporate travel and outstation trips.</span></div>
+          <div><span>Fare and cancellation conditions</span><span>Ask for the full quotation, including applicable waiting, tolls, parking, extra hours and cancellation conditions.</span></div>
+          <div><span>Local help</span><span>Speak with a real person on call or WhatsApp for booking and journey assistance.</span></div>
+        </div>
+        <p class="lx-note">Read Blacklane's own <a href="https://help.blacklane.com/en/articles/2687023-where-will-the-chauffeur-meet-me" target="_blank" rel="noopener noreferrer">airport meeting-point guidance</a> to compare the terms of your specific booking.</p>
+      </div></section>
+      <section class="lx-section lx-warm"><div class="lx-wrap"><p class="lx-kicker">Choose your chauffeur car</p><h2>Luxury and executive vehicles.</h2><div class="lx-model-grid">{models.map(m=><a href={"/"+m.slug+"/"}><span>{m.category}</span><strong>{m.name}</strong><span class="lx-textlink">Vehicle details ↗</span></a>)}</div></div></section>
+    </>}
+
+    <section class="lx-placard" id="meet-and-greet">
+      <div class="lx-wrap lx-split">
+        <div><p class="lx-kicker">Airport meet &amp; greet</p><h2>We'll meet your guest with a name placard.</h2><p class="lx-lede">A professional chauffeur can meet arriving guests at the agreed airport pickup point with a personalised name board, assist with luggage and escort them to the reserved vehicle. Share the exact guest name, flight number, terminal and instructions in advance.</p><p class="lx-note">Placard pickup is available on request, subject to airport access rules and applicable charges. The concierge confirms where to meet before the ride.</p><a href={bookURL} class="lx-btn lx-white" target="_blank" rel="noopener noreferrer">Request placard pickup ↗</a></div>
+        <figure><LuxuryImage src="/images/luxury/placard-pickup.webp" alt="Illustrative uniformed chauffeur holding a guest name placard in an airport arrivals hall"/><figcaption>Illustrative meet-and-greet service.</figcaption></figure>
+      </div>
+    </section>
+    <section class="lx-section"><div class="lx-wrap"><div class="lx-heading"><div><p class="lx-kicker">The booking process</p><h2>Reserve your car in advance.</h2></div><p>Every itinerary is different. A clear quotation and confirmed vehicle matter more than a generic price.</p></div><div class="lx-use-grid">
+      <article><span class="lx-index">01</span><h3>Share your itinerary</h3><p>Tell us the city, date, pickup and destination, flight number, travel hours, passenger count and luggage.</p></article>
+      <article><span class="lx-index">02</span><h3>Confirm the vehicle and fare</h3><p>Choose your preferred car. Review the quote, inclusions, applicable waiting, parking and other charges before booking.</p></article>
+      <article><span class="lx-index">03</span><h3>Meet your chauffeur</h3><p>Receive pickup details and contact information. Our human support team is available by call or WhatsApp throughout the journey.</p></article>
+    </div></div></section>
+    {isHub && <section class="lx-compare-band"><div class="lx-wrap lx-heading"><div><p class="lx-kicker">Independent chauffeur service</p><h2>Exploring a Blacklane alternative?</h2></div><div><p>Compare your vehicle, route, meet-and-greet and price with Naviget's independently operated chauffeur service. We are not affiliated with Blacklane.</p><a href="/blacklane-alternative-india/" class="lx-textlink">Compare luxury chauffeur services in India ↗</a></div></div></section>}
+    <section class="lx-section lx-warm" id="faq"><div class="lx-wrap lx-faq-grid"><div><p class="lx-kicker">Booking questions</p><h2>Frequently asked questions.</h2><a class="lx-textlink" href="/contact/">Contact Naviget ↗</a></div><div>
+      {isVehicle && <details><summary>{page.question}</summary><p>{page.answer}</p></details>}
+      {localFaq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
+      {commonFaq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
+    </div></div></section>
+    <section class="lx-section lx-related"><div class="lx-wrap">
+      <div><p class="lx-kicker">Explore more</p><h2>Choose by vehicle or location.</h2></div>
+      <div class="lx-related-grid">
+        <div><h3>Vehicle collection</h3>{related.map((m:any)=><a href={"/"+m.slug+"/"}>{m.label} ↗</a>)}<a href="/luxury-car-rental/">All luxury chauffeur cars ↗</a></div>
+        <div><h3>Luxury car rental by city</h3>{cities.filter(c=>c.slug!==page.slug).map(c=><a href={"/"+c.slug+"/"}>Luxury cars in {c.name} ↗</a>)}</div>
+        <div><h3>Other Naviget services</h3><a href="/airport-cabs/">Premium airport cabs ↗</a><a href="/ev-cabs/">Electric cabs ↗</a><a href="/outstation-cabs/">Outstation cabs ↗</a><a href="/travel-guides/">Travel guides ↗</a><a href="/toyota-innova-hycross-rental/">Innova Hycross rental ↗</a><a href="/blacklane-alternative-india/">Naviget: a Blacklane alternative in India ↗</a></div>
+      </div>
+    </div></section>
+    <section class="lx-close"><div class="lx-wrap"><p class="lx-kicker">Naviget concierge</p><h2>Tell us where you're going.</h2><p>Get a vehicle-specific quotation and reserve your chauffeur in advance.</p><div class="lx-actions"><a href={bookURL} class="lx-btn lx-white" rel="noopener noreferrer" target="_blank">WhatsApp our concierge ↗</a><a href="tel:+917481832657" class="lx-btn lx-dark-outline">Call +91 74818 32657</a></div></div></section>
+  </main>
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,"\\u003c")} />
+</DefaultLayout>
