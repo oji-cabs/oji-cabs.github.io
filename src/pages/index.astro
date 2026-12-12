@@ -1,481 +1,316 @@
 ---
 import DefaultLayout from "../layouts/default.astro";
+
+const title = "Premium Chauffeur-Driven EV Cabs in India | Naviget";
+const description = "Pre-book premium chauffeur-driven EV cabs in Delhi NCR, Mumbai, Bangalore, Hyderabad, Kolkata and Pune. Airport transfers, hourly rentals and outstation rides.";
+const cities = [
+  {name:"Delhi NCR",detail:"Delhi · Gurugram · Noida", airport:"delhi-airport-cab", chauffeur:"premium-chauffeur-ev-cab-delhi"},
+  {name:"Mumbai",detail:"Mumbai · Navi Mumbai", airport:"mumbai-airport-cab", chauffeur:"premium-chauffeur-ev-cab-mumbai"},
+  {name:"Bengaluru",detail:"Bangalore · BLR Airport", airport:"bangalore-airport-cab", chauffeur:"premium-chauffeur-ev-cab-bangalore"},
+  {name:"Hyderabad",detail:"HITEC City · HYD Airport", airport:"hyderabad-airport-cab", chauffeur:"premium-chauffeur-ev-cab-hyderabad"},
+  {name:"Kolkata",detail:"Kolkata · CCU Airport", airport:"kolkata-airport-cab", chauffeur:null},
+  {name:"Pune",detail:"Pune · PNQ Airport", airport:"pune-airport-cab", chauffeur:"premium-chauffeur-ev-cab-pune"},
+];
+const origin = "https://naviget.in";
+const structuredData = {
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"Organization","@id":origin+"/#organization","name":"Naviget","legalName":"Stepzero Labs Private Limited","url":origin+"/","logo":origin+"/images/naviget_logo_full.svg","telephone":"+91-7481832657","email":"hello@naviget.in","contactPoint":{"@type":"ContactPoint","contactType":"customer support","telephone":"+91-7481832657","email":"hello@naviget.in","areaServed":"IN"},"sameAs":["https://in.linkedin.com/company/letsnaviget","https://www.instagram.com/letsnaviget","https://x.com/NavigetOfficial"]},
+    {"@type":"WebSite","@id":origin+"/#website","name":"Naviget","url":origin+"/","publisher":{"@id":origin+"/#organization"}},
+    {"@type":"TaxiService","@id":origin+"/#chauffeur-service","name":"Naviget premium chauffeur-driven EV and executive cab service","url":origin+"/","provider":{"@id":origin+"/#organization"},"serviceType":["Airport transfers","Hourly chauffeur rentals","Outstation cab service","Premium chauffeur-driven car hire","Corporate mobility"],"areaServed":cities.map(c=>({"@type":"Place","name":c.name+", India"}))},
+    {"@type":"WebPage","@id":origin+"/#webpage","name":title,"url":origin+"/","description":description,"inLanguage":"en-IN","primaryImageOfPage":{"@type":"ImageObject","url":origin+"/images/homepage-concierge/hero-byd-chauffeur.webp","width":1672,"height":941},"isPartOf":{"@id":origin+"/#website"},"about":{"@id":origin+"/#chauffeur-service"}}
+  ]
+};
 ---
+<DefaultLayout {title} {description} canonical="https://naviget.in/" socialImage="https://naviget.in/images/homepage-concierge/hero-byd-chauffeur.webp">
+<main id="main-content" class="ng-concierge-home">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-intro">
+    <h1 class="display" id="hero-title">Premium chauffeur-driven EV cabs.</h1>
+    <p class="hero-lede">Pre-book your airport transfer, hourly chauffeur service or outstation cab in Delhi NCR, Mumbai, Bengaluru (Bangalore), Hyderabad, Kolkata and Pune.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#download">Download the app <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-outline" href="https://wa.me/917481832657?text=Hi%20Naviget%2C%20I%27d%20like%20to%20book%20a%20ride." target="_blank" rel="noopener noreferrer">WhatsApp concierge <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="hero-trust" aria-label="Naviget service standards">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="7" r="3.2"/><path d="M5 20v-2.5a7 7 0 0 1 14 0V20M8 20h8"/></svg> Professionally trained chauffeurs</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16v12H4zM8 6l1.5-2h5L16 6"/><circle cx="12" cy="12" r="3"/></svg> Dashcam safety</span>
+      <a href="tel:+917481832657"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4c-8 3-18-7-15-15Z"/></svg> 24/7 human support on call</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="/images/homepage-concierge/hero-byd-chauffeur.webp" width="1672" height="941" fetchpriority="high" loading="eager" decoding="async" alt="Illustrative Naviget chauffeur beside a white BYD eMAX 7 electric MPV"/>
+  </div>
+  <div class="container hero-bottom"><span>PRE-BOOKED CHAUFFEUR SERVICE</span><span>Explore our services <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v17m-6-6 6 6 6-6" /></svg></span></div>
+</section>
+<section class="promise" id="why">
+<div class="container promise-grid"><div class="promise-caption"><p class="eyebrow light">The Naviget promise</p><p class="small" style="color:#96a9c3;max-width:205px">Pre-booked rides, with a team accountable for your journey.</p></div>
+<div><h2 aria-label="No last-minute cancellations. No fare surprises. Just a ride that shows up." class="promise-sentence"><span class="word">No</span> <span class="word">last-minute</span> <span class="word">cancellations.</span> <span class="word">No</span> <span class="word">fare</span> <span class="word">surprises.</span> <span class="word">Just</span> <span class="word">a</span> <span class="word">ride</span> <span class="word blue">that</span> <span class="word blue">shows</span> <span class="word blue">up.</span></h2>
+<p class="promise-description">When getting there matters, every small detail matters too. We take care of the ride so you can focus on everything else.</p>
+<div class="promise-mini"><div><strong>Confirmed rides</strong><span>Scheduled in advance and backed by operations.</span></div><div><strong>Fixed fares</strong><span>Know the price before the trip.</span></div><div><strong>Trained chauffeurs</strong><span>Background-verified, with professional passenger service.</span></div><div><strong>24/7 human support</strong><span>Reach a real person by phone, day or night.</span></div></div>
+</div></div></section>
+<section class="section" id="rides"><div class="container">
+<div class="section-heading"><div class="reveal"><p class="eyebrow">Our services</p><h2 class="section-title">Chauffeur services<br/>for every trip</h2></div><p class="lede reveal">Book a one-way airport transfer, a car by the hour, an outstation trip or travel for your organisation.</p></div>
+<div class="services-grid">
+<article class="service-card"><img src="/images/homepage-concierge/airport-terminal.webp" alt="Airport terminal at dusk" loading="lazy" width="1000" height="1240" decoding="async"/><div class="card-meta"><span>01 / Airport</span><span>Pre-booked</span></div><div class="card-content"><h3>Airport<br/>transfers</h3><p>Scheduled airport pickups and drops, with flight tracking and luggage assistance.</p><a class="card-link" href="/airport-cabs/">Explore premium airport transfers <span aria-hidden="true">↗</span></a></div></article>
+<article class="service-card"><img src="/images/homepage-concierge/hourly-car-interior.webp" alt="Comfortable vehicle cabin during an hourly rental" loading="lazy" width="1000" height="1240" decoding="async"/><div class="card-meta"><span>02 / Hourly hire</span><span>Flexible</span></div><div class="card-content"><h3>Hourly<br/>rentals</h3><p>Reserve a dedicated car and chauffeur for meetings, multiple stops or a full day.</p><a class="card-link" href="/ev-cabs/">Explore chauffeur-driven EV cabs <span aria-hidden="true">↗</span></a></div></article>
+<article class="service-card"><img src="/images/homepage-concierge/intercity-road.webp" alt="Scenic winding road through green hills" loading="lazy" width="1000" height="1240" decoding="async"/><div class="card-meta"><span>03 / Outstation</span><span>Long distance</span></div><div class="card-content"><h3>Intercity<br/>rides</h3><p>Pre-book one-way or return outstation travel. Choose a vehicle suited to your passengers and luggage.</p><a class="card-link" href="/outstation-cabs/">Explore outstation and intercity cabs <span aria-hidden="true">↗</span></a></div></article>
+<article class="service-card"><img src="/images/homepage-concierge/corporate-district.webp" alt="Modern office towers in an urban business district" loading="lazy" width="1000" height="1240" decoding="async"/><div class="card-meta"><span>04 / Business travel</span><span>Business</span></div><div class="card-content"><h3>Corporate<br/>mobility</h3><p>Manage employee travel, airport transfers and guest bookings with dedicated support and billing options.</p><a class="card-link" href="/contact/">Enquire about corporate mobility <span aria-hidden="true">↗</span></a></div></article>
+</div></div></section>
+<section class="section fleet" id="fleet"><div class="container"><div class="section-heading"><div class="reveal"><p class="eyebrow">Vehicle categories</p><h2 class="section-title">Our EV and premium fleet</h2></div><p class="lede reveal">Choose from electric MPVs, SUVs and crossovers, or request a premium MPV or executive sedan for your airport transfer, business trip or hourly rental. Available models vary by city.</p></div>
+<div class="fleet-grid">
+<article class="fleet-card reveal"><figure><img src="/images/homepage-concierge/byd-emax7.webp" alt="Illustrative BYD eMAX 7 electric MPV with a Naviget chauffeur" loading="lazy" width="1250" height="584" decoding="async"/></figure><div class="fleet-card-body"><span class="tag">Electric MPV</span><h3>BYD eMAX 7</h3><p>Spacious cabin and flexible luggage room for airport transfers and family trips.</p><div class="fleet-divider"></div><div class="fleet-stats"><span>Up to 4 guests*</span><span>Up to 4 bags*</span></div><a class="fleet-link" href="/byd-cabs/">Explore BYD eMAX 7 and e6 cabs <span aria-hidden="true">↗</span></a></div></article>
+<article class="fleet-card reveal"><figure><img src="/images/homepage-concierge/mahindra-xuv400-ev.webp" alt="Illustrative white Mahindra XUV400 EV studio image" loading="lazy" width="1672" height="941" decoding="async"/></figure><div class="fleet-card-body"><span class="tag">Electric SUV</span><h3 class="xuv-title"><span class="label-full">Mahindra XUV400 EV</span><span class="label-short">XUV400 EV</span></h3><p>A comfortable SUV for airport transfers, city travel and hourly rentals.</p><div class="fleet-divider"></div><div class="fleet-stats"><span>Up to 4 guests*</span><span>Up to 3 bags*</span></div><a class="fleet-link" href="/ev-cabs/">Explore electric cabs <span aria-hidden="true">↗</span></a></div></article>
+<article class="fleet-card reveal"><figure><img src="/images/homepage-concierge/mg-windsor-ev.webp" alt="White MG Windsor EV electric crossover" loading="lazy" width="1024" height="620" decoding="async"/></figure><div class="fleet-card-body"><span class="tag">Electric crossover</span><h3>MG Windsor EV</h3><p>A roomy passenger cabin, well suited to city and airport travel.</p><div class="fleet-divider"></div><div class="fleet-stats"><span>Up to 4 guests*</span><span>Up to 3 bags*</span></div><a class="fleet-link" href="/mg-windsor-ev-cab/">Explore MG Windsor EV cabs <span aria-hidden="true">↗</span></a></div></article>
+<article class="fleet-card reveal"><figure><img src="/images/homepage-concierge/toyota-innova-hycross.webp" alt="Illustrative white Toyota Innova Hycross premium MPV" loading="lazy" width="1100" height="619" decoding="async"/></figure><div class="fleet-card-body"><span class="tag">Premium MPV</span><h3>Toyota Innova Hycross</h3><p>Comfortable seating and flexible cabin space for families, business groups and longer journeys.</p><div class="fleet-divider"></div><div class="fleet-stats"><span>Family & group travel</span><span>Confirm availability</span></div><a class="fleet-link" href="https://wa.me/917481832657?text=Hi%20Naviget%2C%20I%20would%20like%20to%20enquire%20about%20a%20chauffeur-driven%20Toyota%20Innova%20Hycross." target="_blank" rel="noopener noreferrer">Enquire about Toyota Innova Hycross <span aria-hidden="true">↗</span></a></div></article>
+<article class="fleet-card reveal"><figure><img src="/images/homepage-concierge/mercedes-benz-c-class.webp" alt="Illustrative black Mercedes-Benz C-Class executive sedan" loading="lazy" width="1100" height="619" decoding="async"/></figure><div class="fleet-card-body"><span class="tag">Executive sedan</span><h3>Mercedes-Benz C-Class</h3><p>A refined chauffeur-driven sedan for airport pickups, business meetings and special occasions.</p><div class="fleet-divider"></div><div class="fleet-stats"><span>Business travel</span><span>On request</span></div><a class="fleet-link" href="https://wa.me/917481832657?text=Hi%20Naviget%2C%20I%20would%20like%20to%20enquire%20about%20a%20chauffeur-driven%20Mercedes-Benz%20C-Class." target="_blank" rel="noopener noreferrer">Enquire about Mercedes-Benz C-Class <span aria-hidden="true">↗</span></a></div></article>
+<article class="fleet-card reveal"><figure><img src="/images/homepage-concierge/bmw-5-series.webp" alt="Illustrative graphite BMW 5 Series executive sedan" loading="lazy" width="1100" height="619" decoding="async"/></figure><div class="fleet-card-body"><span class="tag">Executive sedan</span><h3>BMW 5 Series</h3><p>An executive car for corporate transfers, full-day chauffeur hire and important occasions.</p><div class="fleet-divider"></div><div class="fleet-stats"><span>Executive travel</span><span>On request</span></div><a class="fleet-link" href="https://wa.me/917481832657?text=Hi%20Naviget%2C%20I%20would%20like%20to%20enquire%20about%20a%20chauffeur-driven%20BMW%205%20Series." target="_blank" rel="noopener noreferrer">Enquire about BMW 5 Series <span aria-hidden="true">↗</span></a></div></article>
+</div><p class="small" style="margin-top:24px">*Indicative passenger and luggage capacity. Confirm the assigned vehicle and actual baggage requirements before booking. MG ZS EV and BYD e6 are also available in selected cities; <a href="/ev-cabs/">explore all electric cab categories</a>. Premium MPVs and executive sedans are subject to availability outside our electric fleet. For luxury vehicles including Mercedes-Maybach, <a href="https://wa.me/917481832657">ask the concierge</a>.</p>
+</div></section>
+<section id="chauffeurs" class="chauffeur-section"><div class="container chauffeur-layout"><div class="chauffeur-content reveal"><p class="eyebrow">Professionally trained chauffeurs</p><h2 class="section-title">A chauffeur, not just a driver.</h2><p class="lede">Your chauffeur prepares for your journey before you arrive. Trained in passenger service, they assist with luggage, greet you professionally and know the importance of being on time.</p><ul class="assurance-list"><li><div><strong>Verified before they drive</strong><span>Identity, background and police verification.</span></div></li><li><div><strong>Professional conduct</strong><span>Uniformed presentation, courteous greetings and discreet service.</span></div></li><li><div><strong>Prepared for your pickup</strong><span>Airport meet-and-greet, luggage assistance and trip briefings.</span></div></li><li><div><strong>Focused on the road</strong><span>No phone calls while driving; responsible driving standards.</span></div></li></ul></div><div class="chauffeur-media"><img src="/images/homepage-concierge/professional-chauffeur.webp" alt="Illustrative professional Naviget chauffeur beside an electric MPV" loading="lazy" width="744" height="1168" decoding="async"/></div></div></section>
+<section class="section" id="experience"><div class="container"><div class="section-heading"><div class="reveal"><p class="eyebrow">Onboard amenities</p><h2 class="section-title">What comes with your ride</h2></div><p class="lede reveal">Clean vehicles, working air conditioning and passenger assistance are part of our service standards.</p></div>
+<div class="amenities-grid"><article class="amenity reveal"><div class="amenity-img"><img src="/images/homepage-concierge/clean-cabin.webp" alt="Clean comfortable car seat" loading="lazy" width="1000" height="1240" decoding="async"/></div><div class="amenity-desc"><h3>Clean, air-conditioned cabins</h3><p>Vehicles are expected to be clean before pickup, with air conditioning throughout your journey.</p></div></article><article class="amenity reveal"><div class="amenity-img"><img src="/images/homepage-concierge/complimentary-water.webp" alt="Complimentary water bottle in a vehicle" loading="lazy" width="1000" height="1240" decoding="async"/></div><div class="amenity-desc"><h3>Onboard essentials</h3><p>Complimentary water, tissues and charging facilities where available.</p></div></article><article class="amenity reveal"><div class="amenity-img"><img src="/images/homepage-concierge/passenger-cabin.webp" alt="Comfortable passenger cabin for a family" loading="lazy" width="1000" height="1240" decoding="async"/></div><div class="amenity-desc"><h3>Passenger assistance</h3><p>Tell us in advance about luggage, elderly passengers or other assistance requirements.</p></div></article></div></div></section>
+<section class="section safety" id="safety"><div class="container safety-layout"><div class="reveal"><p class="eyebrow">Safety standards</p><h2 class="section-title">Safety is part of every ride.</h2><p class="lede">Professional chauffeur standards, dashcams and AI-assisted fatigue alerts support a more accountable ride. Our human operations team is available 24/7 by phone.</p><div class="safety-feature-list"><div class="safety-feature"><strong>Dashcam safety</strong><span>In-car cameras on equipped vehicles help review incidents and support accountability.</span></div><div class="safety-feature"><strong>AI-assisted fatigue alerts</strong><span>Driver fatigue monitoring on equipped vehicles supports timely intervention.</span></div><div class="safety-feature"><strong>24/7 human assistance</strong><span>Speak directly to our operations team on a call, not just through an app.</span></div><div class="safety-feature"><strong>Professionally trained chauffeurs</strong><span>Background verification and clear driving and service standards.</span></div></div></div><div class="safety-visual"><img src="/images/homepage-concierge/dashcam-safety.webp" alt="Vehicle safety camera technology illustration" loading="lazy" width="1600" height="1000" decoding="async"/></div></div></section>
+<section class="concierge concierge--bolt" id="concierge" aria-labelledby="concierge-heading">
+  <div class="container concierge-shell">
+    <div class="concierge-copy reveal">
+      <p class="eyebrow light">Naviget concierge</p>
+      <h2 class="section-title concierge-title" id="concierge-heading">24/7 human support.</h2>
+      <p class="lede concierge-lede">A real person is just a call or WhatsApp message away. Our team can help with booking changes, airport pickup instructions, special requests or any concern during your journey.</p>
+      <div class="concierge-actions"><a class="btn btn-white" href="tel:+917481832657">Call our support team</a><a class="btn btn-ghost concierge-call-alt" href="https://wa.me/917481832657" rel="noopener noreferrer" target="_blank">WhatsApp concierge <span aria-hidden="true">↗</span></a></div>
+      <p class="small concierge-note">You can also book and manage rides in the Naviget app.</p>
+    </div>
+    <div class="phone-wrap" aria-label="Naviget concierge visual">
+      <img class="concierge-visual" src="/images/homepage-concierge/whatsapp-concierge.webp" alt="Naviget concierge conversation on a phone" width="776" height="1060" loading="lazy" decoding="async"/>
+    </div>
+  </div>
+</section>
+<section class="section cities-section" id="cities"><div class="container"><p class="eyebrow reveal">Service locations</p><h2 class="section-title reveal">Premium EV cabs across India</h2><p class="lede reveal">Find chauffeur-driven EV cabs for airport transfers, hourly hire and outstation travel in our service cities. Check local availability for your route and preferred vehicle.</p><div class="city-row"><article class="city-item"><h3 class="city">Delhi NCR<span>DEL</span></h3><p class="small">Delhi · Gurugram · Noida</p><div class="city-links"><a href="/delhi-airport-cab/">Delhi NCR airport cab ↗</a><a href="/premium-chauffeur-ev-cab-delhi/">Chauffeur EV cab in Delhi NCR ↗</a></div></article><article class="city-item"><h3 class="city">Mumbai<span>BOM</span></h3><p class="small">Mumbai · Navi Mumbai</p><div class="city-links"><a href="/mumbai-airport-cab/">Mumbai airport cab ↗</a><a href="/premium-chauffeur-ev-cab-mumbai/">Chauffeur EV cab in Mumbai ↗</a></div></article><article class="city-item"><h3 class="city">Bengaluru<span>BLR</span></h3><p class="small">Bangalore · Kempegowda Airport</p><div class="city-links"><a href="/bangalore-airport-cab/">Bengaluru airport cab ↗</a><a href="/premium-chauffeur-ev-cab-bangalore/">Chauffeur EV cab in Bengaluru ↗</a></div></article><article class="city-item"><h3 class="city">Hyderabad<span>HYD</span></h3><p class="small">HITEC City · Shamshabad</p><div class="city-links"><a href="/hyderabad-airport-cab/">Hyderabad airport cab ↗</a><a href="/premium-chauffeur-ev-cab-hyderabad/">Chauffeur EV cab in Hyderabad ↗</a></div></article><article class="city-item"><h3 class="city">Kolkata<span>CCU</span></h3><p class="small">Kolkata · Airport transfers</p><div class="city-links"><a href="/kolkata-airport-cab/">Kolkata airport cab ↗</a><a href="https://wa.me/917481832657?text=Hi%20Naviget%2C%20I%27d%20like%20a%20chauffeur%20EV%20cab%20in%20Kolkata.">Chauffeur EV cab in Kolkata ↗</a></div></article><article class="city-item"><h3 class="city">Pune<span>PNQ</span></h3><p class="small">Pune · Airport transfers</p><div class="city-links"><a href="/pune-airport-cab/">Pune airport cab ↗</a><a href="/premium-chauffeur-ev-cab-pune/">Chauffeur EV cab in Pune ↗</a></div></article></div><p class="small" style="margin-top:26px">For other locations and special vehicle requests, contact our concierge.</p></div></section>
+<section class="section travel-section" id="travel"><div class="container">
+<div class="section-heading"><div><p class="eyebrow">Plan your journey</p><h2 class="section-title">Outstation routes and travel guides</h2></div><p class="lede">Explore popular intercity routes, estimated driving distances and weekend itineraries before booking an outstation cab.</p></div>
+<div class="route-grid"><article><h3>Popular intercity cab routes</h3><a href="/delhi-to-agra-cab/">Delhi to Agra cab ↗</a><a href="/delhi-to-jaipur-cab/">Delhi to Jaipur cab ↗</a><a href="/bangalore-to-mysore-cab/">Bangalore to Mysore cab ↗</a><a href="/bangalore-to-coorg-cab/">Bangalore to Coorg cab ↗</a><a href="/pune-to-mumbai-cab/">Pune to Mumbai cab ↗</a><a href="/hyderabad-to-srisailam-cab/">Hyderabad to Srisailam cab ↗</a><a class="learn-link" href="/outstation-cabs/">All outstation cab routes ↗</a></article>
+<article><h3>Weekend getaways and itineraries</h3><a href="/weekend-getaways-from-delhi/">Weekend getaways from Delhi ↗</a><a href="/places-to-visit-within-5-hours-from-delhi/">Places within five hours of Delhi ↗</a><a href="/one-day-trips-from-bangalore/">One-day trips from Bangalore ↗</a><a href="/weekend-getaways-from-hyderabad/">Weekend getaways from Hyderabad ↗</a><a href="/weekend-getaways-from-mumbai/">Weekend getaways from Mumbai ↗</a><a href="/weekend-getaways-from-pune/">Weekend getaways from Pune ↗</a><a class="learn-link" href="/travel-guides/">All travel guides ↗</a></article></div>
+</div></section><section class="press" aria-label="Media coverage"><div class="container press-inner"><p class="eyebrow">Naviget in the news</p><div><a href="https://inc42.com/startups/30-startups-to-watch-startups-that-caught-our-eye-in-may-2026/" target="_blank" rel="noopener noreferrer">Inc42 ↗</a><a href="https://www.globalventureplay.com/p/indias-most-loved-cab-company-is" target="_blank" rel="noopener noreferrer">Global Venture Play ↗</a><a href="https://startuppedia.in/startup-stories/naviget-was-founded-by-anmol-sharma-and-yash-garg-two-bengaluru-based-entrepreneurs-11836882" target="_blank" rel="noopener noreferrer">Startup Pedia ↗</a><a href="https://www.talkorbis.com/interviews/naviget-building-indias-premium-ev-cab-network/" target="_blank" rel="noopener noreferrer">Talk Orbis ↗</a></div></div></section><section class="section faq" id="faq"><div class="container faq-layout"><div><p class="eyebrow">Booking information</p><h2 class="section-title">Frequently asked questions</h2></div><div class="faq-list">
+<details><summary>How do I book a Naviget ride?</summary><p>Use the Naviget app on iPhone or Android to schedule a ride, or contact our WhatsApp concierge for booking assistance.</p></details>
+<details><summary>Can I schedule an airport pickup?</summary><p>Yes. Select your airport, terminal and pickup time in advance. Share your flight number for arrival pickups so our team can track your flight. Availability depends on the city and date.</p></details>
+<details><summary>Are fares fixed?</summary><p>Naviget uses upfront pricing without demand-based surge fares. Review applicable tolls, parking, waiting fees and add-ons before confirming your ride.</p></details>
+<details><summary>Can I request a child seat or elderly assistance?</summary><p>You can ask our concierge about special requests. Availability varies, so please make your request before confirming a ride.</p></details>
+<details><summary>What if my plans change?</summary><p>You can review booking-specific cancellation rules in the app. For general rules, see our <a href="/policies/naviget_refund/" style="color:var(--blue);text-decoration:underline">Refund and Cancellation Policy</a>.</p></details>
+<details><summary>Which cities have Naviget premium chauffeur-driven EV cabs?</summary><p>Delhi NCR, Mumbai, Bengaluru (Bangalore), Hyderabad, Kolkata and Pune. Confirm the available car and service for your specific pickup address and travel date.</p></details><details><summary>Can I book a BYD premium airport cab?</summary><p>Yes, you can request a BYD eMAX 7 or e6, subject to availability. See our <a href="/byd-cabs/">BYD cab guide</a> for luggage and booking information.</p></details>
+<details><summary>Can I hire a Toyota Innova Hycross, Mercedes-Benz C-Class or BMW 5 Series with a chauffeur?</summary><p>Yes. In addition to our premium EV cabs, you can enquire about a Toyota Innova Hycross for group or family travel, or a Mercedes-Benz C-Class or BMW 5 Series for executive airport transfers, corporate travel and hourly chauffeur hire. Confirm the model, fare and availability for your city and travel dates with our <a href="#concierge">concierge team</a>.</p></details></div></div></section>
+<section class="closing" id="download"><div class="container"><p class="eyebrow" style="color:#d8e8ff">Book with Naviget</p><h2>Book your next ride</h2><p>Schedule an airport transfer, hourly rental or outstation cab through the app or our WhatsApp concierge.</p><div class="btn-row"><a class="btn btn-white" href="https://apps.apple.com/in/app/naviget/id6749488969" target="_blank" rel="noopener">Download for iPhone ↗</a><a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.ojicabs.oji" target="_blank" rel="noopener">Get it on Android ↗</a><a class="btn btn-ghost" href="https://wa.me/917481832657" target="_blank" rel="noopener noreferrer">Book via WhatsApp ↗</a></div></div></section>
+</main>
+<script is:inline>
+(() => {
+  const promise = document.querySelector('#why');
+  const words = [...document.querySelectorAll('#why .promise-sentence .word')];
+  if (!promise || !words.length) return;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let pending = false;
+  const update = () => {
+    pending = false;
+    if (motion.matches) { promise.classList.remove('promise-animated'); return; }
+    promise.classList.add('promise-animated');
+    const r = promise.getBoundingClientRect();
+    const progress = Math.max(0, Math.min(1, (innerHeight*.72-r.top)/(innerHeight*.68+r.height*.22)));
+    const lit = Math.round(progress*words.length);
+    words.forEach((el,i) => el.classList.toggle('is-on',i<lit));
+  };
+  const schedule = () => { if (!pending) { pending=true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
+  motion.addEventListener?.('change',schedule);
+  update();
+})();
+</script>
 
-<DefaultLayout title="Naviget - Premium Airport and Rental Rides">
-    <section>
-        <div class="mx-auto">
-            <div class="min-h-[95vh] items-center flex justify-center backdrop-blur-md backdrop-saturate-70">
-                <div class="grid lg:grid-cols-12 gap-8 items-center px-4 lg:px-16">
-                    <div class="lg:col-span-5">
-                        <h1 class="text-5xl md:text-6xl lg:text-7xl mb-8 lg:mb-16 font-semibold text-gray-800">
-                            Nothing fancy just reliable rides
-                        </h1>
-
-                        <a
-                            type="button"
-                            class="inline-flex items-center justify-center text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium text-base px-5 py-3 focus:outline-none transition-colors app-download cursor-pointer mb-2"
-                            title="Download Naviget"
-                        >
-                            Download Naviget
-                            <svg
-                                class="w-5 h-5 ms-1.5 -me-0.5"
-                                aria-hidden="true"
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="24"
-                                height="24"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    stroke="currentColor"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="3"
-                                    d="M19 12H5m14 0-4 4m4-4-4-4"
-                                ></path>
-                            </svg>
-                        </a>
-
-                        <a
-                            type="button"
-                            class="inline-flex items-center justify-center text-blue-600 hover:bg-blue-100 hover:text-blue-900 box-border border focus:ring-4 focus:ring-brand-medium shadow-xs font-medium text-base px-5 py-3 focus:outline-none transition-colors"
-                            href="https://wa.me/+917481832657"
-                            title="Naviget Concierge"
-                        >
-                            Book via Concierge
-                            <svg
-                                class="w-5 h-5 ms-1.5 -me-0.5"
-                                aria-hidden="true"
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="24"
-                                height="24"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    stroke="currentColor"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="3"
-                                    d="M19 12H5m14 0-4 4m4-4-4-4"
-                                ></path>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="lg:col-span-7">
-                        <img
-                            class="rounded-3xl mx-auto w-full saturate-100"
-                            src="/images/rider.webp"
-                            alt="Pre scheduled cabs on Naviget to travel with family, friends and coworkers."
-                        />
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex justify-center min-h-[50vh] bg-neutral-primary">
-                <div class="max-w-7xl items-center text-center px-4">
-                    <div class="uppercase text-2xl">
-                        For people who value reliability...
-                    </div>
-                    <div class="text-4xl md:text-6xl mt-4 leading-heading-none md:leading-20">
-                        With No Cancellation, Transparent Fares, Professional
-                        Chauffeurs, AI-powered Dashcams for added safety, and
-                        24/7 "Human" support
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex justify-center mt-20">
-                <div class="max-w-7xl px-4">
-                    <h2 class="text-center font-semibold text-gray-800 text-5xl md:text-6xl my-4">
-                        Move Your
-                        <span class="text-blue-900"> Way </span>
-                    </h2>
-                    <div class="text-gray-800 text-center text-3xl mb-10">
-                        Transportation for every journey and occasion
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-                        <div class="flex flex-col">
-                            <div class="bg-[url(/images/airport_transfer.webp)] h-80 bg-no-repeat bg-cover rounded-base mb-5"></div>
-                            <h3 class="text-3xl">Airport Transfers</h3>
-                            <p>
-                                Arrive on time, every time. Professional
-                                chauffeurs, flight tracking, and a seamless
-                                airport experience.
-                            </p>
-                        </div>
-                        <div class="flex flex-col">
-                            <div class="bg-[url(/images/hourly_rentals.webp)] h-80 bg-no-repeat bg-cover rounded-base mb-5"></div>
-                            <h3 class="text-3xl">Hourly & Daily Rentals</h3>
-                            <p>
-                                Stay on schedule with the same car and
-                                chauffeur. Perfect for back-to-back meetings and
-                                comfortable travel without the hassle of
-                                switching rides.
-                            </p>
-                        </div>
-                        <div class="flex flex-col">
-                            <div class="bg-[url(/images/inter_city.webp)] h-80 bg-no-repeat bg-cover rounded-base mb-5"></div>
-                            <h3 class="text-3xl">Inter City</h3>
-                            <p>
-                                Trustworthy long-distance rides for family and
-                                friends. Stress-free, every trip.
-                            </p>
-                        </div>
-                        <div class="flex flex-col bg-white">
-                            <div class="bg-[url(/images/hourly_rentals.webp)] bg-no-repeat bg-cover rounded-base mb-5">
-                                <div class="items-center justify-center flex h-80 backdrop-blur-2xl rounded-base text-white font-bold text-3xl">
-                                    Coming Soon
-                                </div>
-                            </div>
-                            <h3 class="text-3xl">City Rides</h3>
-                            <p>
-                                Your daily commute for work, school, shopping
-                                and more
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex flex-col justify-center gap-8 items-center my-4 min-h-[90vh]">
-                <div class="max-w-7xl px-4 text-center">
-                    <h2 class="text-center font-semibold text-heading text-5xl md:text-6xl my-4">
-                        The Right vehicle,
-                        <span class="text-blue-900"> Every time </span>
-                    </h2>
-                    <div class="text-gray-800 text-center text-3xl">
-                        Ride for every journey and occasion
-                    </div>
-                </div>
-                <div class="max-w-full">
-                    <div class="overflow-x-scroll max-w-7xl mx-auto snap-x flex gap-8 px-2 md:px-0">
-                        <div class="shrink-0 snap-start max-w-[95vw] w-100 h-120 bg-linear-to-br from-white to-30% to-gray-300 flex flex-col">
-                            <div class="my-5 flex flex-2">
-                                <img
-                                    class="mx-auto mt-auto"
-                                    src="/images/byd_white.webp"
-                                    alt="BYD eMax 7"
-                                />
-                            </div>
-                            <div class="m-5 flex flex-col flex-1 text-black/60 text-lg">
-                                <div class="flex flex-row">
-                                    <img
-                                        class="h-8 w-8"
-                                        src="/images/people.svg"
-                                        alt="person count:"
-                                    />
-                                    <span class="p-1">4</span>
-                                    <img
-                                        class="h-8 w-8"
-                                        src="/images/luggage.svg"
-                                        alt="luggage count:"
-                                    />
-                                    <span class="p-1">4</span>
-                                </div>
-                                <div>BYD eMax 7</div>
-                            </div>
-                        </div>
-                        <div class="shrink-0 snap-start w-100 h-120 max-w-[95vw] bg-linear-to-br from-white to-30% to-gray-300 flex flex-col">
-                            <div class="m-5 flex flex-2">
-                                <img
-                                    class="mx-auto mt-auto"
-                                    src="/images/mg_zs_white.webp"
-                                    alt="MG ZS Ev"
-                                />
-                            </div>
-                            <div class="m-5 flex flex-col flex-1 text-black/60 text-lg">
-                                <div class="flex flex-row">
-                                    <img
-                                        class="h-8 w-8"
-                                        src="/images/people.svg"
-                                        alt="person count:"
-                                    />
-                                    <span class="p-1">4</span>
-                                    <img
-                                        class="h-8 w-8"
-                                        src="/images/luggage.svg"
-                                        alt="luggage count:"
-                                    />
-                                    <span class="p-1">3</span>
-                                </div>
-                                <div>MG ZS</div>
-                            </div>
-                        </div>
-                        <div class="shrink-0 snap-start w-100 h-120 max-w-[95vw] bg-linear-to-br from-white to-30% to-gray-300 flex flex-col">
-                            <div class="m-5 flex flex-2">
-                                <img
-                                    class="mx-auto mt-auto"
-                                    src="/images/windsor_white.webp"
-                                    alt="MG Windsor"
-                                />
-                            </div>
-                            <div class="m-5 flex flex-col flex-1 text-black/60 text-lg">
-                                <div class="flex flex-row">
-                                    <img
-                                        class="h-8 w-8"
-                                        src="/images/people.svg"
-                                        alt="person count:"
-                                    />
-                                    <span class="p-1">4</span>
-                                    <img
-                                        class="h-8 w-8"
-                                        src="/images/luggage.svg"
-                                        alt="luggage count:"
-                                    />
-                                    <span class="p-1">3</span>
-                                </div>
-                                <div>MG Windsor</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-black pt-10 md:pt-30">
-                <div class="max-w-7xl mx-auto grid grid-cols-5 w-full">
-                    <div class="col-span-5 md:col-span-2 flex order-last md:order-first">
-                        <img
-                            class="mx-auto mt-auto"
-                            src="/images/chauffeur_photo.webp"
-                            alt="Naviget Chauffeur"
-                        />
-                    </div>
-                    <div class="col-span-5 md:col-span-3 text-neutral-primary flex flex-col pl-2 pb-2">
-                        <h3 class="text-5xl font-semibold mb-5">
-                            Hi, I am your Chauffeur
-                        </h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-xl">
-                            <div>
-                                I've passed multiple background and police
-                                verifications.
-                            </div>
-                            <div>
-                                I help with luggage handling, so you don't have
-                                to.
-                            </div>
-                            <div>
-                                I don't take calls while driving. Safety comes
-                                first.
-                            </div>
-                            <div>
-                                I arrive on time and never cancel confirmed
-                                rides.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex justify-center min-h-[80vh] items-center">
-                <div class="w-full max-w-7xl px-4">
-                    <h2 class="text-center font-semibold text-gray-800 text-5xl md:text-6xl my-4">
-                        Premium Comes
-                        <span class="text-blue-900"> Standard </span>
-                    </h2>
-                    <div class="text-gray-800 text-center text-3xl mb-10">
-                        Comfort, convenience and care in every ride
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div class="flex flex-col rounded-base bg-[url(/images/seat_choice.webp)] h-80 bg-no-repeat bg-cover justify-end">
-                            <div class="text-2xl border m-3 rounded-base text-amber-100 p-2 backdrop-brightness-30">
-                                Seat preference as per your request
-                            </div>
-                        </div>
-                        <div class="flex flex-col rounded-base bg-[url(/images/complimentary_addon.webp)] h-80 bg-no-repeat bg-cover justify-end">
-                            <div class="text-2xl border m-3 rounded-base text-amber-100 p-2 backdrop-brightness-30">
-                                Complimentary Add Ons
-                            </div>
-                        </div>
-                        <div class="flex flex-col rounded-base bg-[url(/images/safety_first.webp)] h-80 bg-no-repeat bg-cover justify-end">
-                            <div class="text-2xl border m-3 rounded-base text-amber-100 p-2 backdrop-brightness-30">
-                                Safety First
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-black pt-20 mt-20">
-                <div class="max-w-7xl mx-auto w-full text-neutral-primary px-4">
-                    <h2 class="text-5xl font-semibold mb-5 md:text-center">
-                        Your personal Assistant
-                    </h2>
-                    <div class="md:text-center text-xl text-neutral-secondary-strong mb-10">
-                        Whatsapp Concierge
-                    </div>
-                    <div class="grid grid-cols-5">
-                        <div class="col-span-5 md:col-span-2 flex order-last md:order-first">
-                            <img
-                                class="mx-auto mt-auto px-5"
-                                src="/images/whatsapp_concierge.webp"
-                                alt="Naviget Concierge"
-                            />
-                        </div>
-                        <div class="col-span-5 md:col-span-3 text-neutral-primary flex flex-col justify-center mb-2">
-                            <h3 class="text-3xl font-bold mb-5">
-                                Let us Manage
-                            </h3>
-                            <p class="text-lg">
-                                A travel concierge Premium travel rarely fits
-                                into a standard booking flow. From special
-                                requests and schedule changes to personalized
-                                ride arrangements, your dedicated concierge is
-                                available whenever you need assistance.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="px-4 min-h-[90vh] flex flex-col items-center justify-center">
-                <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-10">
-                    <div class="flex flex-col justify-center">
-                        <h2 class="font-semibold text-gray-800 text-5xl md:text-6xl lg:text-7xl mb-10 mt-10">
-                            Intelligent
-                            <span class="text-blue-900"> Safeguards. </span>
-                        </h2>
-                        <p class="text-2xl">
-                            Our AI systems monitor chauffeur fatigue, trip
-                            activity, and in-cabin conditions in real time,
-                            helping maintain the highest standards of
-                            professionalism, accountability, and passenger care.
-                        </p>
-
-                        <p>
-                            All dashcam footage is automatically deleted within
-                            15 days, unless required for incident resolution.
-                        </p>
-                    </div>
-                    <div>
-                        <img
-                            class="mx-auto mt-auto p-5"
-                            src="/images/dashcam.webp"
-                            alt="Vehicle Dashcam Safety"
-                        />
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-black pt-30 my-10">
-                <div class="mx-auto w-full text-neutral-primary pl-2 md:pl-20">
-                    <h2 class="text-6xl md:text-7xl font-semibold mb-5 uppercase font-mbcorpo">
-                        When only the <br />
-                        <span class="text-[#E3C682]"> finest will do </span>
-                    </h2>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2">
-                        <div class="text-neutral-primary flex flex-col justify-center mb-10">
-                            <p class="text-lg lg:text-2xl">
-                                Arrive in exceptional comfort aboard a
-                                chauffeur-driven Mercedes-Maybach. From airport
-                                arrivals to executive engagements and milestone
-                                celebrations, every detail is designed around
-                                discretion, elegance, and effortless luxury.
-                            </p>
-                        </div>
-                        <div class="flex items-end">
-                            <img
-                                class="relative top-8 lg:top-16"
-                                src="/images/maybach.webp"
-                                alt="Mercedes Maybach"
-                            />
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex flex-col justify-center min-h-[80vh] items-center">
-                <div class="w-full max-w-7xl px-4 mb-10">
-                    <h2 class="text-center font-semibold text-gray-800 text-5xl md:text-6xl">
-                        Consistent Experience Across Cities
-                    </h2>
-                </div>
-
-                <div class="overflow-x-scroll snap-x flex gap-8 mx-10 max-w-[95vw]">
-                    <div class="shrink-0 snap-start w-100 h-100 max-w-[95vw] max-h-[95vw] bg-[url(/images/blr_city.webp)] bg-contain bg-no-repeat flex flex-col"></div>
-                    <div class="shrink-0 snap-start w-100 h-100 max-w-[95vw] max-h-[95vw] bg-[url(/images/delhi_city.webp)] bg-contain bg-no-repeat flex flex-col"></div>
-                    <div class="shrink-0 snap-start w-100 h-100 max-w-[95vw] max-h-[95vw] bg-[url(/images/hyd_city.webp)] bg-contain bg-no-repeat flex flex-col"></div>
-                    <div class="shrink-0 snap-start w-100 h-100 max-w-[95vw] max-h-[95vw] bg-[url(/images/mumbai_city.webp)] bg-contain bg-no-repeat flex flex-col"></div>
-                    <div class="shrink-0 snap-start w-100 h-100 max-w-[95vw] max-h-[95vw] bg-[url(/images/pune_city.webp)] bg-contain bg-no-repeat flex flex-col"></div>
-                </div>
-            </div>
-
-            <div class="flex justify-center">
-                <div class="max-w-7xl px-4">
-                    <h2 class="text-heading text-3xl font-semobild my-4">
-                        Media Coverage
-                    </h2>
-                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                        <div class="bg-red-500 rounded-base justify-center items-center flex p-5">
-                            <a
-                                class="m-auto"
-                                target="_blank"
-                                rel="external nofollow"
-                                href="https://inc42.com/startups/30-startups-to-watch-startups-that-caught-our-eye-in-may-2026/#:~:text=Naviget%20%7C%20Building%20An%20EV%2DFirst%20Airport%20Mobility%20Network"
-                                title="Inc42"
-                            >
-                                <img
-                                    class="h-auto max-w-full"
-                                    src="https://inc42.com/wp-content/uploads/2018/07/inc42-logo.svg"
-                                    alt="Inc42 30 startups to watch in May 2026"
-                                />
-                            </a>
-                        </div>
-
-                        <div class="bg-white rounded-base justify-center items-center flex px-5">
-                            <a
-                                class="m-auto"
-                                target="_blank"
-                                rel="external nofollow"
-                                href="https://www.globalventureplay.com/p/indias-most-loved-cab-company-is"
-                                title="Global venture play"
-                            >
-                                <img
-                                    class="m-auto sm:w-1/2"
-                                    src="/images/gvp.png"
-                                    alt="Global venture play - A dead startup just handed someone a market"
-                                />
-                            </a>
-                        </div>
-
-                        <div class="bg-white rounded-base justify-center items-center flex p-5">
-                            <a
-                                class="m-auto"
-                                target="_blank"
-                                rel="external nofollow"
-                                href="https://startuppedia.in/startup-stories/naviget-was-founded-by-anmol-sharma-and-yash-garg-two-bengaluru-based-entrepreneurs-11836882"
-                                title="Startuppedia"
-                            >
-                                <img
-                                    class="h-auto max-w-full rounded-base"
-                                    src="https://img-cdn.publive.online/fit-in/360x160/filters:format(webp)/startuppedia/media/agency_attachments/a0o0itom23hdjpr3t3y0.png"
-                                    alt="Startuppedia News Article"
-                                />
-                            </a>
-                        </div>
-
-                        <div class="bg-red-600 rounded-base justify-center items-center flex p-5">
-                            <a
-                                class="m-auto"
-                                target="_blank"
-                                rel="external nofollow"
-                                href="https://www.talkorbis.com/interviews/naviget-building-indias-premium-ev-cab-network/"
-                                title="Talkorbis"
-                            >
-                                <img
-                                    class="h-auto max-w-full"
-                                    src="https://www.talkorbis.com/wp-content/uploads/2025/12/talk-orbis-whit-160x29.png"
-                                    alt="Talkorbis News Article"
-                                />
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
 </DefaultLayout>
+<style>
+
+/* Naviget — a lightweight, responsive, editable static site. */
+.ng-concierge-home{--ink:#101b2a;--muted:#5c6878;--blue:#3179f6;--blue-dark:#225fcf;--line:#e5eaf1;--surface:#f5f7fb;--white:#fff;--night:#071529;--max:1300px;--gutter:clamp(22px,5.1vw,88px);--radius:26px;--ease:cubic-bezier(.22,.72,.18,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}.ng-concierge-home{margin:0;background:#fff;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}body.menu-open{overflow:hidden}a{color:inherit;text-decoration:none}button{font:inherit}img{display:block;width:100%}button,a,summary{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}::selection{background:#c2d9ff;color:#071b42}.container{width:min(100% - 2*var(--gutter),var(--max));margin-inline:auto}.eyebrow{font-size:.73rem;font-weight:750;letter-spacing:.18em;text-transform:uppercase;color:#4978a9;margin:0 0 20px}.eyebrow.light{color:#9bbcf7}.display{font-weight:660;letter-spacing:-.072em;line-height:1.035;margin:0}.section-title{font-size:clamp(2.55rem,5.6vw,5.7rem);letter-spacing:-.07em;line-height:1.06;font-weight:650;margin:0}.lede{color:var(--muted);font-size:clamp(1.03rem,1.38vw,1.21rem);line-height:1.65;max-width:55ch}.small{font-size:.9rem;color:var(--muted);line-height:1.6}.btn{display:inline-flex;justify-content:center;align-items:center;gap:12px;border:1px solid transparent;border-radius:999px;padding:15px 24px;min-height:52px;font-size:.9rem;font-weight:700;line-height:1.15;white-space:nowrap;transition:transform .25s var(--ease),background .25s,border .25s,box-shadow .25s;cursor:pointer}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--blue);color:#fff;box-shadow:0 10px 26px #3179f622}.btn-primary:hover{background:var(--blue-dark)}.btn-outline{border-color:#cbd6e5;background:#fff;color:var(--ink)}.btn-outline:hover{border-color:var(--blue);background:#f7faff}.btn-white{background:#fff;color:#0a1c37}.btn-ghost{border-color:#486687;color:#fff;background:transparent}.btn svg{width:17px;height:17px}.skip-link{position:fixed;z-index:999;top:-90px;left:16px;background:#fff;color:#000;padding:14px}.skip-link:focus{top:12px}
+/* Hero: centered editorial copy above an edge-to-edge photograph */
+.hero{background:#f7f9fb;overflow:hidden}
+.hero-intro{padding:clamp(78px,8vw,126px) 0 clamp(56px,5vw,80px);text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero h1{font-size:clamp(2.9rem,5.1vw,5.35rem);line-height:1.09;letter-spacing:-.065em;font-weight:700;max-width:100%;text-wrap:balance}
+.hero-lede{max-width:660px;margin:30px auto 29px;color:#57616c;font-size:clamp(1rem,1.35vw,1.18rem);line-height:1.65;text-wrap:pretty}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero-helper{font-size:.82rem;color:#74808e;line-height:1.5;margin:17px 0 0}
+.hero-visual{width:100%;overflow:hidden;background:#e8eff8}
+.hero-visual img{width:100%;height:clamp(420px,49vw,730px);object-fit:cover;object-position:center 49%;animation:hero-photo 1.5s cubic-bezier(.2,.75,.25,1) both}
+.hero-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #dfe8f4;padding:16px 0 18px;color:#596b81;font-size:.72rem;font-weight:650;letter-spacing:.12em;text-transform:uppercase}
+.hero-bottom span:last-child{display:flex;align-items:center;gap:10px}.hero-bottom svg{width:18px;height:18px}
+.hero-intro h1,.hero-lede,.hero-actions,.hero-helper{animation:hero-enter .85s cubic-bezier(.22,.72,.18,1) both}
+.hero-lede{animation-delay:.1s}.hero-actions{animation-delay:.19s}.hero-helper{animation-delay:.26s}
+@keyframes hero-enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hero-photo{from{opacity:.65;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+@media(min-width:850px){.hero h1{white-space:nowrap}}
+/* Promise */
+.promise{background:var(--night);color:white;padding:clamp(105px,14vw,210px) 0;min-height:88vh;display:grid;align-items:center}.promise-grid{display:grid;grid-template-columns:.32fr 1fr;gap:clamp(25px,7vw,120px);align-items:start}.promise-caption{padding-top:15px}.promise-sentence{font-size:clamp(2.7rem,5.45vw,6.55rem);font-weight:625;line-height:1.13;letter-spacing:-.067em;max-width:1050px;margin:0}.promise-sentence .word{color:#8493a9;transition:color .2s}.promise-sentence .word.is-on{color:white}.promise-sentence .word.blue{color:#5c98ff}.promise-description{color:#a1b1c8;font-size:1.02rem;max-width:600px;line-height:1.6;margin-top:37px}.promise-mini{margin-top:55px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-top:1px solid #30415a;padding-top:27px}.promise-mini div{border-right:1px solid #30415a;padding-right:10px}.promise-mini div:last-child{border:0}.promise-mini strong{display:block;font-size:1.04rem;margin-bottom:7px;font-weight:630}.promise-mini span{font-size:.8rem;color:#9eb0c7;line-height:1.45}
+/* Common sections */
+.section{padding:clamp(92px,10vw,170px) 0}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:44px}.section-heading .lede{max-width:390px;margin:0}.section-heading h2{max-width:790px}.section-intro{max-width:700px}.light-bg{background:#f5f7fa}.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(45px,8vw,120px)}
+/* services */
+.services-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}.service-card{grid-column:span 6;border-radius:var(--radius);position:relative;overflow:hidden;min-height:clamp(320px,39vw,500px);background:#071529;color:#fff;isolation:isolate;transition:transform .45s var(--ease)}.service-card:nth-child(2),.service-card:nth-child(3){min-height:clamp(320px,32vw,420px)}.service-card:hover{transform:translateY(-5px)}.service-card img{position:absolute;inset:0;height:100%;object-fit:cover;transition:transform .8s var(--ease);z-index:-2}.service-card:hover img{transform:scale(1.05)}.service-card:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(19,21,26,.38),rgba(49,38,30,.13) 34%,rgba(42,32,29,.65) 72%,rgba(12,17,26,.95)),linear-gradient(120deg,rgba(255,232,204,.13),transparent 58%)}.service-card .card-meta{position:absolute;top:28px;left:30px;right:30px;display:flex;align-items:center;justify-content:space-between;font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}.service-card .card-content{position:absolute;bottom:31px;left:31px;right:31px}.service-card h3{font-size:clamp(2.1rem,3.2vw,3.7rem);line-height:1.09;letter-spacing:-.055em;font-weight:620;margin:0 0 11px}.service-card p{max-width:440px;color:#e0e6ed;margin:0;line-height:1.55;font-size:.94rem}.service-card .arrow-round{position:absolute;right:0;bottom:0;border:1px solid #ffffffaa;border-radius:99px;width:45px;height:45px;display:grid;place-items:center}
+/* Fleet */
+.fleet{background:var(--surface)}.fleet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.fleet-card{background:#fff;border:1px solid #e9edf4;border-radius:22px;overflow:hidden;transition:box-shadow .3s,transform .3s var(--ease)}.fleet-card:hover{box-shadow:0 22px 65px #142b4b13;transform:translateY(-4px)}.fleet-card figure{margin:0;background:#eef3fa;display:grid;place-items:center;height:clamp(190px,20vw,270px);overflow:hidden}.fleet-card img{object-fit:contain;height:100%;padding:12px;transition:transform .4s}.fleet-card:hover img{transform:scale(1.04)}.fleet-card-body{padding:27px}.fleet-card .tag{display:inline-block;border-radius:99px;padding:7px 11px;background:#eff5ff;color:#2369cb;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:15px}.fleet-card h3{font-size:1.65rem;letter-spacing:-.05em;margin:0 0 6px}.fleet-card p{font-size:.89rem;color:var(--muted);line-height:1.5;margin:0}.fleet-card .fleet-divider{height:1px;background:var(--line);margin:23px 0 17px}.fleet-card .fleet-stats{display:flex;gap:20px;color:#5e6b7e;font-size:.81rem;line-height:1.5}
+/* Human experience */
+.chauffeur-section{background:#dbe9fc;overflow:hidden}.chauffeur-layout{display:grid;grid-template-columns:.92fr 1.08fr;gap:7vw;align-items:center}.chauffeur-media{background:#08172c;position:relative;min-height:clamp(470px,55vw,710px);border-radius:26px 26px 0 0;overflow:hidden;align-self:end}.chauffeur-media img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;object-position:center top}.chauffeur-content{padding:65px 0}.chauffeur-content .section-title{max-width:570px}.assurance-list{list-style:none;padding:0;margin:35px 0 0}.assurance-list li{border-top:1px solid #b7cbe5;padding:17px 0;font-size:1rem;display:flex;gap:18px;align-items:center}.assurance-list li:before{content:"✓";display:grid;place-items:center;border-radius:99px;width:27px;height:27px;background:#fff;color:var(--blue);font-size:.89rem;flex:none}
+/* Amenities */
+.amenities-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}.amenity{border:1px solid var(--line);background:#fff;border-radius:24px;overflow:hidden}.amenity-img{height:clamp(235px,24vw,320px);background:#15233a}.amenity-img img{height:100%;object-fit:cover}.amenity-desc{padding:27px 28px 30px}.amenity-desc h3{font-size:1.37rem;letter-spacing:-.035em;margin:0 0 8px}.amenity-desc p{font-size:.89rem;color:var(--muted);line-height:1.55;margin:0}
+/* Safety */
+.safety{background:#f7f9fc}.safety-layout{display:grid;grid-template-columns:.87fr 1.13fr;gap:clamp(45px,7.5vw,130px);align-items:center}.safety-visual{border-radius:25px;overflow:hidden;background:#111c32;min-height:460px}.safety-visual img{height:100%;min-height:460px;object-fit:cover}.safety-feature-list{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:32px 0 0}.safety-feature{padding-top:16px;border-top:1px solid #d2dae7}.safety-feature strong{font-size:1.03rem;display:block;margin-bottom:6px}.safety-feature span{color:var(--muted);font-size:.87rem;line-height:1.5}
+/* Concierge */
+.concierge{background:#050608;color:#fff;position:relative;overflow:hidden;padding-top:0}.concierge:before{content:"";position:absolute;inset:auto 0 28%;height:1px;background:linear-gradient(90deg,transparent,#22416c55,transparent)}.concierge:after{content:"";position:absolute;left:50%;bottom:-240px;transform:translateX(-50%);width:min(92vw,980px);height:min(92vw,980px);border-radius:50%;background:radial-gradient(circle,#2d78f933,transparent 63%);pointer-events:none}.concierge-shell{min-height:min(980px,100vh);display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative}.concierge-copy{padding:clamp(88px,10vw,122px) 0 34px;text-align:center;max-width:850px;display:grid;justify-items:center}.concierge-title{max-width:12ch}.concierge-lede{max-width:58ch;color:#9ea7b4}.concierge-actions{margin-top:14px}.concierge-copy .btn{margin-top:8px}.concierge-note{color:#7f8a99;margin-top:16px}.phone-wrap{display:flex;justify-content:center;align-items:flex-end;width:100%;padding:0;margin-top:14px;min-height:420px}.concierge-visual{display:block;width:min(100%,760px);height:auto;object-fit:contain;filter:drop-shadow(0 28px 60px rgba(0,0,0,.44));transform-origin:center bottom;transform:perspective(1200px) rotateX(16deg) translateY(22px)}/* Cities, FAQ and closing */
+.cities-section{background:#fff}.city-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}.city{border-top:1px solid #cad4e2;padding:24px 3px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:clamp(1.5rem,2.45vw,2.5rem);font-weight:600;letter-spacing:-.05em}.city span{color:#8ba8cc;font-size:.8rem;letter-spacing:0;text-transform:uppercase;font-weight:650}.faq{background:#f6f8fa}.faq-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}.faq-list{border-top:1px solid #d7dee8}.faq details{border-bottom:1px solid #d7dee8}.faq summary{list-style:none;padding:23px 40px 23px 0;cursor:pointer;font-size:1.06rem;font-weight:600;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";position:absolute;right:5px;top:22px;color:var(--blue);font-size:1.4rem;line-height:1}.faq details[open] summary:after{content:"−"}.faq details p{padding:0 24px 24px 0;margin:0;color:var(--muted);line-height:1.7;font-size:.93rem}.closing{padding:clamp(90px,12vw,170px) 0;background:var(--blue);color:#fff;text-align:center}.closing h2{font-size:clamp(3.2rem,7.3vw,7.8rem);letter-spacing:-.075em;line-height:1.01;margin:0 auto 25px;max-width:1000px;font-weight:650}.closing p{color:#ecf3ff;font-size:1.04rem;line-height:1.6}.closing .btn-row{justify-content:center;margin-top:31px}.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+/* scroll entrances */
+/* Content stays visible even if JavaScript or motion is unavailable. */.reveal{opacity:1;transform:none}
+@media(max-width:1100px){.nav-links{gap:17px}.nav-actions .btn-outline{display:none}.services-grid{gap:15px}.fleet-card-body{padding:22px}.footer-cols{gap:30px}}
+@media(max-width:900px){.ng-concierge-home{--gutter:clamp(20px,5vw,42px)}.site-header{height:74px}.nav{gap:12px}.brand{width:133px}.nav-links{display:none;position:absolute;top:74px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:18px var(--gutter) 26px;gap:0;border-bottom:1px solid var(--line);box-shadow:0 18px 30px #14203b11}.nav-links.is-open{display:flex}.nav-links a{padding:14px 0;border-bottom:1px solid #edf0f4;font-size:1rem}.nav-actions{margin-left:auto}.menu-toggle{display:block}.promise-grid{grid-template-columns:1fr;gap:20px}.promise-mini{grid-template-columns:repeat(2,1fr)}.promise-mini div:nth-child(2){border:0}.fleet-grid{grid-template-columns:repeat(2,1fr)}.fleet-card:last-child{grid-column:span 2}.fleet-card:last-child figure{height:250px}.chauffeur-layout,.safety-layout{grid-template-columns:1fr}.chauffeur-media{order:2;height:620px;min-height:0}.chauffeur-content{order:1;padding:70px 0 0}.safety-visual{min-height:360px}.safety-visual img{min-height:360px}.concierge-shell{min-height:auto}.concierge-copy{padding:86px 0 24px}.phone-wrap{min-height:0;padding:0 0 76px}.concierge-visual{width:min(92%,620px);transform:perspective(1000px) rotateX(13deg) translateY(12px)}.faq-layout{grid-template-columns:1fr;gap:20px}.footer-top{display:block}.footer-cols{margin-top:60px}.legal-container{grid-template-columns:190px 1fr;gap:35px}}
+@media(max-width:650px){.nav-actions .btn{padding:11px 13px;font-size:.79rem;min-height:41px}.promise{padding:95px 0;min-height:auto}.promise-sentence{font-size:clamp(2.45rem,10vw,4.3rem)}.promise-mini{margin-top:40px;gap:20px}.promise-mini div{border:0}.section{padding:82px 0}.section-heading{display:block;margin-bottom:27px}.section-heading .lede{margin-top:18px}.section-title{font-size:clamp(2.65rem,10vw,4.1rem)}.services-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;overflow:visible;margin:0;padding:0;scroll-snap-type:none}.service-card,.service-card:nth-child(2),.service-card:nth-child(3){grid-column:1;min-height:360px;width:100%;scroll-snap-align:none}.service-card .card-content{left:23px;right:23px;bottom:24px}.service-card .card-meta{left:23px;right:23px;top:22px}.service-card h3{font-size:2.45rem}.fleet-grid{grid-template-columns:1fr}.fleet-card:last-child{grid-column:auto}.fleet-card figure,.fleet-card:last-child figure{height:260px}.chauffeur-media{height:460px;border-radius:22px 22px 0 0}.amenities-grid{grid-template-columns:1fr}.amenity-img{height:255px}.safety-feature-list{gap:18px}.safety-visual,.safety-visual img{min-height:310px}.city-row{grid-template-columns:1fr;margin-top:28px;gap:3px}.city{padding:19px 0}.concierge-copy{padding-top:76px;padding-bottom:18px}.concierge-title{max-width:11ch}.concierge-lede{font-size:1rem;line-height:1.65}.concierge-visual{width:min(100%,340px);transform:perspective(900px) rotateX(11deg) translateY(4px)}.footer{padding-top:60px}.footer-top{padding-bottom:50px}.footer-wordmark{font-size:5rem}.footer-cols{grid-template-columns:repeat(2,1fr);column-gap:26px;row-gap:34px}.footer-bottom{display:block;line-height:1.7}.legal-hero{padding-top:80px}.legal-hero h1{font-size:clamp(3rem,11vw,4.9rem)}.legal-container{display:block;padding-top:46px;padding-bottom:90px}.legal-sidebar{display:none}.legal-body{font-size:.97rem}.legal-body h2{font-size:1.5rem}}
+@media(max-width:650px){.hero-intro{padding:65px 0 48px}.hero h1{font-size:clamp(2.5rem,8.9vw,3.65rem);line-height:1.13;white-space:normal}.hero-lede{font-size:1rem;margin:21px 0 24px}.hero-actions{width:100%;gap:10px}.hero-actions .btn{flex:1 1 100%;max-width:350px}.hero-helper{max-width:320px;margin-top:14px}.hero-visual img{height:clamp(320px,90vw,470px);object-position:53% center}.hero-bottom{font-size:.62rem}.hero-bottom span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-intro h1,.hero-lede,.hero-actions,.hero-helper,.hero-visual img{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.promise-sentence .word{color:#fff}}
+
+/* Mobile content must never depend on animation timing to be readable. */
+@media(max-width:900px){.hero-intro h1,.hero-lede,.hero-actions,.hero-helper,.hero-visual img{animation:none!important}.hero-helper{color:#596779}}
+@media(max-width:360px){.nav{gap:7px}.brand{width:110px}.nav-actions .btn{padding:9px 10px;min-height:38px;font-size:.72rem}.menu-toggle{width:37px}}
+
+/* Subtle contrast support for headlines on mixed-brightness imagery. */
+.service-card .card-meta,.service-card .card-content{text-shadow:0 2px 16px rgba(0,0,0,.48)}
+.service-card p{color:#f4f0ec}
+/* Uniform centered vehicle images: avoids awkward cropping with differently sized source photos. */
+.fleet-card figure{background:linear-gradient(145deg,#f4f7fb,#eaf0f8)}
+.fleet-card img{width:100%;height:100%;padding:0;object-fit:contain;object-position:center;transform:scale(1.04)}
+.fleet-card:hover img{transform:scale(1.08)}
+.fleet-card .xuv-title{font-size:clamp(1.15rem,1.55vw,1.5rem);letter-spacing:-.04em;white-space:nowrap}
+@media(max-width:650px){.fleet-card .xuv-title{font-size:1.55rem}}
+
+/* Short title on narrow screens prevents wrapping. */
+.xuv-title .label-short{display:none}
+@media(max-width:650px){.xuv-title .label-full{display:none}.xuv-title .label-short{display:inline}}
+
+/* Concierge: centered, editorial hierarchy; image remains replaceable. */
+.concierge--bolt{background:#0c0d0f;color:#f7f7f7;isolation:isolate;overflow:hidden}
+.concierge--bolt::before{content:none}
+.concierge--bolt::after{left:50%;bottom:-460px;width:1100px;height:850px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(34,91,188,.18),transparent 65%);z-index:-1}
+.concierge--bolt .concierge-shell{min-height:clamp(820px,100svh,1050px);max-width:1300px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0}
+.concierge--bolt .concierge-copy{width:100%;max-width:1120px;padding:clamp(92px,12vh,144px) 0 0;text-align:center;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+.concierge--bolt .eyebrow{color:#999da5;letter-spacing:0;text-transform:none;font-size:1rem;font-weight:560;margin:0 0 22px}
+.concierge--bolt .concierge-title{max-width:none;margin:0;font-size:clamp(3.1rem,5.6vw,5.4rem);font-weight:700;letter-spacing:-.068em;line-height:1.07;white-space:nowrap;text-wrap:nowrap}
+.concierge--bolt .concierge-lede{max-width:670px;margin:26px auto 0;color:#a6a8ad;font-size:clamp(1.04rem,1.42vw,1.18rem);line-height:1.55;font-weight:430;text-align:center}
+.concierge--bolt .concierge-actions{margin-top:28px}
+.concierge--bolt .concierge-actions .btn{margin:0;background:#f4f5f6;color:#15191f;padding:15px 28px}
+.concierge--bolt .concierge-actions .btn:hover{background:#fff}
+.concierge--bolt .concierge-note{font-size:.84rem;line-height:1.4;color:#8d929d;margin:15px 0 0}
+.concierge--bolt .phone-wrap{height:clamp(350px,47vh,500px);min-height:0;flex:none;width:100%;padding:0;margin:35px 0 0;position:relative;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+.concierge--bolt .concierge-visual{width:min(730px,68vw);max-width:none;height:auto;object-fit:contain;transform:perspective(1100px) rotateX(15deg) translateY(5px);transform-origin:top center;filter:drop-shadow(0 35px 52px rgba(0,0,0,.48));animation:concierge-rise .85s both cubic-bezier(.22,.8,.2,1);animation-delay:.2s}
+@keyframes concierge-rise{from{opacity:.8;transform:perspective(1100px) rotateX(20deg) translateY(44px)}to{opacity:1;transform:perspective(1100px) rotateX(15deg) translateY(5px)}}
+@media(max-width:1050px){.concierge--bolt .concierge-title{white-space:normal;text-wrap:balance;font-size:clamp(3rem,6.5vw,4.4rem);max-width:14ch}.concierge--bolt .concierge-shell{min-height:800px}.concierge--bolt .phone-wrap{height:390px}.concierge--bolt .concierge-visual{width:min(660px,80vw)}}
+@media(max-width:650px){.concierge--bolt .concierge-shell{min-height:745px}.concierge--bolt .concierge-copy{padding:76px 0 0}.concierge--bolt .eyebrow{font-size:.89rem;margin-bottom:18px}.concierge--bolt .concierge-title{font-size:clamp(2.55rem,10.2vw,3.6rem);max-width:12ch;letter-spacing:-.065em;line-height:1.1}.concierge--bolt .concierge-lede{font-size:.98rem;line-height:1.6;margin-top:21px}.concierge--bolt .concierge-actions{margin-top:24px}.concierge--bolt .concierge-note{font-size:.78rem}.concierge--bolt .phone-wrap{height:320px;margin-top:25px}.concierge--bolt .concierge-visual{width:min(410px,100vw)}}
+@media(prefers-reduced-motion:reduce){.concierge--bolt .concierge-visual{animation:none;transform:none}}
+
+
+/* Astro integration: only this homepage is styled; shared header and footer remain untouched. */
+.ng-concierge-home{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.6;color:var(--ink);background:#fff;overflow:hidden;}
+.ng-concierge-home .container{max-width:var(--max);width:min(calc(100% - 2 * var(--gutter)),var(--max));margin-inline:auto}
+.ng-concierge-home h1,.ng-concierge-home h2,.ng-concierge-home h3{font-weight:650}
+.hero h1{white-space:normal;max-width:1000px;text-wrap:balance;font-size:clamp(2.9rem,5.15vw,5.35rem)}
+.hero-lede{max-width:780px}
+.hero-helper{color:#596779}
+.hero-visual img{height:auto;max-height:730px;object-fit:cover;aspect-ratio:1672/941;object-position:center}
+.hero-intro h1,.hero-lede,.hero-actions,.hero-helper,.hero-visual img{animation:none}
+.promise-sentence .word{color:#d0daeb}.promise-sentence .word.blue{color:#84b4ff}
+.promise-caption .small{color:#aebdd2!important}
+.section-heading .lede{margin:0}
+.service-card .card-content{bottom:25px}
+.service-card .card-link{display:inline-block;color:#fff;font-size:.86rem;font-weight:700;border-bottom:1px solid #ffffff8c;margin-top:16px;padding:2px 0 5px}
+.service-card .card-link:hover{color:#c1d9ff}
+.fleet-card .fleet-link{display:block;color:var(--blue-dark);font-weight:650;font-size:.84rem;margin-top:16px}
+.fleet-card .fleet-link:hover,.small a:hover,.faq-list a:hover{text-decoration:underline}
+.small a,.faq-list a{color:var(--blue-dark);text-decoration:underline;text-underline-offset:3px}
+.chauffeur-content .lede,.safety-layout .lede{margin:24px 0 0}
+.cities-section .lede{margin-top:20px}
+.city-item{min-width:0;border-top:1px solid #cad4e2;padding:20px 2px 18px}
+.city-item .city{border:0;padding:0;line-height:1.25;font-size:clamp(1.6rem,2.35vw,2.5rem)}
+.city-item .small{margin-top:7px}
+.city-links{display:grid;gap:8px;margin-top:15px}
+.city-links a{color:var(--blue-dark);font-size:.92rem;font-weight:650}
+.city-links a:hover{text-decoration:underline}
+.travel-section{background:#f6f8fb;border-block:1px solid var(--line);padding-block:clamp(65px,8vw,118px)}
+.route-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.route-grid article{padding:25px;background:white;border-radius:18px;border:1px solid var(--line)}
+.route-grid h3{font-size:1.35rem;letter-spacing:-.04em;margin:0 0 12px}
+.route-grid a{display:block;padding:11px 0;border-top:1px solid var(--line);font-size:.92rem;color:var(--ink)}
+.route-grid a:hover,.route-grid .learn-link{color:var(--blue-dark);text-decoration:underline}
+.press{padding:28px 0;border-bottom:1px solid var(--line)}
+.press-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.press-inner .eyebrow{margin:0}
+.press-inner>div{display:flex;gap:20px;flex-wrap:wrap;font-weight:600;font-size:.85rem}
+.press-inner a:hover{text-decoration:underline}
+.concierge--bolt .concierge-visual{animation:none}
+.closing .btn-ghost{border-color:#a7c5fa}
+@media(min-width:1100px){.service-card{min-height:450px!important}}
+@media(max-width:900px){.route-grid{gap:14px}.hero h1{font-size:clamp(2.7rem,6.1vw,4.8rem)}}
+@media(max-width:650px){.hero h1{font-size:clamp(2.45rem,9vw,3.5rem)}.hero-visual img{height:clamp(290px,83vw,420px);aspect-ratio:auto;object-position:center}.section-heading .lede{margin-top:18px}.service-card .card-content{bottom:22px}.service-card .card-link{font-size:.82rem}.route-grid{grid-template-columns:1fr}.route-grid article{padding:19px}.city-item{padding:16px 0}.closing .btn-row{flex-direction:column;align-items:center}.closing .btn{width:min(100%,350px)}.concierge--bolt .phone-wrap{height:320px}.promise-mini strong{font-size:.95rem}}
+@media(max-width:360px){.service-card h3{font-size:2.05rem}.hero-actions .btn{padding-inline:15px}.section-title{font-size:2.45rem}}
+
+/* Scroll-driven word highlighting; readable without JavaScript. */
+#why.promise-animated .promise-sentence .word { color:#8493a9; transition:color .2s; }
+#why.promise-animated .promise-sentence .word.blue { color:#5c98ff; }
+#why.promise-animated .promise-sentence .word.is-on { color:#fff; }
+@media(prefers-reduced-motion:reduce) { #why.promise-animated .promise-sentence .word { color:#fff; transition:none; } }
+
+/* Homepage-only isolation: the shared navigation stays in normal document flow. */
+:global(body:has(> main.ng-concierge-home)) { background-color:#fff; background-image:none; }
+:global(body:has(> main.ng-concierge-home) > nav) { position:relative; inset:auto; z-index:2; background:#fff; }
+:global(body:has(> main.ng-concierge-home) > footer) { position:relative; z-index:1; background:#fff; }
+#main-content.ng-concierge-home { position:relative; display:block; clear:both; isolation:isolate; overflow:hidden; }
+#main-content > section { position:relative; inset:auto; width:100%; margin:0; }
+#why { z-index:0; overflow:hidden; }
+.hero-intro { padding:clamp(48px,5.1vw,76px) 0 clamp(35px,4vw,56px); }
+.hero h1 { max-width:1010px; }
+.hero-lede { margin:22px auto 23px; }
+.hero-trust { display:flex; justify-content:center; flex-wrap:wrap; align-items:center; gap:12px 22px; margin:24px auto 0; color:#47566b; font-size:.86rem; font-weight:550; }
+.hero-trust > span,.hero-trust > a { display:inline-flex; align-items:center; gap:7px; }
+.hero-trust svg { width:19px; height:19px; flex:none; color:#276be8; }
+.hero-trust a:hover { text-decoration:underline; }
+.assurance-list li { align-items:flex-start; padding:15px 0; }
+.assurance-list li:before { margin-top:3px; }
+.assurance-list strong { display:block; font-size:1rem; font-weight:650; color:var(--ink); }
+.assurance-list span { display:block; font-size:.92rem; line-height:1.5; margin-top:3px; color:#47566b; }
+.concierge--bolt .concierge-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
+.concierge--bolt .concierge-actions .concierge-call-alt { background:transparent; color:#fff; border:1px solid #878d98; }
+.concierge--bolt .concierge-actions .concierge-call-alt:hover { background:#262b33; }
+@media(max-width:650px) {
+  .hero-intro { padding:48px 0 37px; }
+  .hero-trust { gap:10px 18px; font-size:.82rem; flex-direction:column; align-items:center; margin-top:20px; }
+  .hero-trust svg { width:17px; height:17px; }
+  .concierge--bolt .concierge-actions { flex-direction:column; align-items:center; }
+}
+
+ /* Six-vehicle grid: keep a balanced layout on desktop, tablet and mobile. */
+ .fleet-grid { grid-template-columns:repeat(3,minmax(0,1fr)); --fleet-image-height:clamp(190px,20vw,270px); }
+ .fleet-grid .fleet-card { display:flex; flex-direction:column; min-width:0; }
+ .fleet-grid .fleet-card figure { flex:none; }
+ .fleet-grid .fleet-card-body { display:flex; flex:1; flex-direction:column; min-width:0; }
+ .fleet-grid .fleet-card .tag { align-self:flex-start; }
+ .fleet-grid .fleet-card h3 { overflow-wrap:normal; }
+ .fleet-grid .fleet-stats { flex-wrap:wrap; gap:6px 18px; }
+ .fleet-grid .fleet-card .fleet-link { margin-top:auto; padding-top:16px; }
+ .fleet-grid .fleet-card:last-child { grid-column:auto; }
+ .fleet-grid .fleet-card:last-child figure { height:var(--fleet-image-height,220px); }
+ .fleet-grid .fleet-card figure { height:var(--fleet-image-height,220px); }
+ @media(max-width:900px) { .fleet-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+ @media(max-width:650px) { .fleet-grid { grid-template-columns:minmax(0,1fr); --fleet-image-height:260px; } }
+
+ /* Concierge artwork sits directly on the section's bottom edge, including replacement art. */
+ .concierge--bolt .concierge-shell { justify-content:space-between; min-height:0; padding-bottom:0; }
+ .concierge--bolt .phone-wrap { margin:auto 0 0; padding:clamp(25px,4vw,48px) 0 0; height:auto; min-height:0; flex:0 0 auto; width:100%; align-items:flex-end; overflow:hidden; }
+ .concierge--bolt .concierge-visual { display:block; width:min(730px,100%); max-width:100%; height:auto; max-height:clamp(350px,58vh,540px); object-fit:contain; object-position:center bottom; transform:none; margin:0; }
+ @media(max-width:650px) {
+   .concierge--bolt .phone-wrap { padding-top:24px; }
+   .concierge--bolt .concierge-visual { width:min(410px,100%); max-height:350px; }
+ }
+</style>
