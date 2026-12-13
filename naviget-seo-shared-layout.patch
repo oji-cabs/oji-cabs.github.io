@@ -1,0 +1,107 @@
+diff --git a/astro.config.mjs b/astro.config.mjs
+index 6077cc8..a5e13d2 100644
+--- a/astro.config.mjs
++++ b/astro.config.mjs
+@@ -11,7 +11,7 @@ export default defineConfig({
+     plugins: [tailwindcss()],
+   },
+ 
+-  site: "https://oji-cabs.github.io",
++  site: "https://naviget.in",
+ 
+   redirects: {
+     "/meterraja-privacy-policy/": "/policies/meter_raja/",
+diff --git a/src/layouts/default.astro b/src/layouts/default.astro
+index 4129361..ccf5ccd 100644
+--- a/src/layouts/default.astro
++++ b/src/layouts/default.astro
+@@ -1,10 +1,10 @@
+ ---
+ import "../styles/global.css";
+ import HeaderLayout from "./header.astro";
+-const { title } = Astro.props;
++const { title, description, canonical, socialImage } = Astro.props;
+ ---
+ 
+-<HeaderLayout title={title}>
++<HeaderLayout {title} {description} {canonical} {socialImage}>
+     <!-- Navigation -->
+     <nav class="inset-s-0 px-4 mx-auto min-h-[10vh]">
+         <div class="max-w-7xl flex flex-wrap items-center justify-between mx-auto p-4 rounded-3xl bg-white/80">
+@@ -168,6 +168,21 @@ const { title } = Astro.props;
+                                 About
+                             </a>
+                         </li>
++                        <li class="mb-4">
++                            <a href="/airport-cabs/" class="hover:underline" title="Airport Cabs">Airport Cabs</a>
++                        </li>
++                        <li class="mb-4">
++                            <a href="/ev-cabs/" class="hover:underline" title="Electric Cabs">Electric Cabs</a>
++                        </li>
++                        <li class="mb-4">
++                            <a href="/outstation-cabs/" class="hover:underline" title="Outstation Cabs">Outstation Cabs</a>
++                        </li>
++                        <li class="mb-4">
++                            <a href="/travel-guides/" class="hover:underline" title="Travel Guides">Travel Guides</a>
++                        </li>
++                        <li class="mb-4">
++                            <a href="/byd-cabs/" class="hover:underline" title="BYD Airport Cabs">BYD Airport Cabs</a>
++                        </li>
+                         <li class="mb-4">
+                             <a
+                                 href="/ai"
+@@ -261,7 +276,7 @@ const { title } = Astro.props;
+                 <span class="text-sm text-body sm:text-center">
+                     © 2026 Stepzero Labs Private Limited. All Rights Reserved.
+                 </span>
+-                <div class="flex mt-4 sm:justify-center md:mt-0 space-x-2 rtl:space-x-reverse">
++                <div class="flex flex-wrap mt-4 sm:justify-center md:mt-0 space-x-2 rtl:space-x-reverse">
+                     <a
+                         href="https://in.linkedin.com/company/letsnaviget"
+                         class="text-body hover:text-heading"
+diff --git a/src/layouts/header.astro b/src/layouts/header.astro
+index 1c8df6a..d0a6029 100644
+--- a/src/layouts/header.astro
++++ b/src/layouts/header.astro
+@@ -1,9 +1,11 @@
+ ---
+ import "../styles/global.css";
+-const { title } = Astro.props;
+-const description =
+-    "Premium cabs with a professional chauffeur. Transparent pricing and zero cancellations. Try airport cabs, rentals and intercity in Bangalore and Delhi.";
+-const socialImage = "https://naviget.in/images/rider.webp";
++const {
++    title,
++    description = "Premium cabs with a professional chauffeur. Transparent pricing and zero cancellations. Try airport cabs, rentals and intercity in Bangalore and Delhi.",
++    canonical = new URL(Astro.url.pathname.replace(/\/?$/, "/"), "https://naviget.in").href,
++    socialImage = "https://naviget.in/images/rider.webp",
++} = Astro.props;
+ ---
+ 
+ <!doctype html>
+@@ -13,8 +15,7 @@ const socialImage = "https://naviget.in/images/rider.webp";
+         <title>{title}</title>
+ 
+         <meta name="description" content={description} />
+-        <meta name="keywords" content="airport,cab,bangalore,delhi,suv" />
+-        <link rel="canonical" href="https://naviget.in/" />
++        <link rel="canonical" href={canonical} />
+ 
+         <link rel="sitemap" href="/sitemap-index.xml" />
+ 
+@@ -24,13 +25,13 @@ const socialImage = "https://naviget.in/images/rider.webp";
+         <meta property="og:locale" content="en_IN" />
+         <meta property="og:title" content={title} />
+         <meta property="og:type" content="website" />
+-        <meta property="og:url" content="https://naviget.in/" />
++        <meta property="og:url" content={canonical} />
+         <meta property="og:description" content={description} />
+         <meta property="og:site_name" content="Naviget" />
+         <meta property="og:image" content={socialImage} />
+ 
+         <meta name="twitter:card" content="summary" />
+-        <meta name="twitter:url" content="https://naviget.in/" />
++        <meta name="twitter:url" content={canonical} />
+         <meta name="twitter:title" content={title} />
+         <meta name="twitter:creator" content="@NavigetOfficial" />
+         <meta name="twitter:description" content={description} />

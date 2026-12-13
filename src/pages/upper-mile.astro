@@ -1,0 +1,210 @@
+---
+import DefaultLayout from "../layouts/default.astro";
+import { models } from "../data/luxury";
+import dimensions from "../data/luxury-images.json";
+import { upperMileCities } from "../data/upper-mile-cities";
+import { vehicleURL } from "../data/upper-mile-collection";
+import "../styles/upper-mile.css";
+
+const origin = "https://naviget.in";
+const canonical = origin + "/upper-mile/";
+const title = "Upper Mile | Luxury Chauffeur & Car Rental in India";
+const description = "Luxury chauffeur cars, airport transfers, weddings and private tours across 15 Indian cities. Reserve Mercedes, BMW, Maybach and premium MPVs with Upper Mile.";
+const quote = (subject: string) => "https://wa.me/917481832657?text=" + encodeURIComponent("Hi Upper Mile, I'd like to enquire about " + subject + ". Please confirm the available vehicle and quote.");
+const fleet = [
+  { id:"first", name:"First Class", hint:"Flagship limousines", heading:"A quieter kind of luxury.", introduction:"For VIP arrivals, private occasions and senior executive journeys where the rear-seat experience matters.", cars:[
+    {slug:"mercedes-maybach-rental", detail:"The flagship limousine for important arrivals and private itineraries. Ask about the exact configuration and rear-seat amenities.", use:"VIP transfers · Special occasions"},
+    {slug:"mercedes-s-class-rental", detail:"A chauffeur-driven flagship sedan for executives and guests who value a refined passenger environment.", use:"Executive travel · Airport arrivals"},
+    {slug:"bmw-7-series-rental", detail:"A spacious luxury sedan for leadership visits, premium hotel transfers and formal events.", use:"Business delegations · Private travel"}
+  ]},
+  { id:"business", name:"Business Class", hint:"Executive sedans", heading:"Make the day yours.", introduction:"Reserve an executive car for airport transfers and business itineraries, with the route and time planned in advance.", cars:[
+    {slug:"mercedes-e-class-rental",detail:"A versatile executive sedan for meeting schedules, airport transfers and longer journeys. Request the available long-wheelbase variant if required.",use:"Corporate travel · Hourly hire"},
+    {slug:"bmw-5-series-rental",detail:"A contemporary executive car for professional itineraries and a comfortable guest transfer.",use:"Meeting schedules · Airport transfers"},
+    {slug:"mercedes-c-class-rental",detail:"An understated premium sedan for one or two guests, urban journeys and lighter baggage.",use:"City journeys · Business guests"}
+  ]},
+  { id:"grand", name:"Grand Touring", hint:"Premium MPVs & vans", heading:"More room for the journey.", introduction:"For families, delegations and itineraries where passenger access, luggage and the flexibility of a larger cabin come first.",cars:[
+    {slug:"mercedes-v-class-rental",detail:"A luxury passenger van with a flexible cabin. Confirm the seating layout and luggage space for your party.",use:"VIP groups · Family travel"},
+    {slug:"kia-carnival-rental",detail:"A premium MPV with a generous passenger compartment. Ask for captain-seat options and the exact available trim.",use:"Family airport trips · Delegations"},
+    {slug:"toyota-innova-hycross-rental",detail:"A premium, practical choice for airport journeys, multiple meetings and outstation travel. Request petrol or hybrid availability.",use:"Airport transfers · Longer journeys"}
+  ]},
+  { id:"electric", name:"Electric Class",hint:"Luxury electric MPV",heading:"A more considered way to travel.",introduction:"Choose luxury electric chauffeur travel where the assigned vehicle and route are suitable.",cars:[
+    {slug:"mg-m9-rental",detail:"The MG SELECT M9 is a luxury electric MPV designed around rear-passenger comfort. Confirm trim, cabin equipment and charging needs.",use:"Luxury EV airport pickup · Business hire"}
+  ]}
+].map(group => ({...group,cars:group.cars.map(car=>{
+  const model = models.find(m=>m.slug===car.slug);
+  if(!model) throw new Error("Missing Upper Mile fleet model: "+car.slug);
+  const size=dimensions[(model.asset+".webp") as keyof typeof dimensions];
+  return {...car,...model,detail:car.detail,use:car.use,size};
+})}));
+const cities = upperMileCities.map(c=>({name:c.name,detail:c.areas,url:"/upper-mile/"+c.slug+"/"}));
+const faq = [
+ {q:"What is Upper Mile by Naviget?",a:"Upper Mile is Naviget's luxury chauffeur offering for pre-booked airport transfers, hourly car rentals and private events. Our concierge confirms the available car, chauffeur arrangements, pickup location and fare before booking."},
+ {q:"Which luxury cars can I rent with a chauffeur?",a:"Enquire about Mercedes-Maybach, Mercedes-Benz S-Class, E-Class, C-Class and V-Class, BMW 5 and 7 Series, Kia Carnival, Toyota Innova Hycross and MG SELECT M9. Exact model, colour, seating layout and availability vary by city and date."},
+ {q:"Can a chauffeur meet my guest at the airport with a placard?",a:"Yes. Request a personalised name placard in advance and provide your guest's name, flight number, terminal and instructions. Airport meeting points, access arrangements and applicable charges are confirmed before the journey."},
+ {q:"Can I book a luxury car by the hour or for a full day?",a:"Yes. Share your itinerary, hours, expected distances, stops and passenger count. We prepare a quote for the selected chauffeur-driven car and confirm any requirements for additional hours, kilometres, tolls, parking and waiting."},
+ {q:"Can Upper Mile arrange cars for weddings and corporate events?",a:"Yes, request a coordinated vehicle schedule for your event, including airport pickups, hotel transfers, standby and venue arrivals. Availability, reporting times and the quotation are confirmed individually for each vehicle."},
+ {q:"Where is Upper Mile available?",a:"Upper Mile handles luxury chauffeur enquiries across 15 cities: Delhi NCR, Mumbai, Bengaluru, Chennai, Jaipur, Jodhpur, Bikaner, Udaipur, Ahmedabad, Pune, Kolkata, Visakhapatnam, Hyderabad, Chandigarh and Guwahati. Confirm exact car and itinerary with our concierge before travelling."},
+ {q:"Is it possible to request an exact car model or specific interior?",a:"Yes. Tell us what you need, including the preferred model, passenger count, luggage, colour or cabin features. We will confirm the actual vehicle and its configuration before you accept the quotation. Photos on this page are illustrative."}
+];
+const schema = {"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":origin+"/#organization","name":"Naviget","legalName":"Stepzero Labs Private Limited","url":origin+"/","logo":origin+"/images/naviget_logo_full.svg","telephone":"+91-7481832657","email":"hello@naviget.in"},
+ {"@type":"WebSite","@id":origin+"/#website","name":"Naviget","url":origin+"/","publisher":{"@id":origin+"/#organization"}},
+ {"@type":"Brand","@id":canonical+"#brand","name":"Upper Mile","url":canonical,"description":"Luxury chauffeur offering by Naviget"},
+ {"@type":"Service","@id":canonical+"#service","name":"Upper Mile luxury chauffeur service","serviceType":["Luxury chauffeur-driven car rental","Luxury airport transfers","Hourly chauffeur rentals","Event transportation"],"provider":{"@id":origin+"/#organization"},"brand":{"@id":canonical+"#brand"},"url":canonical,"areaServed":cities.map(c=>({"@type":"Place","name":c.name+", India"})),"image":origin+"/images/upper-mile/hero.webp"},
+ {"@type":"WebPage","@id":canonical+"#webpage","name":title,"description":description,"url":canonical,"inLanguage":"en-IN","isPartOf":{"@id":origin+"/#website"},"about":{"@id":canonical+"#service"},"primaryImageOfPage":{"@type":"ImageObject","url":origin+"/images/upper-mile/hero.webp","width":1536,"height":1024},"breadcrumb":{"@id":canonical+"#breadcrumbs"}},
+ {"@type":"BreadcrumbList","@id":canonical+"#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Naviget","item":origin+"/"},{"@type":"ListItem","position":2,"name":"Luxury cars","item":origin+"/luxury-car-rental/"},{"@type":"ListItem","position":3,"name":"Upper Mile","item":canonical}]}
+]};
+---
+<DefaultLayout {title} {description} {canonical} socialImage={origin+"/images/upper-mile/hero.webp"}>
+  <main class="um" id="upper-mile">
+    <section class="um-hero" aria-labelledby="um-title">
+      <div class="um-hero-image">
+        <img src="/images/upper-mile/hero.webp" alt="Illustrative black Mercedes-Maybach with a uniformed chauffeur outside a sandstone luxury hotel entrance" width="1536" height="1024" loading="eager" fetchpriority="high" decoding="async"/>
+      </div>
+      <div class="um-wrap um-hero-inner">
+        <div class="um-hero-copy">
+          <p class="um-hero-brand">upper<span> mile</span><small>by Naviget</small></p>
+          <h1 id="um-title">Luxury chauffeur<br class="um-desktop-only"/> service in India.</h1>
+          <p class="um-hero-lede">A carefully chosen car, a dedicated chauffeur and a team that takes care of your journey. From the airport to your most important occasions.</p>
+          <div class="um-actions"><a class="um-button um-button-light" href={quote("a luxury chauffeur booking")} target="_blank" rel="noopener noreferrer">Reserve your journey <span aria-hidden="true">↗</span></a><a class="um-hero-link" href="#fleet">Discover our fleet <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <p class="um-image-note">Illustrative vehicle and chauffeur</p>
+      </div>
+    </section>
+    <div class="um-breadcrumb um-wrap"><a href="/">Naviget</a><span aria-hidden="true">/</span><a href="/luxury-car-rental/">Luxury car rental</a><span aria-hidden="true">/</span><span aria-current="page">Upper Mile</span></div>
+
+    <section class="um-section um-intro" aria-labelledby="um-intro">
+      <div class="um-wrap">
+        <div class="um-editorial-head">
+          <h2 id="um-intro">The details make<br/><em>the difference.</em></h2>
+          <p>Every Upper Mile reservation is planned before your travel. We agree on the vehicle, your itinerary and the quotation, so you can focus on what brought you there.</p>
+        </div>
+        <div class="um-standards">
+          <div><h3>Professional chauffeurs</h3><p>Trained, courteous passenger service, with luggage assistance and discreet communication.</p></div>
+          <div><h3>Confirmed in advance</h3><p>Pre-book the right car for your journey. Confirm pickup details and fare before you travel.</p></div>
+          <div><h3>Human concierge, 24/7</h3><p>Speak to our team on a call or WhatsApp, including during your journey.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="um-section um-services" aria-labelledby="um-service-title">
+      <div class="um-wrap">
+        <div class="um-section-heading"><h2 id="um-service-title">For every kind<br/>of arrival.</h2><p>Airport transfers, a chauffeur at your disposal, and occasions that need a little more attention.</p></div>
+        <article id="airport" class="um-airport um-service">
+          <figure><img src="/images/luxury/placard-pickup.webp" alt="Illustrative professional chauffeur holding a personalised name placard in an airport arrivals hall" width={dimensions["placard-pickup.webp"].width} height={dimensions["placard-pickup.webp"].height} loading="lazy" decoding="async"/><figcaption>Airport meet &amp; greet · illustrative photography</figcaption></figure>
+          <div class="um-service-copy">
+            <p class="um-eyebrow">Airport transfers</p>
+            <h3>Arrive to a familiar name.</h3>
+            <p>Make your airport pickup effortless. Book your luxury chauffeur in advance, share your flight and terminal, and request a personalised name placard for your guest. Our team confirms the meeting point and assists with luggage.</p>
+            <ul class="um-inline-list"><li>Flight details &amp; arrival coordination</li><li>Placard meet &amp; greet on request</li><li>Airport-to-hotel or door-to-door transfers</li></ul>
+            <div class="um-service-links"><a class="um-textlink" href={quote("a luxury airport transfer with placard pickup")} target="_blank" rel="noopener noreferrer">Enquire about airport transfers <span aria-hidden="true">↗</span></a><a href="/upper-mile/airport-transfers/">Explore luxury airport transfers</a></div>
+          </div>
+        </article>
+        <div class="um-services-pair">
+          <article id="rentals" class="um-service um-rental">
+            <figure><img src="/images/upper-mile/arrival.webp" alt="Illustrative open rear door of a luxury chauffeur-driven sedan with cognac leather seats" width="1200" height="800" loading="lazy" decoding="async"/><figcaption>A reserved car for your itinerary · illustrative photography</figcaption></figure>
+            <div class="um-service-copy">
+              <p class="um-eyebrow">Hourly &amp; full-day hire</p>
+              <h3>Keep your car. Keep your time.</h3>
+              <p>Reserve a dedicated chauffeur for meetings, appointments, shopping or a day of private travel. Tell us your stops, hours and expected distance; we confirm the suitable vehicle and rental quotation, including applicable additional charges.</p>
+              <ul class="um-inline-list"><li>Multi-stop business itineraries</li><li>Flexible hourly or full-day reservations</li><li>Outstation journeys on request</li></ul>
+              <a class="um-textlink" href={quote("hourly or full-day luxury chauffeur hire")} target="_blank" rel="noopener noreferrer">Reserve a chauffeur <span aria-hidden="true">↗</span></a><div><a class="um-textlink" href="/upper-mile/luxury-tours/">Explore private luxury tours ↗</a></div>
+            </div>
+          </article>
+          <article id="events" class="um-service um-event">
+            <figure><img src="/images/upper-mile/events.webp" alt="Illustrative luxury executive sedan arriving at a warmly lit heritage event venue in India" width="1200" height="800" loading="lazy" decoding="async"/><figcaption>Occasions &amp; private events · illustrative photography</figcaption></figure>
+            <div class="um-service-copy">
+              <p class="um-eyebrow">Events &amp; occasions</p>
+              <h3>When the arrival is part of the occasion.</h3>
+              <p>From wedding guest movement and private celebrations to corporate delegations and VIP events, our concierge coordinates car preferences, reporting times, hotel transfers, standby requirements and arrivals across multiple venues.</p>
+              <ul class="um-inline-list"><li>Weddings &amp; special occasions</li><li>Corporate events &amp; visiting delegations</li><li>Guest transport coordination</li></ul>
+              <a class="um-textlink" href={quote("luxury chauffeur vehicles for a wedding or event")} target="_blank" rel="noopener noreferrer">Plan your event transport <span aria-hidden="true">↗</span></a><div><a class="um-textlink" href="/upper-mile/wedding-cars/">Explore luxury wedding cars ↗</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="um-section um-fleet-section" id="fleet" aria-labelledby="um-fleet-title">
+      <div class="um-wrap">
+        <div class="um-section-heading"><h2 id="um-fleet-title">The Upper Mile<br/><em>collection.</em></h2><p>Choose a car that fits the occasion. From flagship sedans to luxury MPVs and electric chauffeur travel, we confirm the exact vehicle at reservation.</p></div>
+        <div class="um-fleet" data-um-fleet>
+          <div class="um-fleet-tabs" role="tablist" aria-label="Vehicle collections" aria-orientation="vertical" data-collection-tabs>
+            {fleet.map((g,i)=><button type="button" role="tab" id={"um-tab-"+g.id} aria-controls={"um-group-"+g.id} aria-selected={i===0?"true":"false"} tabindex={i===0?0:-1}><span>{g.name}</span><small>{g.hint}</small><span class="um-tab-arrow" aria-hidden="true">↗</span></button>)}
+          </div>
+          <div class="um-fleet-stage">
+            {fleet.map((g,i)=><section class="um-fleet-group" id={"um-group-"+g.id} role="tabpanel" aria-labelledby={"um-tab-"+g.id} data-collection>
+              <div class="um-stage-head"><div><p class="um-eyebrow">{g.name}</p><h3>{g.heading}</h3></div><p>{g.introduction}</p></div>
+              <div class="um-model-tabs" role="tablist" aria-label={g.name+" vehicles"} data-model-tabs>
+                {g.cars.map((c,j)=><button type="button" role="tab" id={"um-car-tab-"+c.asset} aria-controls={"um-car-"+c.asset} aria-selected={j===0?"true":"false"} tabindex={j===0?0:-1}>{c.short}</button>)}
+              </div>
+              <div class="um-car-panels">{g.cars.map((c,j)=><article class="um-car" id={"um-car-"+c.asset} role="tabpanel" aria-labelledby={"um-car-tab-"+c.asset} data-car>
+                <figure class="um-car-image"><img src={c.image} alt={"Illustrative "+c.name+" exterior for chauffeur-driven rental"} width={c.size.width} height={c.size.height} loading="lazy" decoding="async"/><figcaption>Vehicle illustration · model &amp; trim confirmed at booking</figcaption></figure>
+                <div class="um-car-info"><div><p class="um-car-use">{c.use}</p><h4>{c.name}</h4><p>{c.detail}</p></div><div class="um-car-actions"><a class="um-button um-button-dark" href={quote("a chauffeur-driven "+c.name)} target="_blank" rel="noopener noreferrer">Request availability <span aria-hidden="true">↗</span></a><a class="um-textlink" href={"/"+c.slug+"/"}>Vehicle details <span aria-hidden="true">↗</span></a><a class="um-textlink" href={vehicleURL(c.asset,"wedding")}>Wedding car hire ↗</a><a class="um-textlink" href={vehicleURL(c.asset,"airport")}>Airport transfer ↗</a></div></div>
+              </article>)}</div>
+            </section>)}
+          </div>
+        </div>
+        <p class="um-fleet-note">Vehicle photographs are illustrative. Seating, luggage space, trim and amenities vary; confirm the actual available car with the concierge. <a href="/luxury-car-rental/">Explore all luxury car rentals.</a></p>
+      </div>
+    </section>
+
+    <section class="um-concierge" aria-labelledby="um-concierge-title">
+      <div class="um-wrap um-concierge-grid">
+        <div class="um-concierge-copy"><p class="um-eyebrow">The Upper Mile concierge</p><h2 id="um-concierge-title">A real person.<br/>For the entire journey.</h2><p>For special requests, changes to your schedule, passenger assistance or a complex guest itinerary, speak directly to our team. We help you choose the car, confirm the plan and coordinate your journey.</p><div class="um-actions"><a class="um-button um-button-light" href="tel:+917481832657">Call concierge <span aria-hidden="true">↗</span></a><a class="um-hero-link" href={quote("Upper Mile concierge assistance")} target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span></a></div></div>
+        <div class="um-concierge-list"><div><h3>24/7 human support</h3><p>Reach our operations team on a call or WhatsApp.</p></div><div><h3>Passenger-first service</h3><p>Tell us in advance about elderly assistance, mobility requirements or luggage.</p></div><div><h3>Ride safety</h3><p>Background-verified chauffeurs and dashcam safety on equipped vehicles. Confirm requirements before booking.</p></div><div><h3>Transparent quotation</h3><p>Vehicle, trip scope and applicable charges agreed before you travel.</p></div></div>
+      </div>
+    </section>
+
+    <section class="um-section um-cities" id="cities" aria-labelledby="um-cities-title">
+      <div class="um-wrap">
+        <div class="um-section-heading"><h2 id="um-cities-title">Here, when<br/>you need us.</h2><p>Luxury chauffeur service in key Indian cities. Request the vehicle and service for your dates, pickup address and itinerary.</p></div>
+        <div class="um-city-list">{cities.map(c=><a href={c.url}><h3>{c.name}</h3><span>{c.detail}</span><span class="um-city-arrow" aria-hidden="true">↗</span></a>)}</div>
+        <div class="um-related"><p><a href="/upper-mile/cities/">Explore our city-by-city chauffeur directory.</a> Travel beyond these cities? <a href="/toyota-innova-hycross-rental/">Innova Hycross rentals</a> are available on enquiry in other major cities. Ask our concierge about your destination.</p><p>Comparing independent luxury chauffeur services? <a href="/blacklane-alternative-india/">Explore Naviget as a Blacklane alternative in India.</a> Upper Mile by Naviget is not affiliated with Blacklane.</p></div>
+      </div>
+    </section>
+    <section class="um-section um-faq" id="faq" aria-labelledby="um-faq-title">
+      <div class="um-wrap um-faq-grid"><div><p class="um-eyebrow">Reservations</p><h2 id="um-faq-title">Good to know.</h2><p>Need help choosing? <a class="um-textlink" href={quote("a luxury chauffeur reservation")} target="_blank" rel="noopener noreferrer">Speak to the concierge ↗</a></p></div><div>{faq.map(({q,a})=><details><summary>{q}</summary><p>{a}</p></details>)}</div></div>
+    </section>
+    <section class="um-close"><div class="um-wrap"><div class="um-close-top"><div><p class="um-eyebrow">Reserve your journey</p><h2>Where to, next?</h2></div><div><p>Share the city, date and car of your choice. We'll take it from there.</p><div class="um-actions"><a class="um-button um-button-light" href={quote("an Upper Mile luxury chauffeur journey")} target="_blank" rel="noopener noreferrer">Request a quotation <span aria-hidden="true">↗</span></a><a class="um-hero-link" href="tel:+917481832657">Call +91 74818 32657</a></div></div></div><p class="um-large-brand" aria-label="Upper Mile">upper<span>mile</span><small>BY NAVIGET</small></p></div></section>
+  </main>
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,"\\u003c")} />
+  <script is:inline>
+    (() => {
+      const root = document.querySelector("[data-um-fleet]");
+      if (!root) return;
+      const bind = (list, initial=0) => {
+        if (!list) return;
+        const buttons = Array.from(list.querySelectorAll(":scope > button[role='tab']"));
+        if (!buttons.length) return;
+        const select = (index, focus=false) => {
+          buttons.forEach((button,i) => {
+            const selected = i === index;
+            button.setAttribute("aria-selected", String(selected));
+            button.tabIndex = selected ? 0 : -1;
+            const panel = document.getElementById(button.getAttribute("aria-controls"));
+            if (panel) panel.hidden = !selected;
+          });
+          if (focus) buttons[index].focus();
+        };
+        buttons.forEach((button,i) => {
+          button.addEventListener("click", () => select(i));
+          button.addEventListener("keydown", (event) => {
+            let next = i;
+            if (["ArrowRight", "ArrowDown"].includes(event.key)) next = (i + 1) % buttons.length;
+            else if (["ArrowLeft", "ArrowUp"].includes(event.key)) next = (i - 1 + buttons.length) % buttons.length;
+            else if (event.key === "Home") next = 0;
+            else if (event.key === "End") next = buttons.length - 1;
+            else return;
+            event.preventDefault();
+            select(next,true);
+          });
+        });
+        select(initial);
+      };
+      bind(root.querySelector("[data-collection-tabs]"));
+      root.querySelectorAll("[data-model-tabs]").forEach(list=>bind(list));
+      root.dataset.enhanced = "true";
+    })();
+  </script>
+</DefaultLayout>

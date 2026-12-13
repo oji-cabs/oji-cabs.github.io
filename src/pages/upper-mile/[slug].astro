@@ -1,0 +1,86 @@
+---
+import DefaultLayout from "../../layouts/default.astro";
+import { upperMilePages, modelImage, vehicleURL, getModel, urlFor } from "../../data/upper-mile-collection";
+import type { CollectionPage } from "../../data/upper-mile-collection";
+import "../../styles/upper-mile.css";
+import "../../styles/upper-mile-collection.css";
+
+export function getStaticPaths() {
+ return upperMilePages.map(page=>({params:{slug:page.slug},props:{page}}));
+}
+const {page}=Astro.props as {page:CollectionPage};
+const origin="https://naviget.in";
+const canonical=origin+urlFor(page.slug);
+const quote=(subject:string)=>"https://wa.me/917481832657?text="+encodeURIComponent("Hi Upper Mile, I'd like to enquire about "+subject+". Please confirm the exact vehicle, chauffeur and quotation.\nCity: \nDate: \nPickup and destination: \nPassengers and bags: ");
+const categoryPath=page.kind==="City"?"cities":page.kind==="Wedding"?"wedding-cars":page.kind==="Airport"?"airport-transfers":page.kind==="Tour"?"luxury-tours":null;
+const categoryLabel=page.kind==="City"?"Service cities":page.kind==="Wedding"?"Wedding cars":page.kind==="Airport"?"Airport transfers":page.kind==="Tour"?"Luxury tours":null;
+const crumbs=[{name:"Naviget",item:origin+"/"},{name:"Upper Mile",item:origin+"/upper-mile/"},...(categoryPath?[{name:categoryLabel!,item:origin+urlFor(categoryPath)}]:[]),{name:page.h1,item:canonical}];
+const schema={"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":origin+"/#organization","name":"Naviget","url":origin+"/","logo":origin+"/images/naviget_logo_full.svg","telephone":"+91-7481832657"},
+ {"@type":"Brand","@id":origin+"/upper-mile/#brand","name":"Upper Mile","url":origin+"/upper-mile/"},
+ {"@type":"WebSite","@id":origin+"/#website","name":"Naviget","url":origin+"/","publisher":{"@id":origin+"/#organization"}},
+ {"@type":"Service","@id":canonical+"#service","name":page.h1,"serviceType":page.serviceType,"provider":{"@id":origin+"/#organization"},"brand":{"@id":origin+"/upper-mile/#brand"},"areaServed":(page.areas||["India"]).map(a=>({"@type":"Place","name":a==="India"?a:a+", India"})),"url":canonical,"image":origin+page.hero.src},
+ {"@type":"WebPage","@id":canonical+"#webpage","url":canonical,"name":page.title,"description":page.description,"inLanguage":"en-IN","isPartOf":{"@id":origin+"/#website"},"about":{"@id":canonical+"#service"},"breadcrumb":{"@id":canonical+"#breadcrumbs"},"primaryImageOfPage":{"@type":"ImageObject","url":origin+page.hero.src,"width":page.hero.width,"height":page.hero.height}},
+ {"@type":"BreadcrumbList","@id":canonical+"#breadcrumbs","itemListElement":crumbs.map((c,i)=>({"@type":"ListItem","position":i+1,...c}))}
+]};
+const carTitle=page.kind==="Wedding"||page.slug==="wedding-cars"?"Find your wedding vehicle":page.kind==="Airport"||page.slug==="airport-transfers"?"Choose your airport vehicle":page.kind==="Tour"||page.slug==="luxury-tours"?"Choose a car for the route":"Explore the collection";
+---
+<DefaultLayout title={page.title} description={page.description} {canonical} socialImage={origin+page.hero.src}>
+ <main class="um um-collection" id="upper-mile">
+  <div class="um-wrap um-breadcrumb uc-breadcrumb">
+   {crumbs.map((c,i)=><>{i>0&&<span aria-hidden="true">/</span>}{i===crumbs.length-1?<span aria-current="page">{page.h1}</span>:<a href={new URL(c.item).pathname}>{c.name}</a>}</>)}
+  </div>
+  <section class:list={["uc-hero",page.hero.fit==="contain"?"uc-vehicle-hero":"uc-editorial-hero"]} aria-labelledby="uc-title">
+    <div class="um-wrap uc-hero-grid">
+     <div class="uc-hero-copy">
+      <p class="uc-brand"><a href="/upper-mile/">upper<span> mile</span><small>by Naviget</small></a></p>
+      <p class="um-eyebrow">{page.label}</p>
+      <h1 id="uc-title">{page.h1}</h1>
+      <p class="uc-lede">{page.lead}</p>
+      <div class="um-actions"><a class="um-button um-button-dark" href={quote(page.h1)} target="_blank" rel="noopener noreferrer">Request a quotation <span aria-hidden="true">↗</span></a><a class="uc-sub-link" href="#fleet">Explore vehicle options ↓</a></div>
+     </div>
+     <figure class="uc-hero-figure">
+      <img src={page.hero.src} alt={page.hero.alt} width={page.hero.width} height={page.hero.height} fetchpriority="high" loading="eager" decoding="async" class:list={[page.hero.fit==="contain"&&"uc-contain"]}/>
+      <figcaption>Illustrative photography · exact vehicle confirmed at booking</figcaption>
+     </figure>
+    </div>
+  </section>
+  <section class="uc-facts um-wrap" aria-label="Reservation details">
+   {page.facts.map(([label,value])=><div><p>{label}</p><strong>{value}</strong></div>)}
+  </section>
+  {page.photo&&<section class="um-section uc-photo-section"><div class="um-wrap uc-photo-grid">
+   <figure><img src={page.photo.src} alt={page.photo.alt} width={page.photo.width} height={page.photo.height} loading="lazy" decoding="async"/><figcaption>Illustrative photography · configuration varies</figcaption></figure>
+   <div><p class="um-eyebrow">The passenger experience</p><h2>{page.photoTitle}</h2><p class="uc-block-p">{page.photoText}</p><a class="um-textlink" href={quote(page.h1)} rel="noopener noreferrer" target="_blank">Discuss your requirements ↗</a></div>
+  </div></section>}
+  <section class="um-section uc-editorial" aria-label="Planning your reservation"><div class="um-wrap">
+   {page.sections.map((s,i)=><article class="uc-story" id={"section-"+(i+1)}>
+    <div><h2>{s.title}</h2></div><div><p>{s.body}</p>
+    {s.items&&s.items.length>0&&<dl class="uc-detail-list">{s.items.map(([name,text])=><div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>}</div>
+   </article>)}
+   {page.source&&<p class="uc-source">Reference: <a href={page.source.href} target="_blank" rel="noopener noreferrer">{page.source.label}</a>. Confirm current information and the actual vehicle before travel.</p>}
+  </div></section>
+  <section class="um-section uc-fleet" id="fleet" aria-labelledby="uc-fleet-title">
+   <div class="um-wrap">
+    <div class="um-section-heading"><h2 id="uc-fleet-title">{carTitle}.</h2><p>Choose by the purpose of your trip. Vehicle trim, colour, seating, luggage and availability are confirmed as part of the reservation.</p></div>
+    <div class="uc-car-grid">{page.cars.map(key=>{const m=getModel(key),im=modelImage(key);return <article>
+     <a class="uc-car-figure" href={vehicleURL(key,page.carIntent||"general")}><img src={im.src} alt={im.alt} width={im.width} height={im.height} loading="lazy" decoding="async"/></a>
+     <p class="uc-car-class">{m.category}</p><h3><a href={vehicleURL(key,page.carIntent||"general")}>{m.name}</a></h3>
+     <a class="um-textlink" href={vehicleURL(key,page.carIntent||"general")}>{page.carIntent==="airport"?"Airport transfer details":page.carIntent==="wedding"?"Wedding car details":"Vehicle & cabin details"} <span aria-hidden="true">↗</span></a>
+    </article>})}</div>
+   </div>
+  </section>
+  <section class="um-concierge" aria-labelledby="uc-concierge-title">
+   <div class="um-wrap um-concierge-grid">
+    <div class="um-concierge-copy"><p class="um-eyebrow">Upper Mile concierge</p><h2 id="uc-concierge-title">A dedicated team.<br/>A confirmed plan.</h2><p>Tell us the date, city, flight or event itinerary and your preferred car. We'll confirm the specific vehicle, professional chauffeur and the fare before you book.</p><div class="um-actions"><a class="um-button um-button-light" href={quote(page.h1)} target="_blank" rel="noopener noreferrer">WhatsApp concierge ↗</a><a class="um-hero-link" href="tel:+917481832657">Call +91 74818 32657</a></div></div>
+    <div class="um-concierge-list"><div><h3>Professional chauffeurs</h3><p>Courteous, passenger-focused service and luggage assistance.</p></div><div><h3>Personalised placard pickup</h3><p>Request an airport name placard and agree on the meeting point.</p></div><div><h3>24/7 human support</h3><p>Speak directly with the team, including during your journey.</p></div><div><h3>Safety & confirmed scope</h3><p>Background-verified chauffeurs, dashcams on equipped vehicles, and transparent trip quotations. Confirm special safety and accessibility requirements in advance.</p></div></div>
+   </div>
+  </section>
+  <section class="um-section um-faq"><div class="um-wrap um-faq-grid"><div><p class="um-eyebrow">Reservations</p><h2>Good to know.</h2></div><div>{page.faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+  <section class="um-section uc-related" aria-labelledby="uc-related-title"><div class="um-wrap">
+    <div class="um-section-heading"><h2 id="uc-related-title">Continue exploring.</h2><p>Find the right city, vehicle or itinerary within Upper Mile.</p></div>
+    {page.groups.map(group=><div class="uc-link-group"><h3>{group.title}</h3><div class="uc-links">{group.links.map(link=><a href={link.href}><div><strong>{link.label}</strong>{link.detail&&<small>{link.detail}</small>}</div><span aria-hidden="true">↗</span></a>)}</div></div>)}
+  </div></section>
+  <section class="um-close"><div class="um-wrap"><div class="um-close-top"><div><p class="um-eyebrow">Reserve your journey</p><h2>Let's plan your arrival.</h2></div><div><p>Choose the city, date and vehicle. We'll confirm the details together.</p><div class="um-actions"><a class="um-button um-button-light" href={quote(page.h1)} target="_blank" rel="noopener noreferrer">Reserve with Upper Mile ↗</a><a class="um-hero-link" href="/upper-mile/">Explore Upper Mile</a></div></div></div><p class="um-large-brand" aria-label="Upper Mile">upper<span>mile</span><small>BY NAVIGET</small></p></div></section>
+ </main>
+ <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,"\\u003c")}/>
+</DefaultLayout>
