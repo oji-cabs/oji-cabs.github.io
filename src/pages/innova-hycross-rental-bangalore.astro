@@ -1,6 +1,181 @@
 ---
-import LuxuryPage from "../components/luxury/LuxuryPage.astro";
-import { getPage } from "../data/luxury";
-const page = getPage("innova-hycross-rental-bangalore");
+import DefaultLayout from "../layouts/default.astro";
+import "../styles/upper-mile.css";
+import "../styles/hycross-bengaluru.css";
+
+const origin="https://naviget.in";
+const path="/innova-hycross-rental-bangalore/";
+const canonical=origin+path;
+const title="Innova Hycross Rental Bangalore | BLR Airport ₹2,800 | Upper Mile";
+const description="Book Toyota Innova Hycross Hybrid in Bengaluru: ₹2,800 flat BLR airport transfer up to 50 km, ₹500/hour rental, complimentary placard, water, tissues and candies.";
+const hero="/images/upper-mile/hycross-bengaluru/hero-v2.webp";
+const airportFare=2800;
+const airportKm=50;
+const hourlyFare=500;
+const additionalKm=35;
+// Update these only after Naviget confirms the commercial terms.
+const rentalKmPerHour: number|null=null;
+const chargesNote="Tolls and parking are charged at actuals. Confirm applicable taxes, waiting and any other trip charges before booking.";
+const rentalNote=rentalKmPerHour===null?"Included kilometres and minimum rental duration are confirmed before booking.":"Includes "+rentalKmPerHour+" km per booked hour. Confirm minimum rental duration before booking.";
+const phone="917481832657";
+const wa=(service:string)=>"https://wa.me/"+phone+"?text="+encodeURIComponent("Hi Upper Mile! I want to book a Toyota Innova Hycross Hybrid in Bengaluru.\nService: "+service+"\nDate and time: \nPickup: \nDrop / itinerary: \nPassengers and bags: \nFlight number (if airport pickup): \nPlease confirm vehicle availability and the final quotation.");
+const airportLink=wa("BLR airport transfer – ₹2,800 up to 50 km");
+const rentalLink=wa("Hourly Hycross rental – ₹500 per hour");
+const areas=["Hebbal & Yelahanka","Whitefield & ITPL","Indiranagar & Koramangala","MG Road & central Bengaluru","Manyata Tech Park","HSR Layout & Sarjapur Road","Electronic City","Bengaluru hotels and residences"];
+const specs=[
+ ["Powertrain","2.0-litre strong hybrid","Petrol engine paired with an electric motor; self-charging hybrid, not a plug-in EV."],
+ ["Transmission","Automatic","Toyota hybrid drivetrain, designed for smooth city and highway travel."],
+ ["Seating","7 or 8 seats","Total seating including chauffeur, depending on configuration."],
+ ["Wheelbase","2,850 mm","Toyota's published wheelbase for the Innova Hycross."],
+ ["Cabin","Three rows","Flexible second- and third-row accommodation, with luggage capacity dependent on seating."],
+ ["Comfort","Air-conditioned cabin","Selected grades offer captain seats, long-slide second-row seating and additional comfort equipment."]
+];
+const faqs=[
+ ["What is the Innova Hycross airport taxi fare in Bangalore?","Upper Mile's Bengaluru launch fare is ₹2,800 for a pre-booked one-way Toyota Innova Hycross Hybrid airport transfer up to 50 km, including complimentary name-placard pickup on arrival. Distance beyond 50 km is ₹35 per additional km. "+chargesNote],
+ ["Can I book an Innova Hycross for hourly rental in Bengaluru?","Yes. The local chauffeur-driven rental rate is ₹500 per hour, with ₹35 per additional kilometre beyond the agreed allowance. "+rentalNote+" "+chargesNote],
+ ["Is the Hycross a strong hybrid or a regular petrol Innova?","This launch is for the Toyota Innova Hycross Hybrid. Its petrol engine and electric motor work together in a self-charging hybrid system. The exact grade, model year, seating layout and cabin features are confirmed with your reservation."],
+ ["Is name-placard airport pickup complimentary?","Yes. A personalised name placard for BLR airport arrivals is complimentary with this launch offer. Share the guest name, flight number, terminal and contact number so our team can arrange the agreed meeting point."],
+ ["What amenities are provided in the car?","Your Upper Mile Hycross booking includes complimentary bottled water, tissues and candies, a clean air-conditioned cabin and a professional chauffeur. The team can coordinate luggage assistance and special requests in advance."],
+ ["How many passengers and bags can an Innova Hycross carry?","Toyota sells seven- and eight-seat configurations including the chauffeur. That means up to six or seven passenger seats depending on the assigned car. The usable luggage area changes when the third row is occupied. Send the passenger count and suitcase sizes so the concierge can confirm the right arrangement."],
+ ["Are airport pickups available at both BLR terminals?","Request a chauffeur for Kempegowda International Airport Terminal 1 or Terminal 2. Provide the exact flight and terminal; our concierge confirms the authorised meeting point and pickup details before travel."],
+ ["How do I compare Upper Mile with Avis or ECO Mobility?","Compare a confirmed Toyota Innova Hycross Hybrid quote for the same one-way distance, date and passenger count, including name-placard pickup, fare inclusions, waiting, taxes and the additional-kilometre rate. Upper Mile publishes its launch base fare of ₹2,800 for up to 50 km, rather than asking you to compare different vehicle categories or distance caps. Competitors' model-specific fares and inclusions may change."],
+ ["Is an Innova Hycross rental available for corporate trips and families?","Yes. Request a dedicated chauffeur for hotel stays, meetings, airport pickups and family journeys within Bengaluru. For outstation travel beyond city limits, ask for a separate itinerary and quotation."]
+];
+const schema={"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":origin+"/#organization","name":"Naviget","legalName":"Stepzero Labs Private Limited","url":origin+"/","telephone":"+91-7481832657","logo":origin+"/images/naviget_logo_full.svg"},
+ {"@type":"Brand","@id":origin+"/upper-mile/#brand","name":"Upper Mile","url":origin+"/upper-mile/"},
+ {"@type":"WebSite","@id":origin+"/#website","name":"Naviget","url":origin+"/","publisher":{"@id":origin+"/#organization"}},
+ {"@type":"WebPage","@id":canonical+"#webpage","name":title,"description":description,"url":canonical,"isPartOf":{"@id":origin+"/#website"},"about":{"@id":canonical+"#service"},"breadcrumb":{"@id":canonical+"#breadcrumbs"},"primaryImageOfPage":{"@type":"ImageObject","url":origin+hero,"width":1536,"height":1024},"inLanguage":"en-IN"},
+ {"@type":"Service","@id":canonical+"#service","name":"Toyota Innova Hycross Hybrid chauffeur rental in Bengaluru","serviceType":"Airport transfer and hourly private chauffeur rental","provider":{"@id":origin+"/#organization"},"brand":{"@id":origin+"/upper-mile/#brand"},"areaServed":{"@type":"City","name":"Bengaluru, Karnataka, India"},"url":canonical,"image":origin+hero,
+  "offers":[{"@type":"Offer","name":"One-way BLR airport transfer up to 50 km","price":airportFare,"priceCurrency":"INR","url":canonical+"#fares","description":"₹2,800 base fare for up to 50 km; ₹35 per additional km. Complimentary name placard for airport arrivals. "+chargesNote},
+  {"@type":"Offer","name":"Hourly chauffeured Hycross rental","price":hourlyFare,"priceCurrency":"INR","priceSpecification":{"@type":"UnitPriceSpecification","price":hourlyFare,"priceCurrency":"INR","unitText":"hour"},"url":canonical+"#fares","description":rentalNote+" Additional distance ₹35/km. "+chargesNote}]},
+ {"@type":"BreadcrumbList","@id":canonical+"#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Naviget","item":origin+"/"},{"@type":"ListItem","position":2,"name":"Upper Mile","item":origin+"/upper-mile/"},{"@type":"ListItem","position":3,"name":"Innova Hycross Hybrid Bengaluru","item":canonical}]}
+]};
 ---
-<LuxuryPage {page} />
+<DefaultLayout {title} {description} {canonical} socialImage={origin+hero}>
+  <main class="um hx" id="hycross-bengaluru">
+    <div class="um-wrap um-breadcrumb hx-breadcrumb"><a href="/">Naviget</a><span aria-hidden="true">/</span><a href="/upper-mile/">Upper Mile</a><span aria-hidden="true">/</span><span aria-current="page">Innova Hycross Bengaluru</span></div>
+    <section class="hx-hero" aria-labelledby="hx-title">
+      <div class="um-wrap hx-hero-grid">
+        <div class="hx-hero-copy">
+          <p class="hx-brand"><a href="/upper-mile/">upper<span> mile</span><small>by Naviget</small></a></p>
+          <p class="um-eyebrow">Now launching in Bengaluru</p>
+          <h1 id="hx-title">Innova Hycross Hybrid rental in Bengaluru.</h1>
+          <p class="hx-lede">Arrive in comfort. A spacious hybrid, a professional chauffeur and a considered welcome — the starting vehicle in our Upper Mile collection.</p>
+          <div class="hx-hero-fares">
+            <div><span>BLR airport transfer</span><strong>₹2,800</strong><small>Flat fare up to 50 km · one way</small></div>
+            <div><span>Hourly rental</span><strong>₹500<small>/hr</small></strong><small>₹35 per additional km</small></div>
+          </div>
+          <aside class="hx-advance-note" aria-label="Advance booking guidance"><strong>Please book at least 24 hours in advance.</strong><span>This helps us arrange your vehicle and chauffeur and better accommodate your journey.</span></aside>
+          <div class="um-actions"><a class="um-button um-button-dark" href={airportLink} target="_blank" rel="noopener noreferrer">Book airport transfer ↗</a><a class="hx-link" href="#fares">Book hourly rental ↓</a></div>
+          <p class="hx-terms-inline">Pre-booked rides · Complimentary placard pickup on arrivals · Subject to availability</p>
+        </div>
+        <figure class="hx-hero-figure">
+          <img src={hero} alt="Illustrative white Toyota Innova Hycross Hybrid with a Naviget chauffeur holding a leather-covered welcome placard at a Bengaluru hotel arrival court" width="1536" height="1024" loading="eager" fetchpriority="high" decoding="async"/>
+          <figcaption><span>TOYOTA INNOVA HYCROSS HYBRID</span><span>Illustrative campaign photo</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="hx-assurance"><div class="um-wrap hx-assurance-grid">
+      <div><strong>Complimentary placard</strong><span>Personalised welcome at BLR</span></div>
+      <div><strong>Onboard refreshments</strong><span>Water, tissues and candies</span></div>
+      <div><strong>Professional chauffeur</strong><span>Pre-arranged, assisted travel</span></div>
+      <div><strong>24/7 human support</strong><span>Speak directly to the team</span></div>
+    </div></div>
+
+    <section class="um-section hx-fares" id="fares" aria-labelledby="hx-fares-title">
+      <div class="um-wrap">
+        <div class="um-section-heading"><h2 id="hx-fares-title">Premium travel.<br/>Clear pricing.</h2><p>Our Bengaluru launch fare makes a chauffeur-driven Toyota Innova Hycross Hybrid an accessible starting point for Upper Mile — for airport arrivals, executive travel and family days out.</p></div>
+        <div class="hx-price-grid">
+          <article><p class="um-eyebrow">Airport transfer</p><h3>₹2,800</h3><p class="hx-price-caption">One-way BLR airport pickup or drop · up to 50 km</p><ul><li>Professional chauffeur and hybrid MPV</li><li>Complimentary personalised placard on arrival</li><li>Water, tissues and candies</li><li>₹35/km beyond 50 km</li></ul><a class="um-button um-button-dark" href={airportLink} target="_blank" rel="noopener noreferrer">Reserve airport pickup ↗</a></article>
+          <article><p class="um-eyebrow">Local chauffeur rental</p><h3>₹500<small>/hour</small></h3><p class="hx-price-caption">For meetings, shopping and family itineraries</p><ul><li>Dedicated chauffeur for your reserved hours</li><li>Flexible local stops within Bengaluru</li><li>₹35 per additional kilometre</li><li>{rentalNote}</li></ul><a class="um-button um-button-dark" href={rentalLink} target="_blank" rel="noopener noreferrer">Reserve hourly rental ↗</a></article>
+        </div>
+        <p class="hx-fare-footnote">Launch rates are for pre-booked travel, subject to car availability. Please book at least 24 hours before your scheduled pickup. Hourly hire is within Bengaluru city limits; outstation journeys are quoted separately. {chargesNote}</p>
+        <div class="hx-estimate" id="estimate">
+          <div><p class="um-eyebrow">Airport fare estimator</p><h3>Know your journey cost.</h3><p class="hx-est-note">For a one-way airport transfer. Enter the estimated road distance to calculate the base fare and any extra kilometres.</p></div>
+          <div class="hx-calculator" data-base={airportFare} data-cap={airportKm} data-extra={additionalKm}>
+            <label for="hx-km">Estimated road distance (km)</label><div class="hx-calc-input"><input type="number" id="hx-km" min="1" max="500" step="1" value="50" inputmode="numeric"/><span>km</span></div>
+            <div class="hx-calc-row"><span>Base fare (up to 50 km)</span><strong>₹2,800</strong></div>
+            <div class="hx-calc-row"><span id="hx-extra-label">Extra distance (0 km)</span><strong id="hx-extra-price">₹0</strong></div>
+            <div class="hx-calc-total"><span>Estimated fare</span><output id="hx-total" for="hx-km" aria-live="polite">₹2,800</output></div>
+            <p class="hx-calc-small">Tolls and parking charged at actuals. Taxes, waiting and any other charges to be confirmed; final route distance and quote confirmed by our team.</p>
+            <a class="um-button um-button-dark" id="hx-estimate-quote" href={airportLink} target="_blank" rel="noopener noreferrer">Confirm this fare on WhatsApp ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="um-section hx-arrival" aria-labelledby="hx-arrival-title">
+      <div class="um-wrap hx-arrival-grid">
+        <figure><img src="/images/upper-mile/hycross-bengaluru/placard-v2.webp" alt="Illustrative Upper Mile chauffeur in white uniform holding a personalised Naviget name placard in a stitched brown leather folder at airport arrivals" width="1536" height="1024" loading="lazy" decoding="async"/><figcaption>Meet &amp; greet · illustrative photography</figcaption></figure>
+        <div><p class="um-eyebrow">Kempegowda International Airport · BLR</p><h2 id="hx-arrival-title">A welcome worth<br/>arriving for.</h2><p>Whether you are flying in for work, returning home or hosting a guest, your journey starts with a pre-booked chauffeur. A personalised name placard is complimentary with our Bengaluru Hycross airport arrival offer.</p><p>Share the flight number, T1 or T2 terminal, guest name and destination. We coordinate the pickup point and help with luggage so you can settle into a clean, air-conditioned car.</p><a href={airportLink} target="_blank" rel="noopener noreferrer" class="um-textlink">Book complimentary placard pickup ↗</a></div>
+      </div>
+      <div class="um-wrap hx-hospitality">
+        <div><h3>Water.</h3><p>Complimentary bottled water, ready for the drive.</p></div>
+        <div><h3>Tissues.</h3><p>Thoughtful onboard essentials for your journey.</p></div>
+        <div><h3>Candies.</h3><p>A small treat to make the arrival a little sweeter.</p></div>
+      </div>
+    </section>
+
+    <section class="um-section hx-gallery" aria-labelledby="hx-gallery-title">
+      <div class="um-wrap">
+        <div class="um-section-heading"><h2 id="hx-gallery-title">Room to relax.</h2><p>The Toyota Innova Hycross Hybrid brings MPV practicality, a generous cabin and a quieter travel experience together. Ideal for a business guest, a family or a longer airport-to-city journey.</p></div>
+        <div class="hx-gallery-grid">
+          <figure><img src="/images/upper-mile/hycross-bengaluru/rear-cabin-v2.webp" alt="Illustrative Toyota Innova Hycross Hybrid second-row captain seats in warm cognac brown leather" width="1536" height="1024" loading="lazy" decoding="async"/><figcaption><strong>Passenger cabin</strong><span>Representative second-row seating; trim and layout vary.</span></figcaption></figure>
+          <figure><img src="/images/upper-mile/hycross-bengaluru/dashboard-v2.webp" alt="Illustrative Toyota Innova Hycross Hybrid right-hand-drive dashboard with cognac brown upholstery and panoramic roof" width="1536" height="1024" loading="lazy" decoding="async"/><figcaption><strong>Interior detail</strong><span>Representative cabin and trim; roof and equipment vary by grade.</span></figcaption></figure>
+          <figure><img src="/images/upper-mile/hycross-bengaluru/exterior-v2.webp" alt="Illustrative white Toyota Innova Hycross Hybrid exterior parked outside an elegant Bengaluru hotel" width="1536" height="1024" loading="lazy" decoding="async"/><figcaption><strong>Exterior</strong><span>Representative vehicle; actual colour and model year confirmed.</span></figcaption></figure>
+        </div>
+        <div class="hx-specs-head"><h3>Toyota Innova Hycross Hybrid specifications</h3><p>Key manufacturer specifications for the Hycross model family. The grade and available options depend on the specific car assigned.</p></div>
+        <dl class="hx-specs">{specs.map(([name,value,note])=><div><dt>{name}</dt><dd><strong>{value}</strong><span>{note}</span></dd></div>)}</dl>
+        <p class="hx-source">Specification reference: <a href="https://www.toyotabharat.com/documents/brochures/e-brochure-hycross-specsheet.pdf" target="_blank" rel="noopener noreferrer">Toyota Bharat's Innova Hycross specification sheet</a>. Optional powered ottoman seats, panoramic roof and other grade-specific equipment are not guaranteed. Photos are illustrative; check the exact vehicle with the concierge.</p>
+      </div>
+    </section>
+
+    <section class="um-section hx-areas" aria-labelledby="hx-areas-title">
+      <div class="um-wrap">
+        <div class="um-section-heading"><h2 id="hx-areas-title">Hycross airport cab<br/>across Bangalore.</h2><p>Book a one-way pickup from Kempegowda International Airport to your hotel, office or home, or a scheduled drop from Bengaluru to BLR. The flat fare applies to a road distance of up to 50 km.</p></div>
+        <div class="hx-area-list">{areas.map(a=><div>{a}</div>)}</div>
+        <p class="hx-fare-footnote">These are service areas, not a guarantee that every address is within the 50 km fare limit. Send your exact address for a distance-based quote, including any applicable extra kilometres.</p>
+        <div class="hx-service-columns"><article><h3>For corporate travel</h3><p>Reserve a dedicated chauffeur for client meetings, employee travel, hotel transfers and executive visits to Bengaluru’s business districts. Share meeting times, office entry gates and expected hours in advance.</p></article><article><h3>For families and visiting guests</h3><p>Choose the Hycross for airport arrivals with relatives, children or extra luggage. Confirm the actual passenger seating and bag layout before your booking.</p></article><article><h3>For a day in the city</h3><p>Book hourly rental for shopping, restaurant visits, family functions and multi-stop local travel. Longer trips outside the Bengaluru city limits require a separate quotation.</p></article></div>
+        <a class="um-textlink" href="/bangalore-airport-guide/">Explore the BLR airport guide ↗</a>
+      </div>
+    </section>
+
+    <section class="um-section hx-compare" aria-labelledby="hx-compare-title">
+      <div class="um-wrap hx-compare-grid"><div><p class="um-eyebrow">Compare before you book</p><h2 id="hx-compare-title">A better way to compare fares.</h2><p>Considering chauffeur providers such as Avis India or ECO Mobility? Compare the same vehicle, the same road distance and the same service inclusions — not simply an advertised starting price for a different car.</p><p>Our launch package starts with a confirmed model request, a 50 km airport allowance, complimentary arrival placard and onboard essentials. Ask for the final confirmed total before deciding.</p></div>
+      <div class="hx-compare-table"><h3>Upper Mile launch fare</h3><dl>
+       <div><dt>Vehicle</dt><dd>Innova Hycross Hybrid</dd></div><div><dt>Airport transfer (up to 50 km)</dt><dd>₹2,800</dd></div><div><dt>Hourly rental</dt><dd>₹500/hour</dd></div><div><dt>Additional distance</dt><dd>₹35/km</dd></div><div><dt>Personalised arrival placard</dt><dd>Complimentary</dd></div><div><dt>Water, tissues and candies</dt><dd>Complimentary</dd></div>
+      </dl><p class="hx-compare-note">For a like-for-like comparison, request current model-specific quotes and inclusions; competitor prices and terms may vary.</p></div></div>
+    </section>
+
+    <section class="um-concierge" aria-labelledby="hx-concierge-title">
+      <div class="um-wrap um-concierge-grid">
+        <div class="um-concierge-copy"><p class="um-eyebrow">Upper Mile concierge</p><h2 id="hx-concierge-title">Reserved for you.</h2><p>Tell us when you land, where you need to go and how many guests are travelling. We'll confirm your Toyota Innova Hycross Hybrid and quotation before you travel.</p><div class="um-actions"><a class="um-button um-button-light" href={airportLink} target="_blank" rel="noopener noreferrer">WhatsApp concierge ↗</a><a class="um-hero-link" href="tel:+917481832657">Call +91 74818 32657</a></div></div>
+        <div class="um-concierge-list"><div><h3>Pre-book with confidence</h3><p>Confirm the exact ride and vehicle ahead of your pickup.</p></div><div><h3>Professional chauffeur</h3><p>Courteous service, assisted arrivals and a clean cabin.</p></div><div><h3>24/7 human support</h3><p>Our team is available to help coordinate your journey.</p></div></div>
+      </div>
+    </section>
+    <section class="um-section um-faq" aria-labelledby="hx-faq-title"><div class="um-wrap um-faq-grid"><div><p class="um-eyebrow">Hycross Hybrid · Bengaluru</p><h2 id="hx-faq-title">Good to know.</h2><p>Everything you need to plan your airport transfer or local rental.</p></div><div>{faqs.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+    <section class="um-section hx-related" aria-labelledby="hx-related-title"><div class="um-wrap"><div class="um-section-heading"><h2 id="hx-related-title">Explore Upper Mile.</h2><p>Discover more of Naviget's pre-booked chauffeur collection.</p></div><div class="hx-related-links">
+      <a href="/upper-mile/">Upper Mile luxury chauffeur service <span>↗</span></a><a href="/upper-mile/bangalore/">Luxury chauffeurs in Bengaluru <span>↗</span></a><a href="/bangalore-airport-cab/">Bangalore airport cab services <span>↗</span></a><a href="/toyota-innova-hycross-rental/">Innova Hycross chauffeur rental across India <span>↗</span></a><a href="/upper-mile/airport-transfers/">Luxury airport transfers <span>↗</span></a><a href="/upper-mile/innova-hycross-airport-transfer/">Hycross airport transfers across India <span>↗</span></a>
+    </div></div></section>
+    <section class="um-close"><div class="um-wrap"><div class="um-close-top"><div><p class="um-eyebrow">Bengaluru launch</p><h2>Arrive in comfort.</h2></div><div><p>₹2,800 for up to 50 km on your airport transfer. ₹500 an hour for your local rental. Thoughtful hospitality, from pickup to drop.</p><div class="um-actions"><a class="um-button um-button-light" href={airportLink} target="_blank" rel="noopener noreferrer">Reserve airport transfer ↗</a><a class="um-hero-link" href={rentalLink} target="_blank" rel="noopener noreferrer">Book hourly hire ↗</a></div></div></div><p class="um-large-brand" aria-label="Upper Mile">upper<span>mile</span><small>BY NAVIGET</small></p></div></section>
+  </main>
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,"\\u003c")}/>
+  <script is:inline>
+    (() => {
+      const calc=document.querySelector(".hx-calculator");
+      if(!calc)return;
+      const input=document.getElementById("hx-km"),extraLabel=document.getElementById("hx-extra-label"),extraPrice=document.getElementById("hx-extra-price"),total=document.getElementById("hx-total"),link=document.getElementById("hx-estimate-quote");
+      const base=Number(calc.dataset.base),cap=Number(calc.dataset.cap),rate=Number(calc.dataset.extra),defaultLink=link.href;
+      const money=n=>"₹"+n.toLocaleString("en-IN");
+      const update=()=>{
+        const raw=Number(input.value);
+        if(!input.value||!Number.isFinite(raw)||raw<=0||raw>500){extraLabel.textContent="Extra distance";extraPrice.textContent="—";total.textContent="—";link.href=defaultLink;return;}
+        const km=Math.ceil(raw),extra=Math.max(0,km-cap),cost=base+extra*rate;
+        extraLabel.textContent="Extra distance ("+extra+" km)";extraPrice.textContent=money(extra*rate);total.textContent=money(cost);
+        link.href="https://wa.me/917481832657?text="+encodeURIComponent("Hi Upper Mile! I want to book a Hycross Hybrid airport transfer in Bengaluru. Estimated road distance: "+km+" km. Estimated base fare with extra distance: "+money(cost)+". Please confirm the exact vehicle, final fare and availability.\nDate and time: \nPickup and drop: \nFlight / passengers and bags: ");
+      };
+      input.addEventListener("input",update);update();
+    })();
+  </script>
+</DefaultLayout>
