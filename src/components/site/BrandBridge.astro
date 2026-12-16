@@ -1,0 +1,8 @@
+---
+const { upperMile = false, mobile = false, current } = Astro.props;
+const href = upperMile ? "/" : "/upper-mile/";
+---
+<a class:list={["ng-brand-bridge", {"ng-brand-bridge--mobile": mobile, "ng-brand-bridge--home": upperMile}]} href={href} title={upperMile ? "Return to Naviget home" : "Upper Mile Luxury Chauffeur Service"} aria-current={current} aria-label={upperMile ? "Naviget Home" : "Explore Upper Mile"}>
+  {upperMile ? <span class="ng-bridge-home">Naviget Home</span> : <span class="ng-bridge-wordmark">upper <em>mile</em></span>}
+  <span class="ng-bridge-arrow" aria-hidden="true">↗</span>
+</a>

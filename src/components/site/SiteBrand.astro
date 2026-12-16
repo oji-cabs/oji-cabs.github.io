@@ -1,0 +1,10 @@
+---
+const { upperMile = false, footer = false } = Astro.props;
+---
+<a class:list={["ng-brand", {"ng-brand--upper": upperMile, "ng-brand--footer": footer}]} href={upperMile ? "/upper-mile/" : "/"} title={upperMile ? "Upper Mile by Naviget" : "Naviget"} aria-label={upperMile ? "Upper Mile by Naviget home" : "Naviget home"}>
+  {upperMile ? (
+    <span class="ng-upper-wordmark"><span>upper<span class="ng-wordmark-mile"> mile</span></span><small>BY NAVIGET</small></span>
+  ) : (
+    <img src="/images/naviget_logo_full.svg" alt="Naviget" width="168" height="38" decoding="async" />
+  )}
+</a>
