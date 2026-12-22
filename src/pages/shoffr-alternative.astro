@@ -1,0 +1,154 @@
+---
+import DefaultLayout from "../layouts/default.astro";
+import "../styles/shoffr-alternative.css";
+
+const origin = "https://naviget.in";
+const path = "/shoffr-alternative/";
+const canonical = origin + path;
+const title = "Shoffr Alternative | Premium BYD & EV Airport Cabs | Naviget";
+const description = "Looking for a Shoffr alternative? Book premium chauffeur-driven BYD eMAX 7, e6, MG EVs or Innova Hycross in Bengaluru and Delhi NCR. Fixed fares and 24/7 support.";
+const img = "/images/shoffr-alternative/";
+const phone = "917481832657";
+const whatsapp = (city = "", vehicle = "") => "https://wa.me/" + phone + "?text=" + encodeURIComponent(
+  "Hi Naviget! I'm looking to book a chauffeur-driven cab." +
+  (city ? "\nCity: " + city : "\nCity: ") +
+  (vehicle ? "\nPreferred vehicle: " + vehicle : "\nPreferred vehicle: ") +
+  "\nTravel date and pickup time: \nPickup: \nDrop: \nPassengers and luggage: \nFlight number (for arrivals): "
+);
+const cities = [
+  { name:"Bengaluru", code:"BLR", airport:"Kempegowda International Airport", href:"/bangalore-airport-cab/", ev:"/bangalore-ev-cabs/" },
+  { name:"Delhi NCR", code:"DEL", airport:"Indira Gandhi International Airport", href:"/delhi-airport-cab/", ev:"/delhi-ev-cabs/" },
+  { name:"Hyderabad", code:"HYD", airport:"Rajiv Gandhi International Airport", href:"/hyderabad-airport-cab/", ev:"/hyderabad-ev-cabs/" },
+  { name:"Mumbai", code:"BOM", airport:"Mumbai airport transfers", href:"/mumbai-airport-cab/", ev:"/mumbai-ev-cabs/" },
+  { name:"Pune", code:"PNQ", airport:"Pune Airport", href:"/pune-airport-cab/", ev:"/pune-ev-cabs/" },
+];
+const vehicles = [
+  { name:"BYD e6", type:"Electric MPV", image:"byd-e6.webp", w:1536,h:1024, alt:"Illustrative white BYD e6 electric MPV, front three-quarter studio view on a neutral background", text:"A practical electric MPV for comfortable airport transfers and luggage-heavy journeys.", href:"/byd-cabs/", anchor:"Explore BYD cabs" },
+  { name:"MG Windsor / ZS EV", type:"Premium electric cabs", image:"mg-windsor.webp", w:1536,h:1024, alt:"Illustrative white MG Windsor EV, front three-quarter studio view on a neutral background", text:"A comfortable electric ride for city journeys and airport transfers with lighter luggage.", href:"/mg-windsor-ev-cab/", anchor:"Explore MG Windsor EV cabs" },
+  { name:"Toyota Innova Hycross", type:"Premium hybrid MPV", image:"hycross.webp", w:1536,h:1024, alt:"Illustrative white Toyota Innova Hycross Hybrid, front three-quarter studio view on a neutral background", text:"A spacious chauffeur-driven hybrid for families, groups and executive travel, with a dedicated Bengaluru airport offer.", href:"/innova-hycross-rental-bangalore/", anchor:"Explore the Bengaluru Hycross offer" },
+];
+const faq = [
+  { q:"What is an alternative to Shoffr in Bangalore?", a:"Naviget offers pre-booked premium chauffeur-driven electric airport cabs in Bengaluru, including BYD eMAX 7 and e6, MG Windsor and ZS EV, depending on availability. Toyota Innova Hycross Hybrid is also available as a premium option. Book through the Naviget app or WhatsApp concierge." },
+  { q:"Can I book a BYD cab in Delhi NCR or Gurgaon?", a:"Yes. Naviget accepts pre-booked airport pickup and drop requests in Delhi NCR, including Gurugram and Noida. Request a BYD model and share your passenger and luggage requirements; the fleet team confirms the available vehicle and fare." },
+  { q:"Does Naviget have a zero-cancellation promise?", a:"Our zero-cancellation commitment is about honouring confirmed rides. We plan vehicle and chauffeur assignments in advance and arrange backup options whenever possible. Please check the applicable booking and cancellation terms." },
+  { q:"Are airport cab fares fixed?", a:"The agreed fare is transparent and has no demand-based surge once your booking is confirmed. Applicable tolls, parking, waiting, changes to itinerary and any additional charges are confirmed with your booking." },
+  { q:"Do Naviget cars have dashcams?", a:"Naviget's safety practices include chauffeur verification and dashcam-equipped vehicles. Equipment may vary with the vehicle and service category; ask our team to confirm your ride's safety features." },
+  { q:"How much is the Innova Hycross airport cab in Bengaluru?", a:"Upper Mile by Naviget offers a pre-booked Toyota Innova Hycross Hybrid airport transfer at ₹2,800 for up to 50 km, with complimentary placard pickup on arrival. Additional distance is ₹35 per km; tolls and parking are payable at actuals. Book at least 24 hours ahead and confirm availability and terms." },
+  { q:"Can I transfer an old Shoffr booking or refund to Naviget?", a:"No. Naviget is independent of Shoffr and does not manage its bookings, payments or refunds. You can make a new booking directly with Naviget." },
+  { q:"Can I book an airport pickup for someone else or for my company?", a:"Yes. Our concierge can help arrange airport pickups for guests, executives and employees, including placard pickup upon request. Ask about corporate travel and billing options." },
+];
+const schema = {"@context":"https://schema.org","@graph":[
+  {"@type":"WebPage","@id":canonical+"#webpage",url:canonical,name:title,description,inLanguage:"en-IN",isPartOf:{"@id":origin+"/#website"},about:{"@id":canonical+"#service"},primaryImageOfPage:{"@type":"ImageObject",url:origin+img+"byd-emax7-front.webp",width:1600,height:1067}},
+  {"@type":"Service","@id":canonical+"#service",url:canonical,name:"Naviget premium chauffeur-driven airport cabs",description,serviceType:["Electric airport transfers","BYD eMAX 7 chauffeur-driven cab","BYD e6 airport cab","MG electric cab","Innova Hycross Hybrid chauffeur service"],provider:{"@id":origin+"/#organization"},areaServed:cities.map(c=>({"@type":"City",name:c.name})),availableChannel:{"@type":"ServiceChannel",serviceUrl:canonical,servicePhone:{"@type":"ContactPoint",telephone:"+91-7481832657",contactType:"reservations",areaServed:"IN"}}},
+  {"@type":"BreadcrumbList","@id":canonical+"#breadcrumbs",itemListElement:[{"@type":"ListItem",position:1,name:"Naviget",item:origin+"/"},{"@type":"ListItem",position:2,name:"Shoffr alternative",item:canonical}]}
+]};
+---
+<DefaultLayout {title} {description} {canonical} socialImage={origin+img+"byd-emax7-front.webp"}>
+  <main class="sa-page">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,"\\u003c")} />
+    <div class="sa-wrap">
+      <nav class="sa-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Shoffr alternative</span></nav>
+      <section class="sa-hero" aria-labelledby="sa-title">
+        <div class="sa-hero-copy">
+          <h1 id="sa-title">Looking for a Shoffr alternative?</h1>
+          <p class="sa-hero-lead">Your next airport ride is with Naviget. Pre-book a premium chauffeur-driven EV or hybrid cab in Bengaluru, Delhi NCR and beyond.</p>
+          <div class="sa-hero-promise">0 cancellations commitment. Fixed fares. Clean cars.</div>
+          <div class="sa-actions">
+            <a class="sa-btn" data-sa-event="whatsapp_click" data-sa-placement="hero" href={whatsapp()} target="_blank" rel="noopener">Check fare &amp; book <span aria-hidden="true">↗</span></a>
+            <a class="sa-btn sa-btn-outline" data-sa-event="app_download_click" data-sa-placement="hero" href="https://download.naviget.in" target="_blank" rel="noopener">Download the app <span aria-hidden="true">↗</span></a>
+          </div>
+          <a class="sa-call" href={"tel:+"+phone} data-sa-event="call_click" data-sa-placement="hero">Prefer to speak to us? <strong>Call us</strong></a>
+        </div>
+        <figure class="sa-hero-photo">
+          <img src={img+"byd-emax7-front.webp"} alt="Pearl white BYD eMAX 7 electric MPV photographed from the front three-quarter angle on a city street" width="1600" height="1067" loading="eager" fetchpriority="high" decoding="async"/>
+          <figcaption>BYD eMAX 7 <span>Premium electric MPV</span></figcaption>
+        </figure>
+      </section>
+      <section class="sa-trust" aria-label="The Naviget service">
+        <div><strong>0 cancellations</strong><span>Our commitment on confirmed rides</span></div>
+        <div><strong>Fixed fares</strong><span>No demand-based surge</span></div>
+        <div><strong>Professional chauffeurs</strong><span>Trained and verified</span></div>
+        <div><strong>24/7 human support</strong><span>Speak to a real person</span></div>
+      </section>
+    </div>
+
+    <section class="sa-spotlight" id="byd-emax7" aria-labelledby="sa-byd-title">
+      <div class="sa-wrap">
+        <div class="sa-section-head">
+          <div><p class="sa-kicker">Premium electric MPV</p><h2 id="sa-byd-title">The BYD eMAX 7.</h2></div>
+          <p>Quiet electric travel, a comfortable multi-row cabin and room for a planned airport journey. Request your preferred BYD and confirm seating and luggage space before booking.</p>
+        </div>
+        <div class="sa-gallery">
+          <figure class="sa-gallery-main"><img src={img+"byd-emax7-side.webp"} width="1600" height="1067" loading="lazy" decoding="async" alt="Grey BYD eMAX 7 showing the front and side profile, parked in a real showroom"/><figcaption>Exterior &amp; side profile</figcaption></figure>
+          <figure><img src={img+"byd-emax7-rear.webp"} width="1600" height="1067" loading="lazy" decoding="async" alt="Grey BYD eMAX 7 exterior from the rear three-quarter angle"/><figcaption>Rear design</figcaption></figure>
+          <figure><img src={img+"byd-emax7-interior.webp"} width="1600" height="1067" loading="lazy" decoding="async" alt="BYD eMAX 7 dashboard and front cabin in an overseas trim"/><figcaption>Cabin &amp; cockpit</figcaption></figure>
+          <figure><img src={img+"byd-emax7-rear-angle.webp"} width="1600" height="1067" loading="lazy" decoding="async" alt="Dark blue BYD eMAX 7 electric MPV from the opposite rear angle"/><figcaption>Rear &amp; opposite side</figcaption></figure>
+        </div>
+        <div class="sa-byd-bottom">
+          <div><h3>Book a BYD airport cab</h3><p>Choose the eMAX 7 or e6 for your next airport pickup or drop. Tell us your flight, passengers and bags, and we’ll help find the right vehicle.</p></div>
+          <div class="sa-actions"><a class="sa-btn sa-btn-white" data-sa-event="whatsapp_click" data-sa-placement="byd" href={whatsapp("","BYD eMAX 7")} target="_blank" rel="noopener">Book your BYD <span aria-hidden="true">↗</span></a><a class="sa-textlink sa-light" href="/byd-cabs/">Learn about BYD cabs <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sa-wrap sa-section" id="fleet" aria-labelledby="sa-fleet-title">
+      <div class="sa-section-head"><div><h2 id="sa-fleet-title">A car for every journey.</h2></div><p>Choose a premium EV for airport transfers and business travel, or a hybrid MPV when you're travelling with family or need more room.</p></div>
+      <div class="sa-vehicle-grid">
+        {vehicles.map(car=><article class="sa-car"><div class="sa-car-image"><img src={img+car.image} width={car.w} height={car.h} loading="lazy" decoding="async" alt={car.alt}/></div><div class="sa-car-body"><p class="sa-kicker">{car.type}</p><h3>{car.name}</h3><p>{car.text}</p><a href={car.href} class="sa-textlink">{car.anchor} <span aria-hidden="true">↗</span></a></div></article>)}
+      </div>
+      <div class="sa-hybrid">
+        <div class="sa-hybrid-copy"><p class="sa-kicker">Upper Mile · Bengaluru</p><h3>Innova Hycross airport transfers</h3><div class="sa-price">₹2,800 <span>/ up to 50 km</span></div><p>One-way BLR pickup or drop. Complimentary personalised placard pickup for arrivals. ₹35/km beyond the included distance; tolls and parking at actuals. Book at least 24 hours ahead.</p></div>
+        <div class="sa-hybrid-actions"><a class="sa-btn sa-btn-gold" data-sa-event="whatsapp_click" data-sa-placement="hycross" data-sa-vehicle="Innova Hycross" data-sa-city="Bengaluru" href={whatsapp("Bengaluru","Toyota Innova Hycross Hybrid")} target="_blank" rel="noopener">Reserve a Hycross <span aria-hidden="true">↗</span></a><a class="sa-textlink sa-light" href="/innova-hycross-rental-bangalore/">View offer &amp; terms <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="sa-service" id="service" aria-labelledby="sa-service-title">
+      <div class="sa-wrap sa-service-grid">
+        <div><h2 id="sa-service-title">Reliability, from booking to arrival.</h2><p>We're focused on what matters after you've made a booking. Get a confirmed quote and travel with a chauffeur who is ready for your journey.</p><a href="/policies/naviget_refund/" class="sa-textlink">Cancellation &amp; refund terms <span aria-hidden="true">↗</span></a></div>
+        <div class="sa-reasons">
+          <article><h3>0 cancellations commitment</h3><p>Pre-scheduled vehicle assignments and backup planning to honour confirmed pickups. Our booking terms apply.</p></article>
+          <article><h3>Fixed, transparent fares</h3><p>Know the agreed fare before confirming. No on-demand surge; applicable extras are shared with the quote.</p></article>
+          <article><h3>Professional chauffeur-driven travel</h3><p>Verified and trained chauffeurs, clean cars, working AC and assistance with luggage.</p></article>
+          <article><h3>Dashcam safety &amp; human support</h3><p>Chauffeur verification and dashcams on equipped vehicles, with a 24/7 team you can reach on a call.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sa-wrap sa-section" id="cities" aria-labelledby="sa-cities-title">
+      <div class="sa-section-head"><div><h2 id="sa-cities-title">Find your city.</h2></div><p>Switch to Naviget for pre-booked airport transfers, local rides and hourly chauffeur rental. Confirm vehicle availability for your route and date.</p></div>
+      <div class="sa-city-grid">
+        {cities.map(c=><article class="sa-city"><span class="sa-airport-code">{c.code}</span><h3>{c.name}</h3><p>{c.airport}</p><div class="sa-city-links"><a href={c.href}>Airport cab service <span aria-hidden="true">↗</span></a><a href={c.ev}>Premium EV cabs <span aria-hidden="true">↗</span></a></div><a class="sa-city-book" data-sa-event="whatsapp_click" data-sa-placement="city" data-sa-city={c.name} href={whatsapp(c.name)} target="_blank" rel="noopener">Check availability <span aria-hidden="true">↗</span></a></article>)}
+        <article class="sa-city sa-other"><span class="sa-airport-code">IN</span><h3>More cities</h3><p>Dehradun, other cities and special vehicle requests.</p><a href="/airport-cabs/" class="sa-textlink">Explore airport services <span aria-hidden="true">↗</span></a><a class="sa-city-book" data-sa-event="whatsapp_click" data-sa-placement="other_city" href={whatsapp()} target="_blank" rel="noopener">Speak to our concierge <span aria-hidden="true">↗</span></a></article>
+      </div>
+    </section>
+
+    <section class="sa-booking" id="booking">
+      <div class="sa-wrap sa-booking-grid">
+        <div><h2>Book your ride in advance.</h2><p>Airport pickups, drops, hourly rentals or rides for your team. A real person is on hand to help with your booking.</p><a class="sa-textlink" href="/contact/">Corporate enquiries <span aria-hidden="true">↗</span></a></div>
+        <ol class="sa-steps"><li><strong>Choose your car and city</strong><p>Tell us your preferred vehicle, flight, pickup and drop locations.</p></li><li><strong>Get your confirmed fare</strong><p>We check availability, luggage requirements and applicable charges.</p></li><li><strong>Travel with Naviget</strong><p>Get your chauffeur details and contact our team whenever you need help.</p></li></ol>
+        <div class="sa-actions"><a class="sa-btn" data-sa-event="whatsapp_click" data-sa-placement="booking" href={whatsapp()} target="_blank" rel="noopener">Book via WhatsApp <span aria-hidden="true">↗</span></a><a class="sa-btn sa-btn-outline" data-sa-event="call_click" data-sa-placement="booking" href={"tel:+"+phone}>Call us <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="sa-wrap sa-section sa-faq" aria-labelledby="sa-faq-title">
+      <div><h2 id="sa-faq-title">Frequently asked questions.</h2><p>Switching to Naviget? Here’s what to know before your next ride.</p></div>
+      <div class="sa-faq-list">{faq.map(({q,a})=><details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div>
+    </section>
+    <section class="sa-end">
+      <div class="sa-wrap sa-end-inner"><div><h2>Your next ride starts here.</h2><p>Pre-book a premium airport cab with Naviget.</p></div><a class="sa-btn sa-btn-white" data-sa-event="whatsapp_click" data-sa-placement="bottom" href={whatsapp()} target="_blank" rel="noopener">Check fare &amp; book <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <div class="sa-wrap sa-legal"><a href={img+"photo-sources.txt"}>Photo sources</a></div>
+  </main>
+  <script is:inline>
+    // Landing-page-only events: no personal data, no simulated bookings.
+    document.querySelectorAll(".sa-page [data-sa-event]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        var data = {landing_page:"shoffr-alternative", placement:a.dataset.saPlacement || "page", transport_city:a.dataset.saCity || "unspecified", vehicle_category:a.dataset.saVehicle || "unspecified"};
+        if (typeof window.gtag === "function") window.gtag("event", a.dataset.saEvent, data);
+        else if (window.dataLayer && typeof window.dataLayer.push === "function") {
+          (function () { window.dataLayer.push(arguments); })("event", a.dataset.saEvent, data);
+        }
+      });
+    });
+  </script>
+</DefaultLayout>
