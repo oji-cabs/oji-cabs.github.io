@@ -17,8 +17,8 @@ const additionalKm=35;
 const rentalKmPerHour: number|null=null;
 const chargesNote="Tolls and parking are charged at actuals. Confirm applicable taxes, waiting and any other trip charges before booking.";
 const rentalNote=rentalKmPerHour===null?"Included kilometres and minimum rental duration are confirmed before booking.":"Includes "+rentalKmPerHour+" km per booked hour. Confirm minimum rental duration before booking.";
-const phone="917481832657";
-const wa=(service:string)=>"https://wa.me/"+phone+"?text="+encodeURIComponent("Hi Upper Mile! I want to book a Toyota Innova Hycross Hybrid in Bengaluru.\nService: "+service+"\nDate and time: \nPickup: \nDrop / itinerary: \nPassengers and bags: \nFlight number (if airport pickup): \nPlease confirm vehicle availability and the final quotation.");
+const whatsappNumber="917259738809";
+const wa=(service:string)=>"https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent("Hi Upper Mile! I want to book a Toyota Innova Hycross Hybrid in Bengaluru.\nService: "+service+"\nDate and time: \nPickup: \nDrop / itinerary: \nPassengers and bags: \nFlight number (if airport pickup): \nPlease confirm vehicle availability and the final quotation.");
 const airportLink=wa("BLR airport transfer – ₹2,800 up to 50 km");
 const rentalLink=wa("Hourly Hycross rental – ₹500 per hour");
 const areas=["Hebbal & Yelahanka","Whitefield & ITPL","Indiranagar & Koramangala","MG Road & central Bengaluru","Manyata Tech Park","HSR Layout & Sarjapur Road","Electronic City","Bengaluru hotels and residences"];
@@ -42,7 +42,7 @@ const faqs=[
  ["Is an Innova Hycross rental available for corporate trips and families?","Yes. Request a dedicated chauffeur for hotel stays, meetings, airport pickups and family journeys within Bengaluru. For outstation travel beyond city limits, ask for a separate itinerary and quotation."]
 ];
 const schema={"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":origin+"/#organization","name":"Naviget","legalName":"Stepzero Labs Private Limited","url":origin+"/","telephone":"+91-7481832657","logo":origin+"/images/naviget_logo_full.svg"},
+ {"@type":"Organization","@id":origin+"/#organization","name":"Naviget","legalName":"Stepzero Labs Private Limited","url":origin+"/","telephone":"+91-9429493042","logo":origin+"/images/naviget_logo_full.svg"},
  {"@type":"Brand","@id":origin+"/upper-mile/#brand","name":"Upper Mile","url":origin+"/upper-mile/"},
  {"@type":"WebSite","@id":origin+"/#website","name":"Naviget","url":origin+"/","publisher":{"@id":origin+"/#organization"}},
  {"@type":"WebPage","@id":canonical+"#webpage","name":title,"description":description,"url":canonical,"isPartOf":{"@id":origin+"/#website"},"about":{"@id":canonical+"#service"},"breadcrumb":{"@id":canonical+"#breadcrumbs"},"primaryImageOfPage":{"@type":"ImageObject","url":origin+hero,"width":1536,"height":1024},"inLanguage":"en-IN"},
@@ -150,7 +150,7 @@ const schema={"@context":"https://schema.org","@graph":[
 
     <section class="um-concierge" aria-labelledby="hx-concierge-title">
       <div class="um-wrap um-concierge-grid">
-        <div class="um-concierge-copy"><p class="um-eyebrow">Upper Mile concierge</p><h2 id="hx-concierge-title">Reserved for you.</h2><p>Tell us when you land, where you need to go and how many guests are travelling. We'll confirm your Toyota Innova Hycross Hybrid and quotation before you travel.</p><div class="um-actions"><a class="um-button um-button-light" href={airportLink} target="_blank" rel="noopener noreferrer">WhatsApp concierge ↗</a><a class="um-hero-link" href="tel:+917481832657">Call +91 74818 32657</a></div></div>
+        <div class="um-concierge-copy"><p class="um-eyebrow">Upper Mile concierge</p><h2 id="hx-concierge-title">Reserved for you.</h2><p>Tell us when you land, where you need to go and how many guests are travelling. We'll confirm your Toyota Innova Hycross Hybrid and quotation before you travel.</p><div class="um-actions"><a class="um-button um-button-light" href={airportLink} target="_blank" rel="noopener noreferrer">WhatsApp concierge ↗</a><a class="um-hero-link" href="tel:+919429493042">Call +91 94294 93042</a></div></div>
         <div class="um-concierge-list"><div><h3>Pre-book with confidence</h3><p>Confirm the exact ride and vehicle ahead of your pickup.</p></div><div><h3>Professional chauffeur</h3><p>Courteous service, assisted arrivals and a clean cabin.</p></div><div><h3>24/7 human support</h3><p>Our team is available to help coordinate your journey.</p></div></div>
       </div>
     </section>
@@ -173,7 +173,7 @@ const schema={"@context":"https://schema.org","@graph":[
         if(!input.value||!Number.isFinite(raw)||raw<=0||raw>500){extraLabel.textContent="Extra distance";extraPrice.textContent="—";total.textContent="—";link.href=defaultLink;return;}
         const km=Math.ceil(raw),extra=Math.max(0,km-cap),cost=base+extra*rate;
         extraLabel.textContent="Extra distance ("+extra+" km)";extraPrice.textContent=money(extra*rate);total.textContent=money(cost);
-        link.href="https://wa.me/917481832657?text="+encodeURIComponent("Hi Upper Mile! I want to book a Hycross Hybrid airport transfer in Bengaluru. Estimated road distance: "+km+" km. Estimated base fare with extra distance: "+money(cost)+". Please confirm the exact vehicle, final fare and availability.\nDate and time: \nPickup and drop: \nFlight / passengers and bags: ");
+        link.href="https://wa.me/917259738809?text="+encodeURIComponent("Hi Upper Mile! I want to book a Hycross Hybrid airport transfer in Bengaluru. Estimated road distance: "+km+" km. Estimated base fare with extra distance: "+money(cost)+". Please confirm the exact vehicle, final fare and availability.\nDate and time: \nPickup and drop: \nFlight / passengers and bags: ");
       };
       input.addEventListener("input",update);update();
     })();

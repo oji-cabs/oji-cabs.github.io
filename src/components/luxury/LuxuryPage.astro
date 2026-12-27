@@ -15,14 +15,14 @@ const hycross = models[0];
 const local = isCity || isHyCity;
 const cityName = local ? page.name : "";
 const request = isVehicle ? page.name : isHyCity ? "Toyota Innova Hycross in " + page.name : isCity ? "a luxury chauffeur in " + page.name : "a luxury chauffeur in India";
-const bookURL = "https://wa.me/917481832657?text=" + encodeURIComponent("Hi Naviget, I'd like to enquire about " + request + ". Please share availability and a quote. Pickup date/time: ");
+const bookURL = "https://wa.me/917259738809?text=" + encodeURIComponent("Hi Naviget, I'd like to enquire about " + request + ". Please share availability and a quote. Pickup date/time: ");
 const nameForBread = isVehicle ? page.name : local ? (isHyCity ? "Hycross · " : "Luxury cars · ") + page.name : isAlt ? "Blacklane alternative" : "Luxury cars";
 const citiesArea = local ? [page.name] : [...cities.map(c => c.name), ...(page.asset === "toyota-innova-hycross" ? ["Hyderabad"] : [])];
 const crumbs = [{name:"Home",item:origin+"/"}, ...(!isHub ? [{name:"Luxury cars",item:origin+"/luxury-car-rental/"}] : []), {name:nameForBread,item:canonical}];
 const schema = {"@context":"https://schema.org","@graph":[
   {"@type":"WebPage","@id":canonical+"#webpage",url:canonical,name:page.title,description:page.desc,inLanguage:"en-IN",primaryImageOfPage:{"@type":"ImageObject",url:origin+page.image},isPartOf:{"@id":origin+"/#website"},about:{"@id":canonical+"#service"},breadcrumb:{"@id":canonical+"#breadcrumbs"}},
   {"@type":"WebSite","@id":origin+"/#website",name:"Naviget",url:origin+"/",publisher:{"@id":origin+"/#organization"}},
-  {"@type":"Organization","@id":origin+"/#organization",name:"Naviget",legalName:"Stepzero Labs Private Limited",url:origin+"/",logo:origin+"/images/naviget_logo_full.svg",telephone:"+91-7481832657",email:"hello@naviget.in"},
+  {"@type":"Organization","@id":origin+"/#organization",name:"Naviget",legalName:"Stepzero Labs Private Limited",url:origin+"/",logo:origin+"/images/naviget_logo_full.svg",telephone:"+91-9429493042",email:"hello@naviget.in"},
   {"@type":"Service","@id":canonical+"#service",name:isVehicle?page.name+" chauffeur-driven rental":isHyCity?"Toyota Innova Hycross chauffeur rental in "+page.name:isCity?"Luxury chauffeur service in "+page.name:"Naviget luxury chauffeur service",serviceType:["Chauffeur-driven car hire","Airport transfers","Hourly chauffeur rental","Executive car service"],provider:{"@id":origin+"/#organization"},url:canonical,image:origin+page.image,areaServed:citiesArea.map(name=>({"@type":"Place",name:name+", India"}))},
   {"@type":"BreadcrumbList","@id":canonical+"#breadcrumbs",itemListElement:crumbs.map((c,i)=>({"@type":"ListItem",position:i+1,...c}))}
 ]};
@@ -54,7 +54,7 @@ const commonFaq = [
           <p class="lx-lede">{page.intro}</p>
           <div class="lx-actions">
             <a href={bookURL} class="lx-btn lx-primary" target="_blank" rel="noopener noreferrer">Request a quote <span aria-hidden="true">↗</span></a>
-            <a href="tel:+917481832657" class="lx-btn lx-outline">Call concierge</a>
+            <a href="tel:+919429493042" class="lx-btn lx-outline">Call concierge</a>
           </div>
           <p class="lx-note">Pre-booked rides · Professional chauffeurs · 24/7 human support</p>
         </div>
@@ -145,7 +145,7 @@ const commonFaq = [
         <div><h3>Other Naviget services</h3><a href="/airport-cabs/">Premium airport cabs ↗</a><a href="/ev-cabs/">Electric cabs ↗</a><a href="/outstation-cabs/">Outstation cabs ↗</a><a href="/travel-guides/">Travel guides ↗</a><a href="/toyota-innova-hycross-rental/">Innova Hycross rental ↗</a><a href="/blacklane-alternative-india/">Naviget: a Blacklane alternative in India ↗</a></div>
       </div>
     </div></section>
-    <section class="lx-close"><div class="lx-wrap"><p class="lx-kicker">Naviget concierge</p><h2>Tell us where you're going.</h2><p>Get a vehicle-specific quotation and reserve your chauffeur in advance.</p><div class="lx-actions"><a href={bookURL} class="lx-btn lx-white" rel="noopener noreferrer" target="_blank">WhatsApp our concierge ↗</a><a href="tel:+917481832657" class="lx-btn lx-dark-outline">Call +91 74818 32657</a></div></div></section>
+    <section class="lx-close"><div class="lx-wrap"><p class="lx-kicker">Naviget concierge</p><h2>Tell us where you're going.</h2><p>Get a vehicle-specific quotation and reserve your chauffeur in advance.</p><div class="lx-actions"><a href={bookURL} class="lx-btn lx-white" rel="noopener noreferrer" target="_blank">WhatsApp our concierge ↗</a><a href="tel:+919429493042" class="lx-btn lx-dark-outline">Call +91 94294 93042</a></div></div></section>
   </main>
   <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,"\\u003c")} />
 </DefaultLayout>

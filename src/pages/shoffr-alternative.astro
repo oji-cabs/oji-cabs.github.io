@@ -8,8 +8,9 @@ const canonical = origin + path;
 const title = "Shoffr Alternative | Premium BYD & EV Airport Cabs | Naviget";
 const description = "Looking for a Shoffr alternative? Book premium chauffeur-driven BYD eMAX 7, e6, MG EVs or Innova Hycross in Bengaluru and Delhi NCR. Fixed fares and 24/7 support.";
 const img = "/images/shoffr-alternative/";
-const phone = "917481832657";
-const whatsapp = (city = "", vehicle = "") => "https://wa.me/" + phone + "?text=" + encodeURIComponent(
+const phone = "919429493042";
+const whatsappNumber = "917259738809";
+const whatsapp = (city = "", vehicle = "") => "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(
   "Hi Naviget! I'm looking to book a chauffeur-driven cab." +
   (city ? "\nCity: " + city : "\nCity: ") +
   (vehicle ? "\nPreferred vehicle: " + vehicle : "\nPreferred vehicle: ") +
@@ -39,7 +40,7 @@ const faq = [
 ];
 const schema = {"@context":"https://schema.org","@graph":[
   {"@type":"WebPage","@id":canonical+"#webpage",url:canonical,name:title,description,inLanguage:"en-IN",isPartOf:{"@id":origin+"/#website"},about:{"@id":canonical+"#service"},primaryImageOfPage:{"@type":"ImageObject",url:origin+img+"byd-emax7-front.webp",width:1600,height:1067}},
-  {"@type":"Service","@id":canonical+"#service",url:canonical,name:"Naviget premium chauffeur-driven airport cabs",description,serviceType:["Electric airport transfers","BYD eMAX 7 chauffeur-driven cab","BYD e6 airport cab","MG electric cab","Innova Hycross Hybrid chauffeur service"],provider:{"@id":origin+"/#organization"},areaServed:cities.map(c=>({"@type":"City",name:c.name})),availableChannel:{"@type":"ServiceChannel",serviceUrl:canonical,servicePhone:{"@type":"ContactPoint",telephone:"+91-7481832657",contactType:"reservations",areaServed:"IN"}}},
+  {"@type":"Service","@id":canonical+"#service",url:canonical,name:"Naviget premium chauffeur-driven airport cabs",description,serviceType:["Electric airport transfers","BYD eMAX 7 chauffeur-driven cab","BYD e6 airport cab","MG electric cab","Innova Hycross Hybrid chauffeur service"],provider:{"@id":origin+"/#organization"},areaServed:cities.map(c=>({"@type":"City",name:c.name})),availableChannel:{"@type":"ServiceChannel",serviceUrl:canonical,servicePhone:{"@type":"ContactPoint",telephone:"+91-9429493042",contactType:"reservations",areaServed:"IN"}}},
   {"@type":"BreadcrumbList","@id":canonical+"#breadcrumbs",itemListElement:[{"@type":"ListItem",position:1,name:"Naviget",item:origin+"/"},{"@type":"ListItem",position:2,name:"Shoffr alternative",item:canonical}]}
 ]};
 ---

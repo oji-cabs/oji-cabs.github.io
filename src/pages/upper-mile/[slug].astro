@@ -11,12 +11,12 @@ export function getStaticPaths() {
 const {page}=Astro.props as {page:CollectionPage};
 const origin="https://naviget.in";
 const canonical=origin+urlFor(page.slug);
-const quote=(subject:string)=>"https://wa.me/917481832657?text="+encodeURIComponent("Hi Upper Mile, I'd like to enquire about "+subject+". Please confirm the exact vehicle, chauffeur and quotation.\nCity: \nDate: \nPickup and destination: \nPassengers and bags: ");
+const quote=(subject:string)=>"https://wa.me/917259738809?text="+encodeURIComponent("Hi Upper Mile, I'd like to enquire about "+subject+". Please confirm the exact vehicle, chauffeur and quotation.\nCity: \nDate: \nPickup and destination: \nPassengers and bags: ");
 const categoryPath=page.kind==="City"?"cities":page.kind==="Wedding"?"wedding-cars":page.kind==="Airport"?"airport-transfers":page.kind==="Tour"?"luxury-tours":null;
 const categoryLabel=page.kind==="City"?"Service cities":page.kind==="Wedding"?"Wedding cars":page.kind==="Airport"?"Airport transfers":page.kind==="Tour"?"Luxury tours":null;
 const crumbs=[{name:"Naviget",item:origin+"/"},{name:"Upper Mile",item:origin+"/upper-mile/"},...(categoryPath?[{name:categoryLabel!,item:origin+urlFor(categoryPath)}]:[]),{name:page.h1,item:canonical}];
 const schema={"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":origin+"/#organization","name":"Naviget","url":origin+"/","logo":origin+"/images/naviget_logo_full.svg","telephone":"+91-7481832657"},
+ {"@type":"Organization","@id":origin+"/#organization","name":"Naviget","url":origin+"/","logo":origin+"/images/naviget_logo_full.svg","telephone":"+91-9429493042"},
  {"@type":"Brand","@id":origin+"/upper-mile/#brand","name":"Upper Mile","url":origin+"/upper-mile/"},
  {"@type":"WebSite","@id":origin+"/#website","name":"Naviget","url":origin+"/","publisher":{"@id":origin+"/#organization"}},
  {"@type":"Service","@id":canonical+"#service","name":page.h1,"serviceType":page.serviceType,"provider":{"@id":origin+"/#organization"},"brand":{"@id":origin+"/upper-mile/#brand"},"areaServed":(page.areas||["India"]).map(a=>({"@type":"Place","name":a==="India"?a:a+", India"})),"url":canonical,"image":origin+page.hero.src},
@@ -71,7 +71,7 @@ const carTitle=page.kind==="Wedding"||page.slug==="wedding-cars"?"Find your wedd
   </section>
   <section class="um-concierge" aria-labelledby="uc-concierge-title">
    <div class="um-wrap um-concierge-grid">
-    <div class="um-concierge-copy"><p class="um-eyebrow">Upper Mile concierge</p><h2 id="uc-concierge-title">A dedicated team.<br/>A confirmed plan.</h2><p>Tell us the date, city, flight or event itinerary and your preferred car. We'll confirm the specific vehicle, professional chauffeur and the fare before you book.</p><div class="um-actions"><a class="um-button um-button-light" href={quote(page.h1)} target="_blank" rel="noopener noreferrer">WhatsApp concierge ↗</a><a class="um-hero-link" href="tel:+917481832657">Call +91 74818 32657</a></div></div>
+    <div class="um-concierge-copy"><p class="um-eyebrow">Upper Mile concierge</p><h2 id="uc-concierge-title">A dedicated team.<br/>A confirmed plan.</h2><p>Tell us the date, city, flight or event itinerary and your preferred car. We'll confirm the specific vehicle, professional chauffeur and the fare before you book.</p><div class="um-actions"><a class="um-button um-button-light" href={quote(page.h1)} target="_blank" rel="noopener noreferrer">WhatsApp concierge ↗</a><a class="um-hero-link" href="tel:+919429493042">Call +91 94294 93042</a></div></div>
     <div class="um-concierge-list"><div><h3>Professional chauffeurs</h3><p>Courteous, passenger-focused service and luggage assistance.</p></div><div><h3>Personalised placard pickup</h3><p>Request an airport name placard and agree on the meeting point.</p></div><div><h3>24/7 human support</h3><p>Speak directly with the team, including during your journey.</p></div><div><h3>Safety & confirmed scope</h3><p>Background-verified chauffeurs, dashcams on equipped vehicles, and transparent trip quotations. Confirm special safety and accessibility requirements in advance.</p></div></div>
    </div>
   </section>

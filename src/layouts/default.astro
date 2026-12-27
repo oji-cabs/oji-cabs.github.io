@@ -30,7 +30,7 @@ const mainLinks = [upperMile ? {href:"/upper-mile/",label:"Upper Mile",title:"Up
 const bridgeHref = upperMile ? "/" : "/upper-mile/";
 const android = "https://play.google.com/store/apps/details?id=com.ojicabs.oji";
 const ios = "https://apps.apple.com/us/app/naviget/id6749488969";
-const phone = "tel:+917481832657";
+const phone = "tel:+919429493042";
 const footerGroups = [
     { title:"Services", links:[
         {href:"/airport-cabs/",label:"Airport Cabs",title:"Airport Cabs"},
@@ -137,7 +137,7 @@ const footerGroups = [
                 <div class="ng-footer-brand">
                     <SiteBrand {upperMile} footer={true} />
                     <p>{upperMile ? "Airport transfers, chauffeur rentals and private events." : "Airport transfers, hourly rentals and intercity rides."}</p>
-                    <a class="ng-footer-contact" href={phone}><strong>Call us</strong><span aria-hidden="true">↗</span></a>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px 16px"><a class="ng-footer-contact" href={phone}><strong>Call us</strong><span aria-hidden="true">↗</span></a><a class="ng-footer-contact ng-footer-whatsapp" href="https://wa.me/917259738809" target="_blank" rel="noopener noreferrer"><strong>WhatsApp concierge</strong><span aria-hidden="true">↗</span></a></div>
                 </div>
                 <div class="ng-footer-groups">
                     {footerGroups.map(group => <div class="ng-footer-group">

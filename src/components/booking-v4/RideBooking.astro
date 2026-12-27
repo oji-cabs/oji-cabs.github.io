@@ -1,0 +1,61 @@
+---
+import "../../styles/booking-overlay-v4.css";
+const publicMapKey = "0zrZLlLpg98uTDrkCTg8t4NlOVDKYlEraJ02wBf9";
+---
+<div class="ng-booking" id="ng-booking" data-request-endpoint="https://script.google.com/macros/s/AKfycbyDul4cy7yb7xaNSuVGZv3AL7mtbJTQzgRixF4mwWykq5mo30qZcJW7cT8ZOq7PX7bX/exec" data-map-key={publicMapKey}>
+<div class="ngb-panel">
+  <h2 class="book-title">Book your ride</h2>
+  <div class="tabs" role="tablist" aria-label="Ride type">
+   <button type="button" class="tab active" data-mode="airport" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c1.1 0 1.7 1 1.7 2.3v5l7.1 4.3v2.1l-7.1-2.5v4l2.4 2.1v1.6L12 20l-4.1 1.4v-1.6l2.4-2.1v-4l-7.1 2.5v-2.1l7.1-4.3v-5c0-1.3.6-2.3 1.7-2.3Z"/></svg>Airport</button>
+   <button type="button" class="tab" data-mode="hourly" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 6.5V12l3.7 2.2M9 2h6"/></svg>Hourly rental</button>
+   <button type="button" class="tab" data-mode="intercity" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21 9 3M20 21 15 3M12 3v3m0 4v4m0 4v3"/><path d="M3 21h18"/></svg>Outstation</button>
+  </div>
+  <form id="ngb-booking-form">
+   <div class="field"><label for="ngb-city">City</label><select id="ngb-city" required></select></div>
+   <div id="ngb-direction-row" class="direction" aria-label="Airport transfer direction"><button type="button" data-direction="to" class="selected">To airport</button><button type="button" data-direction="from">From airport</button></div>
+   <div class="journey">
+    <div class="field location">
+     <label for="ngb-pickup-text" id="ngb-pickup-label">Pickup location</label>
+     <div id="ngb-pickup-search" class="location-input"><span class="dot-icon"></span><input id="ngb-pickup-text" type="text" autocomplete="off" placeholder="Enter pickup address" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ngb-pickup-suggestions"><button class="pin" type="button" data-pin="pickup" aria-label="Choose pickup on map" title="Choose pickup on map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button><div id="ngb-pickup-suggestions" class="suggestions" role="listbox" hidden></div></div>
+     <select id="ngb-pickup-terminal" hidden aria-label="Pickup terminal"></select>
+    </div>
+    <div id="ngb-drop-row" class="field location">
+     <label for="ngb-drop-text" id="ngb-drop-label">Drop location</label>
+     <div id="ngb-drop-search" class="location-input"><span class="square-icon"></span><input id="ngb-drop-text" type="text" autocomplete="off" placeholder="Enter drop address" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ngb-drop-suggestions"><button class="pin" type="button" data-pin="drop" aria-label="Choose drop on map" title="Choose drop on map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button><div id="ngb-drop-suggestions" class="suggestions" role="listbox" hidden></div></div>
+     <select id="ngb-drop-terminal" hidden aria-label="Drop terminal"></select>
+    </div>
+   </div>
+   <div id="ngb-hyd-pickup" class="field" hidden><label for="ngb-pickup-type">Pickup type</label><select id="ngb-pickup-type"><option value="arrivals">Arrivals pickup (₹420)</option><option value="normal">Standard airport pickup (₹350)</option></select></div>
+   <div id="ngb-airport-fields" class="two-fields"><div class="field"><label for="ngb-passengers">Passengers</label><select id="ngb-passengers"></select></div><div class="field"><label for="ngb-bags">Bags</label><select id="ngb-bags"></select></div></div>
+   <div id="ngb-hourly-fields" class="field" hidden><label for="ngb-hours">Rental package</label><select id="ngb-hours"></select></div>
+   <div id="ngb-test-controls" class="test-distance" hidden><div><label for="ngb-test-km">Sample distance (km)</label><span>Test mode · not live</span></div><input id="ngb-test-km" aria-label="Sample road distance in kilometres" type="number" min="0.1" max="3000" step="0.1" value="38.4"><button type="button" class="text-button" id="ngb-sample">Reset</button></div>
+   <p id="ngb-form-error" class="error" role="alert" hidden></p><button id="ngb-manual-quote" class="text-button" type="button" hidden>Use typed locations for a quote</button>
+   <button id="ngb-continue" class="primary" type="submit">See prices <span aria-hidden="true">→</span></button>
+  <p class="booking-note" id="ngb-booking-note">Pre-booked rides · No payment required to request</p></form>
+ </div>
+<div class="test-settings" id="ngb-test-settings" hidden><details id="ngb-demo-settings"><summary>Live test settings <span id="ngb-connection-status">· Disconnected</span></summary><div class="settings-grid"><div class="field"><label for="ngb-api-key">Ola Maps browser API key</label><div class="key-row"><input id="ngb-api-key" type="password" autocomplete="off" placeholder="Paste your restricted key"><button class="secondary" id="ngb-connect" type="button">Connect</button></div><p class="subtle" id="ngb-api-status" aria-live="polite">Connect for live address search, map pins and road distance. Key stays in this browser tab's memory.</p></div></div><button id="ngb-disconnect" class="text-button" type="button" hidden>Disconnect Ola Maps</button></details></div>
+<dialog id="ngb-results" class="results" aria-labelledby="ngb-results-title">
+ <div class="results-top"><button type="button" class="back" id="ngb-back-form">← Edit trip</button><button type="button" class="close" id="ngb-close-results" aria-label="Close vehicle options">×</button></div>
+ <div class="result-heading"><div><h2 id="ngb-results-title">Choose your ride</h2><p id="ngb-results-subtitle"></p></div><span id="ngb-result-city" class="city-label"></span></div>
+ <div class="results-layout"><div id="ngb-vehicles" class="vehicle-list"></div><aside class="trip-card"><h2>Your trip</h2><div id="ngb-trip-stops" class="trip-stops"></div><p id="ngb-trip-meta"></p><p id="ngb-distance-source" class="distance-source"></p><button class="secondary" id="ngb-route-map" type="button" hidden>View map</button><div id="ngb-mcd-control" class="field" hidden><label for="ngb-mcd-needed">Pickup location jurisdiction</label><select id="ngb-mcd-needed"><option value="">Select area</option><option value="0">Inside Delhi</option><option value="1">Outside Delhi / NCR</option></select></div><p class="subtle" id="ngb-trip-note"></p></aside></div>
+</dialog>
+<dialog id="ngb-receipt" class="receipt" aria-labelledby="ngb-receipt-title"><div class="receipt-card"><span class="receipt-check">✓</span><h2 id="ngb-receipt-title">Review your ride request</h2><p id="ngb-receipt-message"></p><pre id="ngb-request-preview"></pre><button id="ngb-submit-request" class="primary" type="button" hidden>Submit ride request <span aria-hidden="true">→</span></button><p id="ngb-submit-status" class="subtle" role="status" hidden></p><a id="ngb-send-whatsapp" class="primary" href="https://wa.me/917259738809" target="_blank" rel="noopener noreferrer" hidden>Continue on WhatsApp <span aria-hidden="true">↗</span></a><button type="button" class="secondary" id="ngb-copy-request">Copy request</button><button type="button" class="secondary" id="ngb-new-ride">Start a new ride</button><p class="subtle" id="ngb-receipt-note">This is a request, not a confirmed booking. Your ride is confirmed only by our operations team.</p></div></dialog>
+<dialog id="ngb-checkout" aria-labelledby="ngb-checkout-title"><div class="dialog-top"><div><h2 id="ngb-checkout-title">Complete your request</h2><p id="ngb-checkout-car"></p></div><button type="button" class="close" id="ngb-close-checkout" aria-label="Close">×</button></div><form id="ngb-checkout-form">
+ <div class="two-fields"><div class="field"><label for="ngb-guest-name">Full name</label><input type="text" id="ngb-guest-name" required autocomplete="name" maxlength="80" placeholder="Your name"></div><div class="field"><label for="ngb-guest-phone">Phone / WhatsApp (with country code)</label><input type="tel" id="ngb-guest-phone" required autocomplete="tel" placeholder="+91 98765 43210" maxlength="20"></div></div>
+ <div class="two-fields"><div class="field"><label for="ngb-ride-date">Pickup date (IST)</label><input id="ngb-ride-date" type="date" required></div><div class="field"><label for="ngb-ride-time">Pickup time (IST)</label><input id="ngb-ride-time" type="time" required></div></div>
+ <div id="ngb-flight-row" class="field" hidden><label for="ngb-flight">Flight number <span>(optional)</span></label><input id="ngb-flight" type="text" maxlength="20" placeholder="e.g. 6E 218"></div>
+   <details class="requirements"><summary>Special requirements <span>optional</span></summary><div class="field"><label class="sr-only" for="ngb-instructions">Special requirements</label><textarea id="ngb-instructions" rows="2" maxlength="400" placeholder="Luggage, child seat, preferred pickup instructions…"></textarea></div></details>
+ <fieldset><legend>Add to your ride</legend><label class="addon"><input type="checkbox" id="ngb-placard"><i class="addon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="13" rx="2"/><path d="M7 8h10m-8 4h6m-3 4.5V22"/></svg></i><span><strong>Placard pickup</strong><small>Personalised welcome sign</small></span><strong>+ ₹400</strong></label><label class="addon"><input type="checkbox" id="ngb-flowers"><i class="addon-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V10m0 7c-3-4-7-4-8-2 2 3 5 4 8 4m0-2c3-4 7-4 8-2-2 3-5 4-8 4"/><path d="M12 3c-2-3-6-1-5 2-3 1-2 5 1 5 1 3 5 3 6 0 3 0 4-4 1-5 1-3-2-5-3-2Z"/><circle cx="11.5" cy="7" r="1"/></svg></i><span><strong>Meet & greet with flowers</strong><small>Personal welcome with a bouquet</small></span><strong>+ ₹500</strong></label></fieldset><p class="subtle">By submitting, you agree to share your contact and trip details with our operations team, who may contact you on WhatsApp. <a href="/policies/naviget/">Privacy policy</a>.</p>
+ <div class="total"><div><span id="ngb-total-label">Estimated fare</span><small id="ngb-total-note"></small></div><strong id="ngb-checkout-total"></strong></div>
+ <p class="error" id="ngb-checkout-error" role="alert" hidden></p><button class="primary" type="submit">Review ride request <span>→</span></button>
+</form></dialog>
+<dialog id="ngb-map-dialog" aria-labelledby="ngb-map-title"><div class="dialog-top"><div><h2 id="ngb-map-title">Choose a location</h2><p id="ngb-map-hint">Tap on the map to place a pin.</p></div><button id="ngb-close-map" class="close" type="button" aria-label="Close map">×</button></div><div id="ngb-ola-map" aria-label="Ola Maps"></div><p id="ngb-map-status" class="subtle" role="status"></p><button id="ngb-confirm-pin" class="primary" type="button" hidden>Confirm this location</button></dialog>
+<noscript><p class="booking-note">Enable JavaScript to get a fare estimate, or <a href="https://wa.me/917259738809">contact our concierge</a>.</p></noscript>
+</div>
+<script>
+import "../../scripts/booking-v4/config.js";
+import "../../scripts/booking-v4/pricing.js";
+import "../../scripts/booking-v4/ola.js";
+import "../../scripts/booking-v4/request-submit.js";
+import "../../scripts/booking-v4/app.js";
+</script>

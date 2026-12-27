@@ -10,7 +10,7 @@ const origin = "https://naviget.in";
 const canonical = origin + "/upper-mile/";
 const title = "Upper Mile | Luxury Chauffeur & Car Rental in India";
 const description = "Luxury chauffeur cars, airport transfers, weddings and private tours across 15 Indian cities. Reserve Mercedes, BMW, Maybach and premium MPVs with Upper Mile.";
-const quote = (subject: string) => "https://wa.me/917481832657?text=" + encodeURIComponent("Hi Upper Mile, I'd like to enquire about " + subject + ". Please confirm the available vehicle and quote.");
+const quote = (subject: string) => "https://wa.me/917259738809?text=" + encodeURIComponent("Hi Upper Mile, I'd like to enquire about " + subject + ". Please confirm the available vehicle and quote.");
 const fleet = [
   { id:"first", name:"First Class", hint:"Flagship limousines", heading:"A quieter kind of luxury.", introduction:"For VIP arrivals, private occasions and senior executive journeys where the rear-seat experience matters.", cars:[
     {slug:"mercedes-maybach-rental", detail:"The flagship limousine for important arrivals and private itineraries. Ask about the exact configuration and rear-seat amenities.", use:"VIP transfers · Special occasions"},
@@ -47,7 +47,7 @@ const faq = [
  {q:"Is it possible to request an exact car model or specific interior?",a:"Yes. Tell us what you need, including the preferred model, passenger count, luggage, colour or cabin features. We will confirm the actual vehicle and its configuration before you accept the quotation. Photos on this page are illustrative."}
 ];
 const schema = {"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":origin+"/#organization","name":"Naviget","legalName":"Stepzero Labs Private Limited","url":origin+"/","logo":origin+"/images/naviget_logo_full.svg","telephone":"+91-7481832657","email":"hello@naviget.in"},
+ {"@type":"Organization","@id":origin+"/#organization","name":"Naviget","legalName":"Stepzero Labs Private Limited","url":origin+"/","logo":origin+"/images/naviget_logo_full.svg","telephone":"+91-9429493042","email":"hello@naviget.in"},
  {"@type":"WebSite","@id":origin+"/#website","name":"Naviget","url":origin+"/","publisher":{"@id":origin+"/#organization"}},
  {"@type":"Brand","@id":canonical+"#brand","name":"Upper Mile","url":canonical,"description":"Luxury chauffeur offering by Naviget"},
  {"@type":"Service","@id":canonical+"#service","name":"Upper Mile luxury chauffeur service","serviceType":["Luxury chauffeur-driven car rental","Luxury airport transfers","Hourly chauffeur rentals","Event transportation"],"provider":{"@id":origin+"/#organization"},"brand":{"@id":canonical+"#brand"},"url":canonical,"areaServed":cities.map(c=>({"@type":"Place","name":c.name+", India"})),"image":origin+"/images/upper-mile/hero.webp"},
@@ -158,7 +158,7 @@ const schema = {"@context":"https://schema.org","@graph":[
 
     <section class="um-concierge" aria-labelledby="um-concierge-title">
       <div class="um-wrap um-concierge-grid">
-        <div class="um-concierge-copy"><p class="um-eyebrow">The Upper Mile concierge</p><h2 id="um-concierge-title">A real person.<br/>For the entire journey.</h2><p>For special requests, changes to your schedule, passenger assistance or a complex guest itinerary, speak directly to our team. We help you choose the car, confirm the plan and coordinate your journey.</p><div class="um-actions"><a class="um-button um-button-light" href="tel:+917481832657">Call concierge <span aria-hidden="true">↗</span></a><a class="um-hero-link" href={quote("Upper Mile concierge assistance")} target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span></a></div></div>
+        <div class="um-concierge-copy"><p class="um-eyebrow">The Upper Mile concierge</p><h2 id="um-concierge-title">A real person.<br/>For the entire journey.</h2><p>For special requests, changes to your schedule, passenger assistance or a complex guest itinerary, speak directly to our team. We help you choose the car, confirm the plan and coordinate your journey.</p><div class="um-actions"><a class="um-button um-button-light" href="tel:+919429493042">Call concierge <span aria-hidden="true">↗</span></a><a class="um-hero-link" href={quote("Upper Mile concierge assistance")} target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span></a></div></div>
         <div class="um-concierge-list"><div><h3>24/7 human support</h3><p>Reach our operations team on a call or WhatsApp.</p></div><div><h3>Passenger-first service</h3><p>Tell us in advance about elderly assistance, mobility requirements or luggage.</p></div><div><h3>Ride safety</h3><p>Background-verified chauffeurs and dashcam safety on equipped vehicles. Confirm requirements before booking.</p></div><div><h3>Transparent quotation</h3><p>Vehicle, trip scope and applicable charges agreed before you travel.</p></div></div>
       </div>
     </section>
@@ -173,7 +173,7 @@ const schema = {"@context":"https://schema.org","@graph":[
     <section class="um-section um-faq" id="faq" aria-labelledby="um-faq-title">
       <div class="um-wrap um-faq-grid"><div><p class="um-eyebrow">Reservations</p><h2 id="um-faq-title">Good to know.</h2><p>Need help choosing? <a class="um-textlink" href={quote("a luxury chauffeur reservation")} target="_blank" rel="noopener noreferrer">Speak to the concierge ↗</a></p></div><div>{faq.map(({q,a})=><details><summary>{q}</summary><p>{a}</p></details>)}</div></div>
     </section>
-    <section class="um-close"><div class="um-wrap"><div class="um-close-top"><div><p class="um-eyebrow">Reserve your journey</p><h2>Where to, next?</h2></div><div><p>Share the city, date and car of your choice. We'll take it from there.</p><div class="um-actions"><a class="um-button um-button-light" href={quote("an Upper Mile luxury chauffeur journey")} target="_blank" rel="noopener noreferrer">Request a quotation <span aria-hidden="true">↗</span></a><a class="um-hero-link" href="tel:+917481832657">Call +91 74818 32657</a></div></div></div><p class="um-large-brand" aria-label="Upper Mile">upper<span>mile</span><small>BY NAVIGET</small></p></div></section>
+    <section class="um-close"><div class="um-wrap"><div class="um-close-top"><div><p class="um-eyebrow">Reserve your journey</p><h2>Where to, next?</h2></div><div><p>Share the city, date and car of your choice. We'll take it from there.</p><div class="um-actions"><a class="um-button um-button-light" href={quote("an Upper Mile luxury chauffeur journey")} target="_blank" rel="noopener noreferrer">Request a quotation <span aria-hidden="true">↗</span></a><a class="um-hero-link" href="tel:+919429493042">Call +91 94294 93042</a></div></div></div><p class="um-large-brand" aria-label="Upper Mile">upper<span>mile</span><small>BY NAVIGET</small></p></div></section>
   </main>
   <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,"\\u003c")} />
   <script is:inline>
